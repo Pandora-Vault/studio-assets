@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SubaruStudio v7.0 (Clean Unified Edition)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%23111113' stroke='%23f97316' stroke-width='5'/%3E%3Ctext x='30' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23f97316'%3ES%3C/text%3E%3Ccircle cx='49' cy='46' r='4.5' fill='%23f8fafc'/%3E%3C/svg%3E">
+<!--
+ECOSYSTEM RULE: Read attached Puck_Brain.txt first (single source of truth). Run "snapshot snapshot" to PRUNE & REWRITE Puck_Brain.txt cleanly — never stack stale rules inside HTML.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Courier+Prime:wght@700&family=Montserrat:wght@600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js"></script>
+<link rel="stylesheet" href="Subaru%20Modules/00_styles.css">
+</head>
+<body>
+<div id="errBanner"></div>
+
+<header class="topbar">
+  <div class="tb-l">
+    <div class="brand" id="brandBtn" title="Open Launcher">SUBARU<span>STUDIO.</span><span class="ver" id="studioVerBadge">v7.0</span></div>
+    <div class="menu-wrap">
+      <button class="btn-xs" id="menuBtn">Menu &#x25BE;</button>
+      <div class="menu-pop" id="menuPop">
+        <button id="mNewBtn">New Project <kbd>Launcher</kbd></button>
+        <button id="mLoadBtn">Load Video Pack (.html/.json) <kbd>Ctrl+I</kbd></button>
+        <button id="mHtmlShotBtn">Import / Append HTML Shot</button>
+        <div class="sep"></div>
+        <button id="mSaveHtmlBtn">Save Edited Pack (.html) <kbd>Ctrl+S</kbd></button>
+        <button id="mSaveJsonBtn">Save Project (.json)</button>
+        <button id="mPngBtn">Export Still Frame (.png)</button>
+        <button id="mCoverBtn">Export Clean Cover (.png)</button>
+        <div class="sep"></div>
+        <button id="mPopBtn">Pop Out Inspector</button>
+        <button id="mShortcutsBtn">Keyboard Shortcuts <kbd>?</kbd></button>
+        <button id="mClearSaveBtn">Clear Auto-Save &amp; Media</button>
+        <button id="mResetUiBtn">Reset Panel Layout</button>
+      </div>
+    </div>
+    <button class="btn-xs" id="scopeBackBtn" style="display:none">&larr; Full</button>
+    <button class="btn-xs" id="prevScopeBtn" title="Prev Shot">&#x25C0;</button>
+    <select id="scopeSel" style="width:auto;max-width:160px;padding:2px 5px"></select>
+    <button class="btn-xs" id="nextScopeBtn" title="Next Shot">&#x25B6;</button>
+    <button class="btn-xs" id="fontDownBtn">A-</button>
+    <span class="mut" id="uiPct" style="min-width:28px;text-align:center">100%</span>
+    <button class="btn-xs" id="fontUpBtn">A+</button>
+  </div>
+  <div class="tb-c">
+    <span class="proj-name" id="projNameTop">Untitled Video</span>
+    <div class="search-wrap"><input id="globalSearch" type="text" placeholder="Search / Commands (Ctrl+K)..." autocomplete="off"/><div class="search-pop" id="searchPop"></div></div>
+    <div class="ph-wrap" id="projHealthWrap"><div class="ph-bar" id="projHealthBar"><div class="ph-track"><div class="ph-fill" id="phFill"></div></div><span class="ph-lbl" id="phLbl">--</span></div><div class="ph-pop" id="projHealthPop"></div></div>
+    <span class="save-dot" id="saveDot"></span>
+    <span class="mut" id="statusEl">Ready.</span>
+  </div>
+  <div class="tb-r">
+    <button class="ico" id="tbTogLib" title="Toggle Left Panel (Ctrl+1)" onclick="togglePanel('lib')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <button class="ico" id="tbTogInsp" title="Toggle Inspector (Ctrl+2)" onclick="togglePanel('insp')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    <button class="ico" id="scBtn" title="Keyboard Shortcuts (?)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h10"/></svg></button>
+    <button class="btn-xs" id="topGhBtn" title="GitHub Cloud Sync &amp; AI Catalog MP4">GitHub</button>
+    <button class="btn-xs" id="topLoadBtn">Load Pack</button>
+    <button class="btn-acc btn-xs" id="topExportBtn" style="padding:3px 11px">Export</button>
+    <button class="btn-red btn-xs" id="cancelExpBtn" style="display:none">Cancel</button>
+  </div>
+</header>
+
+<div class="plugin-bar" id="pluginBar">
+  <span id="pluginBarMsg"></span>
+  <div class="row">
+    <label class="plug-auto-lbl"><input type="checkbox" id="plugAutoChkBar"/> Always enable</label>
+    <button class="btn-xs" id="viewPlugBtn">Manage</button>
+    <button class="btn-xs btn-gold" id="togglePlugBtn">Enable</button>
+  </div>
+</div>
+
+<main class="upper" id="upperEl">
+  <section class="panel" id="libPanel">
+    <nav class="lib-tabs" id="libTabs"></nav>
+    <div class="lib-body" id="libBody"></div>
+  </section>
+  <div class="split-v" id="splitL"></div>
+
+  <section class="panel" id="playerPanel">
+    <canvas id="overscanCv"></canvas>
+    <div class="player-hdr">
+      <div class="row"><b id="playerTitle" style="font-size:.78rem">Player</b><div class="var-pills" id="varBar"></div><button class="btn-xs" id="cmpVarBtn">Compare</button></div>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn-xs" id="rulerToggleBtn">Rulers</button>
+        <button class="btn-xs" id="cropToggleBtn">Crop</button>
+        <button class="btn-xs" id="overscanBtn">Outside</button>
+        <span class="ft-pair teal">
+          <button class="btn-xs" id="faceBtn" title="Centered face layer">Face</button>
+          <button class="btn-xs ft-reset" id="faceResetBtn" title="Reset Face edits / re-run same method"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn-xs ft-redo" id="faceRedoBtn" title="Try diverse new Face framing (5-try memory)"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        </span>
+        <span class="ft-pair teal">
+          <button class="btn-xs" id="faceAllBtn" title="Build/switch Face on ALL shots">Face All</button>
+          <button class="btn-xs ft-reset" id="faceAllResetBtn" title="Reset all Face edits"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn-xs ft-redo" id="faceAllRedoBtn" title="Diverse refresh ALL Face"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        </span>
+        <span class="ft-pair gold">
+          <button class="btn-xs" id="focusBtn" title="Body/head smart Focus layer">Focus</button>
+          <button class="btn-xs ft-reset" id="focusResetBtn" title="Reset Focus edits / re-run same method"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn-xs ft-redo" id="focusRedoBtn" title="Try diverse new Focus framing (5-try memory)"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        </span>
+        <span class="ft-pair gold">
+          <button class="btn-xs" id="focusAllBtn" title="Build/switch Focus on ALL shots">Focus All</button>
+          <button class="btn-xs ft-reset" id="focusAllResetBtn" title="Reset all Focus edits"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn-xs ft-redo" id="focusAllRedoBtn" title="Diverse refresh ALL Focus"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        </span>
+        <button class="btn-xs" id="ftOrigBtn" style="display:none">Orig</button>
+        <span class="mut" id="fpsBadge" style="font-size:.66rem;min-width:40px;text-align:right"></span>
+        <button class="btn-xs" id="rawBtn">Raw</button>
+        <button class="btn-xs" id="fitViewBtn">Fit</button>
+        <button class="btn-xs" id="coverBtn">Cover</button>
+        <button class="btn-xs btn-gold" id="sliceBtn">Slice</button>
+        <button class="btn-xs" id="hintsToggleBtn">Hints</button>
+      </div>
+    </div>
+    <div class="shot-hint" id="shotHintBar"></div>
+    <div class="stage-wrap" id="stageWrap">
+      <div class="ruler-x" id="rulerX"></div>
+      <div class="ruler-y" id="rulerY"></div>
+      <div class="cap-sel" id="capSelBox" style="display:none"></div>
+      <div class="stage-box" id="stageBox">
+        <canvas id="mainCanvas" width="1080" height="1920"></canvas>
+        <div class="guides" id="guides"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="gx1"></div><div class="gx2"></div><div class="gy1"></div><div class="gy2"></div><div class="gcx"></div><div class="gcy"></div></div>
+        <div class="shorts-mock" id="shortsMock"></div>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="row">
+        <span class="tc" id="tcEl"><b>00:00.00</b> / 00:30.00</span>
+        <div class="vu3"><div><span>V</span><div class="vu"><div id="vuVO" style="background:linear-gradient(90deg,#38bdf8,#FFD400,#FF3B4E)"></div></div></div><div><span>M</span><div class="vu"><div id="vuBGM" style="background:linear-gradient(90deg,#2EE66B,#FFD400,#FF3B4E)"></div></div></div><div><span>S</span><div class="vu"><div id="vuSFX" style="background:linear-gradient(90deg,#fda4af,#FFD400,#FF3B4E)"></div></div></div></div>
+        <span id="vuPeakLbl" class="vu-pk" onclick="_vuHoldDb=-60;this.textContent='-inf';this.classList.remove('clip')">-inf</span>
+      </div>
+      <div class="row">
+        <button class="ico" id="prevCutBtn" title="First frame"><svg viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6V6zM6 6v12"/></svg></button>
+        <button class="btn-acc" id="playBtn" style="min-width:60px;height:25px">&#x25B6; Play</button>
+        <select id="pbRateSel" style="width:52px;padding:1px 3px"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+        <button class="ico" id="loopBtn" title="Loop"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></button>
+        <button class="btn-xs" id="retBtn" title="Return playhead on pause">Ret</button>
+      </div>
+      <div class="row">
+        <button class="btn-xs" id="shortsMockBtn">Safe UI</button>
+        <button class="btn-xs" id="guideBtn">Guides</button>
+        <select id="prevZoomSel" style="width:60px;padding:1px 3px"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select>
+        <select id="aspectSel" style="width:58px;padding:1px 3px"><option value="1080x1920">9:16</option><option value="1920x1080">16:9</option><option value="1080x1080">1:1</option></select>
+        <button class="ico" id="fsBtn" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="split-v" id="splitR"></div>
+  <section class="panel" id="inspPanel">
+    <div class="insp-top"><span id="inspTitle">Project</span><button class="btn-xs" id="inspPopBtn" title="Pop Out Inspector">&#x2197;</button></div>
+    <div class="insp-subtabs" id="inspSubtabs"></div>
+    <div class="insp-body" id="inspBody"></div>
+  </section>
+</main>
+
+<div class="split-h" id="splitH"></div>
+
+<section class="timeline" id="tlPanel">
+  <div class="tl-bar"><div class="tl-grp" id="tlToolsL"></div><div class="tl-grp" id="tlToolsR"></div></div>
+  <div class="miss-sfx-bar" id="missSfxBar"></div>
+  <div id="tlTopScrollWrap">
+    <div id="tlTopSpacer"><button type="button" id="tlPanLBtn">&#x25C0;</button><span>SCROLL</span><button type="button" id="tlPanRBtn">&#x25B6;</button></div>
+    <div id="tlTopScroll"><div id="tlTopScrollInner" style="height:1px"></div></div>
+  </div>
+  <div class="tl-body" id="tlBody">
+    <div class="tl-heads" id="tlHeads"></div>
+    <div class="tl-scroll" id="tlScroll">
+      <div class="tl-inner" id="tlInner">
+        <div class="tl-ruler" id="tlRuler"></div>
+        <div id="tlLanes"></div>
+        <div class="playhead" id="playhead"></div>
+        <div class="hover-axis" id="hoverAxis"></div>
+        <div class="snap-line" id="snapLine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<input type="file" id="packInp" accept=".html,.htm,.json" hidden />
+<input type="file" id="htmlShotInp" accept=".html,.htm,.json" hidden />
+<input type="file" id="mediaInp" multiple accept="image/*,video/*,audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" hidden />
+<input type="file" id="slotVisInp" accept="image/*,video/*" hidden />
+<input type="file" id="slotAudInp" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" hidden />
+<input type="file" id="srtInp" accept=".srt,.vtt,.txt,.json" hidden />
+<input type="file" id="sfxDirInp" webkitdirectory directory multiple hidden />
+<input type="file" id="sfxAddDirInp" webkitdirectory directory multiple hidden />
+<input type="file" id="sfxAddFilesInp" multiple accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.aiff,.wma,.opus" hidden />
+<input type="file" id="sfxPackJsonInp" accept=".json,application/json" hidden />
+
+<div class="win-drop" id="winDrop"><h2 style="color:var(--acc);font-size:1.4rem">DROP TO LOAD</h2><p class="mut">Drop a .html/.json pack, images, videos &amp; audio.</p></div>
+
+<div class="modal" id="cmpModal"><div class="mbox" style="width:min(960px,96vw)"><div class="lr"><h3 id="cmpTitle">Compare Variants</h3><button class="btn-xs" onclick="$('cmpModal').classList.remove('on')">&times;</button></div><div class="cmp-grid" id="cmpGrid"></div></div></div>
+
+<div class="modal" id="launcherModal"><div class="mbox">
+  <div class="lr"><div><h1 style="font-size:1.35rem;font-weight:900">SUBARU<span style="color:var(--gold)">STUDIO.</span> <span style="color:var(--acc);font-size:.85rem">v7.0</span></h1><p class="note">Clean unified multi-track studio &middot; GitHub cloud sync &middot; Asset Catalog MP4 &middot; Zero-drop MP4 export.</p></div><button class="btn-xs" id="closeLaunchBtn">&times;</button></div>
+  <div class="drop" id="launchDrop" style="padding:18px"><b style="color:var(--acc);font-size:.95rem">Load Video Pack (.html / .json)</b><br><span class="mut">Drop any pack anywhere on this window</span></div>
+  <div class="blk"><div class="lr"><b>Paste Project HTML / JSON</b><button class="btn-xs btn-acc" onclick="loadPastedPack()">Load Pasted</button></div><textarea id="pastePackBox" style="height:56px" placeholder="Paste full project .html or .json..."></textarea></div>
+  <div id="resumeBox" style="display:none"></div><div id="recentProjBox"></div>
+  <div class="blk">
+    <div class="lr"><b>New Blank Project</b><button class="btn-xs" id="demoBtn">Load 3-Shot Sandbox</button></div>
+    <div class="g3"><label>Title<input type="text" id="npTitle" value="Untitled Video"/></label><label>Format<select id="npAspect"><option value="1080x1920">9:16 Shorts</option><option value="1920x1080">16:9 YouTube</option><option value="1080x1080">1:1 Square</option></select></label><label>Duration (s)<input type="number" id="npDur" min="5" max="900" value="30"/></label></div>
+    <button class="btn-acc" id="npCreateBtn">Create Blank Project</button>
+  </div>
+</div></div>
+
+<div class="modal" id="scModal"><div class="mbox"><div class="lr"><h3>Keyboard Shortcuts</h3><button class="btn-xs" id="closeScBtn">&times;</button></div><input id="scSearchInp" type="text" placeholder="Search shortcuts..." oninput="filterShortcuts(this.value)"/><div class="sc-grid" id="scGrid"></div></div></div>
+
+<div class="modal" id="plugModal"><div class="mbox"><div class="lr"><h3>Custom Plugins Manager</h3><button class="btn-xs" id="closePlugBtn">&times;</button></div><div id="plugList" style="display:flex;flex-direction:column;gap:5px"></div><div class="code-view" id="plugCodeView"></div><div class="lr"><label class="plug-auto-lbl"><input type="checkbox" id="plugAutoChkMod"/> Always enable plugins (remember in browser)</label><button class="btn-acc" id="plugTrustBtn">Enable All</button></div></div></div>
+
+<div class="modal" id="histModal"><div class="mbox" style="width:min(540px,95vw)"><div class="lr"><h3>Undo History &amp; Snapshots</h3><button class="btn-xs" onclick="$('histModal').classList.remove('on')">&times;</button></div><div class="sec"><span>Undo Steps</span><button class="btn-xs btn-red" onclick="undoStack=[];undoLbls=[];redoStack=[];redoLbls=[];updUndoUI();openHistModal()">Clear</button></div><div id="histUndoList" style="display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto"></div><div class="sec"><span>IndexedDB Snapshots (last 5)</span><button class="btn-xs btn-acc" onclick="idbSaveSnapshotNow().then(openHistModal)">Save Snapshot</button></div><div id="histSnapList" style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto"></div></div></div>
+
+<div class="modal" id="sfxTrimModal"><div class="mbox" style="width:min(680px,96vw)"><div class="lr"><h3 id="stTitle">SFX Waveform Trimmer</h3><button class="btn-xs" onclick="closeSfxTrimModal()">&times;</button></div><div class="trim-cv-wrap"><canvas id="stWaveCv" width="640" height="150"></canvas></div><div class="lr"><span class="mut" id="stReadout"></span><span class="mut" id="stTotal"></span></div><div class="g2"><label>In (s)<input id="stInInp" type="number" step="0.01" min="0" oninput="stInpSync()"/></label><label>Dur (s)<input id="stDurInp" type="number" step="0.01" min="0.04" oninput="stInpSync()"/></label></div><div class="lr"><div class="row"><button class="btn-xs btn-gold" onclick="stPlaySlice()">&#x25B6; Play Slice</button><button class="btn-xs" onclick="stResetFull()">Reset Full</button></div><div class="row"><button class="btn-xs" onclick="closeSfxTrimModal()">Cancel</button><button class="btn-xs btn-acc" onclick="stApplyTrim()">Apply Trim</button></div></div></div></div>
+
+<div class="modal" id="expModal"><div class="mbox" style="width:min(540px,95vw)">
+  <div class="lr"><h3>Export Video</h3><button class="btn-xs" id="closeExpBtn">&times;</button></div>
+  <div class="row" style="gap:4px"><button class="btn-xs" style="flex:1" onclick="setExpPreset(540,960,24,3500000)">540p</button><button class="btn-xs" style="flex:1" onclick="setExpPreset(720,1280,30,6000000)">720p30</button><button class="btn-xs btn-acc" style="flex:1" onclick="setExpPreset(1080,1920,30,14000000)">1080p30</button><button class="btn-xs btn-gold" style="flex:1" onclick="setExpPreset(1080,1920,60,22000000)">1080p60</button><button class="btn-xs" style="flex:1" onclick="setExpPreset(1440,2560,30,24000000)">1440p</button><button class="btn-xs" style="flex:1" onclick="setExpPreset(2160,3840,30,40000000)">4K</button></div>
+  <div id="expChecks" style="display:flex;flex-direction:column;gap:4px"></div>
+  <div class="g2"><label>Engine<select id="expEngineSel"><option value="webcodecs">Frame-by-Frame MP4 (Zero Drop)</option><option value="mediarecorder">Realtime MediaRecorder</option></select></label><label>Resolution<select id="expAspectSel"><option value="1080x1920">1080x1920 (9:16)</option><option value="1920x1080">1920x1080 (16:9)</option><option value="1080x1080">1080x1080 (1:1)</option></select></label><label>FPS<select id="expFpsSel"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label><label>Bitrate<select id="expBpsSel"><option value="10000000">10 Mbps</option><option value="16000000">16 Mbps</option><option value="24000000">24 Mbps</option></select></label></div>
+  <label>Filename<input type="text" id="expNameInp"/></label>
+  <label class="chk"><input type="checkbox" id="expPhChk"/> Show placeholder hints on export</label>
+  <p class="note" id="expNote"></p>
+  <div class="exp-prog" id="expProgWrap"><div class="lr"><b id="expProgLbl" style="color:var(--acc)">Exporting...</b><span id="expProgPct" class="mut">0%</span></div><div class="exp-track"><div id="expProgFill"></div></div></div>
+  <div class="g2"><button class="btn-acc" id="expFullGoBtn" style="padding:8px">Export Full Video</button><button id="expShotGoBtn" style="padding:8px">Export Active Shot</button></div>
+  <div class="g3"><button class="btn-xs btn-gold" onclick="exportIORange()">Export In-Out</button><button class="btn-xs" onclick="runExpAudioCheck()">Check LUFS / Peak</button><button class="btn-xs" onclick="exportMissingListTxt()">Missing (.txt)</button></div>
+  <button id="expWavBtn" style="width:100%" onclick="exportAudioWAV()">Export Audio Only (.wav 48kHz)</button>
+  <div id="expAudioChkOut" class="note" style="text-align:center"></div>
+</div></div>
+
+<div class="modal" id="ghModal"><div class="mbox" style="width:min(540px,95vw)">
+  <div class="lr"><h3>GitHub Cloud Storage &amp; AI Context Exports</h3><button class="btn-xs" id="ghM_cls">&times;</button></div>
+  <p class="note">Reads <b>asset_manifest.json</b> from your public GitHub repo via CORS-safe jsDelivr CDN so media loads with zero baked binaries.</p>
+  <div class="g3"><label>GitHub Username<input id="ghM_own" type="text" placeholder="yourname"/></label><label>Repo Name<input id="ghM_rep" type="text"/></label><label>Branch<input id="ghM_br" type="text"/></label></div>
+  <label class="chk"><input id="ghM_auto" type="checkbox"/> Auto-pull missing assets when loading a pack</label>
+  <div class="row"><button class="btn-xs" id="ghM_impBtn">Import config / manifest JSON</button><button class="btn-xs btn-gold" id="ghM_testBtn">Test Connection</button><button class="btn-xs btn-acc" id="ghM_pullBtn" style="margin-left:auto">Pull Missing Assets</button></div>
+  <div class="sep"></div>
+  <div class="row"><select id="ghM_catSrc" style="width:165px"><option value="pool">Loaded Project Assets</option><option value="manifest">All GitHub Images</option></select><button class="btn-xs btn-gold" id="ghM_catBtn">Catalog MP4</button><button class="btn-xs" id="ghM_stripBtn">Shot Strip PNG</button><button class="btn-xs" id="ghM_liteBtn">Lite JSON</button></div>
+  <div id="ghM_stat" class="note" style="color:var(--acc);min-height:18px"></div>
+</div></div>
+
+<script src="Subaru%20Modules/01_data_presets.js"></script>
+<script src="Subaru%20Modules/02_core_io.js"></script>
+<script src="Subaru%20Modules/03_audio_sfx.js"></script>
+<script src="Subaru%20Modules/04_renderer_fx_export.js"></script>
+<script src="Subaru%20Modules/05_timeline.js"></script>
+<script src="Subaru%20Modules/06_library_showcases.js"></script>
+<script src="Subaru%20Modules/07_inspector_stage_sv2.js"></script>
+<script src="Subaru%20Modules/08_tracking_github.js"></script>
+</body>
+</html>

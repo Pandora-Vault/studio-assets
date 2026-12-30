@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChessCinema 30s Style Test - SubaruStudio Pack</title>
+<style>
+  body{margin:0;padding:24px;background:#0f0f11;color:#f0f0f3;font-family:system-ui,sans-serif}
+  .c{max-width:820px;margin:auto;background:#18181b;border:1px solid #2e2e36;border-radius:8px;padding:18px}
+  h1{margin:0 0 6px;color:#FFD400;font-size:1.3rem}
+  p{margin:6px 0;color:#b8b8c4;line-height:1.45}
+  code{background:#111;padding:2px 6px;border-radius:4px;color:#00cae0}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>ChessCinema 30s Style Test (16:9)</h1>
+  <p>6 shots &middot; 30.0s &middot; 1920&times;1080 &middot; Drop onto <b>SubaruStudio v7</b> &rarr; click <b>Enable</b> on the plugin bar &rarr; hit <b>Play</b>.</p>
+  <p>Includes: sliding vertical eval bar, dark Chess.com-style Coach cards, <b>Show Line</b> counter-move chip, <b><code>!!</code> Brilliant</b> shockwave, <b><code>e5 is PURE EVIL</code> + Evil Levy laser blast</b> (built-in fallback portrait + real image slot), and animated <b>Game Review Graph</b> outro.</p>
+  <p>Try switching <b>A / B / C</b> variants on Shots 1&ndash;5 to compare card placements!</p>
+</div>
+
+<script type="application/json" id="pagetwo-meta">
+{
+  "title": "ChessCinema 30s Style Test",
+  "description": "30-second 16:9 visual & animation proof for movie-analysed-like-chess videos in SubaruStudio v7.",
+  "tags": ["chess", "movies", "analysis", "test"],
+  "sources": [],
+  "projectId": "chesscinema_30s_test"
+}
+</script>
+
+<script type="application/json" id="pagetwo-pack">
+{
+  "schemaVersion": 6,
+  "title": "ChessCinema 30s Style Test",
+  "w": 1920,
+  "h": 1080,
+  "dur": 30,
+  "fps": 30,
+  "bps": 16000000,
+  "outName": "chesscinema_30s_test",
+  "grain": 4,
+  "progOn": false,
+  "syncMediaABC": true,
+  "exportPlaceholders": false,
+  "faceTrackGlobal": false,
+  "ftGlobal": "off",
+  "markers": [
+    {"id": "mk1", "t": 0, "label": "Book", "color": "#a88865"},
+    {"id": "mk2", "t": 4.5, "label": "Great!", "color": "#5c8bb0"},
+    {"id": "mk3", "t": 9.5, "label": "Inacc?!", "color": "#f7c631"},
+    {"id": "mk4", "t": 14.5, "label": "Brilliant!!", "color": "#1baca6"},
+    {"id": "mk5", "t": 19.8, "label": "PURE EVIL", "color": "#ff1a34"},
+    {"id": "mk6", "t": 25.0, "label": "Game Review", "color": "#FFD400"}
+  ],
+  "tracks": {
+    "vfxCount": 3,
+    "fxCount": 2,
+    "sfxCount": 2,
+    "voCount": 1,
+    "bgmCount": 1,
+    "locks": {},
+    "hides": {},
+    "mutes": {},
+    "solos": {}
+  },
+  "subCfg": {
+    "style": "pill",
+    "font": "montserrat",
+    "y": 90,
+    "size": 44,
+    "maxW": 78,
+    "stroke": 10,
+    "shadow": 14,
+    "caps": false,
+    "autoNums": true,
+    "kwPop": true,
+    "glowAmt": 18,
+    "neonPal": "cyber",
+    "blurAnim": true,
+    "accent": "#FFD400",
+    "red": "#FF3B4E",
+    "green": "#2EE66B",
+    "yellowWords": "book,great,graph,review,line,opening",
+    "redWords": "evil,blunder,removed,pure,mistake,trap",
+    "greenWords": "brilliant,clean,crushes,winning",
+    "rawSrt": ""
+  },
+  "audioCfg": {
+    "normOn": false,
+    "voVol": 100,
+    "voOffset": 0,
+    "voMute": false,
+    "voClips": [],
+    "bgmVol": 22,
+    "bgmOffset": 0,
+    "bgmFadeIn": 0.3,
+    "bgmFadeOut": 0.8,
+    "bgmMute": false,
+    "bgmClips": [],
+    "autoDuck": true,
+    "duckAmt": 55,
+    "silences": [],
+    "sfxMaster": 100,
+    "sfxOn": true,
+    "sfxClips": [
+      {"id": "sx1", "source": "builtin", "kind": "click", "name": "Move Click", "start": 0.15, "inT": 0, "dur": 0.18, "vol": 0.75, "lane": 0, "disabled": false},
+      {"id": "sx2", "source": "builtin", "kind": "ding", "name": "Great Ding", "start": 4.7, "inT": 0, "dur": 0.45, "vol": 0.8, "lane": 0, "disabled": false},
+      {"id": "sx3", "source": "builtin", "kind": "whoosh", "name": "Swipe In", "start": 4.45, "inT": 0, "dur": 0.35, "vol": 0.55, "lane": 1, "disabled": false},
+      {"id": "sx4", "source": "builtin", "kind": "wrong", "name": "Inaccuracy", "start": 9.7, "inT": 0, "dur": 0.45, "vol": 0.72, "lane": 0, "disabled": false},
+      {"id": "sx5", "source": "builtin", "kind": "click", "name": "Show Line", "start": 10.65, "inT": 0, "dur": 0.16, "vol": 0.65, "lane": 1, "disabled": false},
+      {"id": "sx6", "source": "builtin", "kind": "riser", "name": "Brilliant Build", "start": 14.05, "inT": 0, "dur": 0.7, "vol": 0.55, "lane": 1, "disabled": false},
+      {"id": "sx7", "source": "builtin", "kind": "chime", "name": "Brilliant!!", "start": 14.75, "inT": 0, "dur": 0.85, "vol": 0.9, "lane": 0, "disabled": false},
+      {"id": "sx8", "source": "builtin", "kind": "horror", "name": "Evil Sting", "start": 19.8, "inT": 0, "dur": 1.3, "vol": 0.82, "lane": 1, "disabled": false},
+      {"id": "sx9", "source": "builtin", "kind": "boom", "name": "Laser Blast", "start": 20.12, "inT": 0, "dur": 1.1, "vol": 0.95, "lane": 0, "disabled": false},
+      {"id": "sx10", "source": "builtin", "kind": "glitch", "name": "Beam Zap", "start": 20.45, "inT": 0, "dur": 0.7, "vol": 0.7, "lane": 1, "disabled": false},
+      {"id": "sx11", "source": "builtin", "kind": "shutter", "name": "Snap Back", "start": 24.92, "inT": 0, "dur": 0.28, "vol": 0.7, "lane": 0, "disabled": false},
+      {"id": "sx12", "source": "builtin", "kind": "notif", "name": "Review Pop", "start": 25.15, "inT": 0, "dur": 0.5, "vol": 0.8, "lane": 1, "disabled": false}
+    ]
+  },
+  "shots": [
+    {
+      "id": "sh1",
+      "name": "1 - Book Move (Opening)",
+      "start": 0,
+      "end": 4.5,
+      "active": "A",
+      "disabled": false,
+      "notes": "Test shot 1: vertical eval bar + dark Book Move card. Drop any movie clip onto Background to preview live over footage.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Top-Right Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.04, "ken": 0.04, "bri": 88, "vig": 30, "trans": "cut", "transDur": 0.2},
+          "overlays": [
+            {"id": "hud1", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 4.5, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.0, "val2": 0.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 1 · OPENING", "sub": "stage"},
+            {"id": "cd1", "type": "custom_plugin", "fn": "chessCard", "name": "Book Card", "off": 0.2, "dur": 4.2, "x": 74, "y": 24, "scale": 1, "anim": "none", "lane": 1, "label1": "book", "label2": "\"Nice weather, isn't it?\"", "text": "is a book move", "sub": "Polite opening theory. Neither side tips their hand yet.", "val1": 0.4, "prefix": "A"}
+          ],
+          "vfx": [{"id": "fx1a", "type": "vignette", "off": 0, "dur": 4.5, "intensity": 34, "lane": 0}],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Left-Mid Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.04, "ken": 0.04, "bri": 88, "vig": 30, "trans": "cut", "transDur": 0.2},
+          "overlays": [
+            {"id": "hud1b", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 4.5, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.0, "val2": 0.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 1 · OPENING", "sub": "stage"},
+            {"id": "cd1b", "type": "custom_plugin", "fn": "chessCard", "name": "Book Card", "off": 0.2, "dur": 4.2, "x": 31, "y": 50, "scale": 0.96, "anim": "none", "lane": 1, "label1": "book", "label2": "\"Nice weather, isn't it?\"", "text": "is a book move", "sub": "Polite opening theory. Neither side tips their hand yet.", "val1": 0.4, "prefix": "B"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Compact Strip",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.04, "ken": 0.04, "bri": 88, "vig": 30, "trans": "cut", "transDur": 0.2},
+          "overlays": [
+            {"id": "hud1c", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 4.5, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.0, "val2": 0.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 1 · OPENING", "sub": "stage"},
+            {"id": "cd1c", "type": "custom_plugin", "fn": "chessCard", "name": "Book Strip", "off": 0.2, "dur": 4.2, "x": 54, "y": 14, "scale": 1, "anim": "none", "lane": 1, "label1": "book", "label2": "\"Nice weather, isn't it?\"", "text": "is a book move", "sub": "Opening theory.", "val1": 0.4, "prefix": "C"}
+          ],
+          "vfx": [],
+          "sfx": []
+        }
+      }
+    },
+    {
+      "id": "sh2",
+      "name": "2 - Great Move (!)",
+      "start": 4.5,
+      "end": 9.5,
+      "active": "A",
+      "disabled": false,
+      "notes": "Steel blue Great Move badge with eval swing from +0.40 to +2.80.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Top-Right Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.08, "ken": 0.04, "bri": 86, "vig": 32, "trans": "pushL", "transDur": 0.25},
+          "overlays": [
+            {"id": "hud2", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.4, "val2": 2.8, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 5 · TEMPO", "sub": "stage"},
+            {"id": "cd2", "type": "custom_plugin", "fn": "chessCard", "name": "Great Card", "off": 0.18, "dur": 4.6, "x": 74, "y": 24, "scale": 1, "anim": "none", "lane": 1, "label1": "great", "label2": "\"Ask that again.\"", "text": "is a great move", "sub": "Only good reply in a sharp position. Steals the tempo instantly.", "val1": 2.8, "prefix": "A"}
+          ],
+          "vfx": [{"id": "fx2a", "type": "zoom_punch", "off": 0, "dur": 0.35, "intensity": 10, "lane": 0}],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Left-Mid Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.08, "ken": 0.04, "bri": 86, "vig": 32, "trans": "pushL", "transDur": 0.25},
+          "overlays": [
+            {"id": "hud2b", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.4, "val2": 2.8, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 5 · TEMPO", "sub": "stage"},
+            {"id": "cd2b", "type": "custom_plugin", "fn": "chessCard", "name": "Great Card", "off": 0.18, "dur": 4.6, "x": 31, "y": 50, "scale": 0.96, "anim": "none", "lane": 1, "label1": "great", "label2": "\"Ask that again.\"", "text": "is a great move", "sub": "Only good reply in a sharp position. Steals the tempo instantly.", "val1": 2.8, "prefix": "B"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Compact Strip",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.08, "ken": 0.04, "bri": 86, "vig": 32, "trans": "pushL", "transDur": 0.25},
+          "overlays": [
+            {"id": "hud2c", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 0.4, "val2": 2.8, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 5 · TEMPO", "sub": "stage"},
+            {"id": "cd2c", "type": "custom_plugin", "fn": "chessCard", "name": "Great Strip", "off": 0.18, "dur": 4.6, "x": 54, "y": 14, "scale": 1, "anim": "none", "lane": 1, "label1": "great", "label2": "\"Ask that again.\"", "text": "is a great move", "sub": "Only move that keeps the advantage.", "val1": 2.8, "prefix": "C"}
+          ],
+          "vfx": [],
+          "sfx": []
+        }
+      }
+    },
+    {
+      "id": "sh3",
+      "name": "3 - Inaccuracy (?!) + Show Line",
+      "start": 9.5,
+      "end": 14.5,
+      "active": "A",
+      "disabled": false,
+      "notes": "Yellow Inaccuracy badge with animated Show Line / Better Was bar sliding open at 0.6s.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Top-Right Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.06, "ken": 0.03, "bri": 84, "vig": 34, "trans": "crossfade", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud3", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 2.8, "val2": 1.1, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 8 · DRIFT", "sub": "stage"},
+            {"id": "cd3", "type": "custom_plugin", "fn": "chessCard", "name": "Inaccuracy Card", "off": 0.15, "dur": 4.7, "x": 74, "y": 25, "scale": 1, "anim": "none", "lane": 1, "label1": "inaccuracy", "label2": "\"Wait, I have a theory...\"", "text": "is an inaccuracy", "sub": "Over-explains the plan and gives Black an easy counter.", "val1": 1.1, "suffix": "Show Line: Better was \"Keep quiet\" (+3.10)", "prefix": "A"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Left-Mid Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.06, "ken": 0.03, "bri": 84, "vig": 34, "trans": "crossfade", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud3b", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 2.8, "val2": 1.1, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 8 · DRIFT", "sub": "stage"},
+            {"id": "cd3b", "type": "custom_plugin", "fn": "chessCard", "name": "Inaccuracy Card", "off": 0.15, "dur": 4.7, "x": 31, "y": 50, "scale": 0.96, "anim": "none", "lane": 1, "label1": "inaccuracy", "label2": "\"Wait, I have a theory...\"", "text": "is an inaccuracy", "sub": "Over-explains the plan and gives Black an easy counter.", "val1": 1.1, "suffix": "Show Line: Better was \"Keep quiet\" (+3.10)", "prefix": "B"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Compact Strip",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.06, "ken": 0.03, "bri": 84, "vig": 34, "trans": "crossfade", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud3c", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.0, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 2.8, "val2": 1.1, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 8 · DRIFT", "sub": "stage"},
+            {"id": "cd3c", "type": "custom_plugin", "fn": "chessCard", "name": "Inaccuracy Strip", "off": 0.15, "dur": 4.7, "x": 54, "y": 14, "scale": 1, "anim": "none", "lane": 1, "label1": "inaccuracy", "label2": "\"Wait, I have a theory...\"", "text": "is an inaccuracy", "sub": "Gives Black counterplay.", "val1": 1.1, "suffix": "Better: Keep quiet (+3.10)", "prefix": "C"}
+          ],
+          "vfx": [],
+          "sfx": []
+        }
+      }
+    },
+    {
+      "id": "sh4",
+      "name": "4 - Brilliant Move (!!)",
+      "start": 14.5,
+      "end": 19.8,
+      "active": "A",
+      "disabled": false,
+      "notes": "Teal Brilliant badge with shockwave ring burst + eval surging to +6.40.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Top-Right Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.1, "ken": 0.05, "bri": 90, "vig": 26, "trans": "zoomIn", "transDur": 0.28},
+          "overlays": [
+            {"id": "hud4", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.3, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 1.1, "val2": 6.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 11 · SACRIFICE", "sub": "stage"},
+            {"id": "cd4", "type": "custom_plugin", "fn": "chessCard", "name": "Brilliant Card", "off": 0.2, "dur": 4.9, "x": 74, "y": 24, "scale": 1, "anim": "none", "lane": 1, "label1": "brilliant", "label2": "\"Check your coat pocket.\"", "text": "is brilliant", "sub": "Sound queen sacrifice! Deflects the defender and traps the king.", "val1": 6.4, "prefix": "A"}
+          ],
+          "vfx": [{"id": "fx4a", "type": "flash", "off": 0.18, "dur": 0.22, "intensity": 20, "color": "#1baca6", "lane": 0}],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Left-Mid Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.1, "ken": 0.05, "bri": 90, "vig": 26, "trans": "zoomIn", "transDur": 0.28},
+          "overlays": [
+            {"id": "hud4b", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.3, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 1.1, "val2": 6.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 11 · SACRIFICE", "sub": "stage"},
+            {"id": "cd4b", "type": "custom_plugin", "fn": "chessCard", "name": "Brilliant Card", "off": 0.2, "dur": 4.9, "x": 31, "y": 50, "scale": 0.96, "anim": "none", "lane": 1, "label1": "brilliant", "label2": "\"Check your coat pocket.\"", "text": "is brilliant", "sub": "Sound queen sacrifice! Deflects the defender and traps the king.", "val1": 6.4, "prefix": "B"}
+          ],
+          "vfx": [{"id": "fx4b", "type": "flash", "off": 0.18, "dur": 0.22, "intensity": 20, "color": "#1baca6", "lane": 0}],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Compact Strip",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.1, "ken": 0.05, "bri": 90, "vig": 26, "trans": "zoomIn", "transDur": 0.28},
+          "overlays": [
+            {"id": "hud4c", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.3, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 1.1, "val2": 6.4, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 11 · SACRIFICE", "sub": "stage"},
+            {"id": "cd4c", "type": "custom_plugin", "fn": "chessCard", "name": "Brilliant Strip", "off": 0.2, "dur": 4.9, "x": 54, "y": 14, "scale": 1, "anim": "none", "lane": 1, "label1": "brilliant", "label2": "\"Check your coat pocket.\"", "text": "is brilliant", "sub": "Deflects the defender!", "val1": 6.4, "prefix": "C"}
+          ],
+          "vfx": [],
+          "sfx": []
+        }
+      }
+    },
+    {
+      "id": "sh5",
+      "name": "5 - PURE EVIL + Evil Levy Lasers",
+      "start": 19.8,
+      "end": 25.0,
+      "active": "A",
+      "disabled": false,
+      "notes": "SIGNATURE GAG! Drop evil_levy.png onto the 'Evil Levy Lasers' overlay slot to swap the built-in stylized portrait for the real meme image.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Right Laser Attack",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.12, "ken": 0.04, "bri": 68, "vig": 55, "trans": "dipRed", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud5", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.2, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 6.4, "val2": -12.0, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 12 · PURE EVIL", "sub": "evil"},
+            {"id": "cd5", "type": "custom_plugin", "fn": "chessCard", "name": "PURE EVIL Card", "off": 0.08, "dur": 5.0, "x": 36, "y": 32, "scale": 1.04, "anim": "none", "lane": 1, "label1": "evil", "label2": "\"e5\"", "text": "is PURE EVIL", "sub": "Not just a blunder. A crime against chess.", "val1": -99, "suffix": "Show Line: Better was literally resigning", "prefix": "A"},
+            {"id": "lv5", "type": "custom_plugin", "fn": "evilLaser", "name": "Evil Levy Lasers (Drop PNG)", "off": 0.25, "dur": 4.2, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 2, "text": "and blunders... must be removed.", "val1": 36, "val2": 32, "label1": "right"}
+          ],
+          "vfx": [
+            {"id": "fx5a", "type": "shake", "off": 0.35, "dur": 1.4, "intensity": 12, "lane": 0},
+            {"id": "fx5b", "type": "red_vig", "off": 0, "dur": 4.6, "intensity": 65, "color": "#cc0018", "lane": 1}
+          ],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Left Laser Attack",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.12, "ken": 0.04, "bri": 68, "vig": 55, "trans": "dipRed", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud5b", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.2, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 6.4, "val2": -12.0, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 12 · PURE EVIL", "sub": "evil"},
+            {"id": "cd5b", "type": "custom_plugin", "fn": "chessCard", "name": "PURE EVIL Card", "off": 0.08, "dur": 5.0, "x": 66, "y": 32, "scale": 1.04, "anim": "none", "lane": 1, "label1": "evil", "label2": "\"e5\"", "text": "is PURE EVIL", "sub": "Not just a blunder. A crime against chess.", "val1": -99, "suffix": "Show Line: Better was literally resigning", "prefix": "A"},
+            {"id": "lv5b", "type": "custom_plugin", "fn": "evilLaser", "name": "Evil Levy Lasers (Drop PNG)", "off": 0.25, "dur": 4.2, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 2, "text": "and blunders... must be removed.", "val1": 66, "val2": 32, "label1": "left"}
+          ],
+          "vfx": [
+            {"id": "fx5ba", "type": "shake", "off": 0.35, "dur": 1.4, "intensity": 12, "lane": 0},
+            {"id": "fx5bb", "type": "red_vig", "off": 0, "dur": 4.6, "intensity": 65, "color": "#cc0018", "lane": 1}
+          ],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Clean No-Laser",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.12, "ken": 0.04, "bri": 68, "vig": 55, "trans": "glitchSlices", "transDur": 0.22},
+          "overlays": [
+            {"id": "hud5c", "type": "custom_plugin", "fn": "chessHud", "name": "Eval Bar HUD", "off": 0, "dur": 5.2, "x": 50, "y": 50, "scale": 1, "anim": "none", "lane": 0, "val1": 6.4, "val2": -12.0, "label1": "HERO", "label2": "VILLAIN", "prefix": "MOVE 12 · PURE EVIL", "sub": "evil"},
+            {"id": "cd5c", "type": "custom_plugin", "fn": "chessCard", "name": "PURE EVIL Card", "off": 0.08, "dur": 5.0, "x": 52, "y": 38, "scale": 1.14, "anim": "none", "lane": 1, "label1": "evil", "label2": "\"e5\"", "text": "is PURE EVIL", "sub": "Not just a blunder. A crime against chess.", "val1": -99, "suffix": "Show Line: Better was literally resigning", "prefix": "A"}
+          ],
+          "vfx": [{"id": "fx5ca", "type": "shake", "off": 0.15, "dur": 0.6, "intensity": 14, "lane": 0}],
+          "sfx": []
+        }
+      }
+    },
+    {
+      "id": "sh6",
+      "name": "6 - Game Review Graph Outro",
+      "start": 25.0,
+      "end": 30.0,
+      "active": "A",
+      "disabled": false,
+      "notes": "Animated Chess.com-style Game Review card with live-drawing eval spike graph, counting accuracy %, and PURE EVIL tally row.",
+      "expectedFile": "",
+      "variants": {
+        "A": {
+          "label": "A - Full Review Card",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.0, "ken": 0.02, "bri": 60, "vig": 50, "trans": "crossfade", "transDur": 0.3},
+          "overlays": [
+            {"id": "rev6", "type": "custom_plugin", "fn": "gameReview", "name": "Game Review Outro", "off": 0, "dur": 5.0, "x": 50, "y": 46, "scale": 1, "anim": "none", "lane": 0, "label1": "HERO", "label2": "VILLAIN", "val1": 96.2, "val2": 41.8, "prefix": "2450", "suffix": "320", "text": "0 - 1 (RESIGNED AFTER LASER)"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "B": {
+          "label": "B - Zoomed Graph",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.0, "ken": 0.02, "bri": 60, "vig": 50, "trans": "crossfade", "transDur": 0.3},
+          "overlays": [
+            {"id": "rev6b", "type": "custom_plugin", "fn": "gameReview", "name": "Game Review Outro", "off": 0, "dur": 5.0, "x": 50, "y": 46, "scale": 1.08, "anim": "none", "lane": 0, "label1": "HERO", "label2": "VILLAIN", "val1": 96.2, "val2": 41.8, "prefix": "2450", "suffix": "320", "text": "WHO REALLY WON?"}
+          ],
+          "vfx": [],
+          "sfx": []
+        },
+        "C": {
+          "label": "C - Compact",
+          "bg": {"mode": "bleed", "fit": "cover", "zoom": 1.0, "ken": 0.02, "bri": 60, "vig": 50, "trans": "fade", "transDur": 0.3},
+          "overlays": [
+            {"id": "rev6c", "type": "custom_plugin", "fn": "gameReview", "name": "Game Review Outro", "off": 0, "dur": 5.0, "x": 50, "y": 46, "scale": 0.9, "anim": "none", "lane": 0, "label1": "HERO", "label2": "VILLAIN", "val1": 96.2, "val2": 41.8, "prefix": "2450", "suffix": "320", "text": "COMMENT YOUR VERDICT"}
+          ],
+          "vfx": [],
+          "sfx": []
+        }
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "c1", "start": 0.25, "end": 4.2,
+      "text": "Clean opening theory — zero silent typing walls.",
+      "words": [
+        {"w": "Clean", "s": 0.25, "e": 0.75}, {"w": "opening", "s": 0.75, "e": 1.3},
+        {"w": "theory", "s": 1.3, "e": 1.9}, {"w": "—", "s": 1.9, "e": 2.15},
+        {"w": "zero", "s": 2.15, "e": 2.6}, {"w": "silent", "s": 2.6, "e": 3.15},
+        {"w": "typing", "s": 3.15, "e": 3.65}, {"w": "walls.", "s": 3.65, "e": 4.2}
+      ]
+    },
+    {
+      "id": "c2", "start": 4.75, "end": 9.1,
+      "text": "One great line flips the entire eval bar.",
+      "words": [
+        {"w": "One", "s": 4.75, "e": 5.2}, {"w": "great", "s": 5.2, "e": 5.75},
+        {"w": "line", "s": 5.75, "e": 6.25}, {"w": "flips", "s": 6.25, "e": 6.8},
+        {"w": "the", "s": 6.8, "e": 7.1}, {"w": "entire", "s": 7.1, "e": 7.75},
+        {"w": "eval", "s": 7.75, "e": 8.4}, {"w": "bar.", "s": 8.4, "e": 9.1}
+      ]
+    },
+    {
+      "id": "c3", "start": 9.75, "end": 14.1,
+      "text": "An inaccuracy lets Black breathe — show the better line.",
+      "words": [
+        {"w": "An", "s": 9.75, "e": 10.05}, {"w": "inaccuracy", "s": 10.05, "e": 10.8},
+        {"w": "lets", "s": 10.8, "e": 11.2}, {"w": "Black", "s": 11.2, "e": 11.65},
+        {"w": "breathe", "s": 11.65, "e": 12.15}, {"w": "—", "s": 12.15, "e": 12.35},
+        {"w": "show", "s": 12.35, "e": 12.7}, {"w": "the", "s": 12.7, "e": 12.95},
+        {"w": "better", "s": 12.95, "e": 13.5}, {"w": "line.", "s": 13.5, "e": 14.1}
+      ]
+    },
+    {
+      "id": "c4", "start": 14.75, "end": 19.3,
+      "text": "Then boom — a brilliant sacrifice crushes the room.",
+      "words": [
+        {"w": "Then", "s": 14.75, "e": 15.2}, {"w": "boom", "s": 15.2, "e": 15.75},
+        {"w": "—", "s": 15.75, "e": 15.95}, {"w": "a", "s": 15.95, "e": 16.15},
+        {"w": "brilliant", "s": 16.15, "e": 16.95}, {"w": "sacrifice", "s": 16.95, "e": 17.85},
+        {"w": "crushes", "s": 17.85, "e": 18.45}, {"w": "the", "s": 18.45, "e": 18.75},
+        {"w": "room.", "s": 18.75, "e": 19.3}
+      ]
+    },
+    {
+      "id": "c5", "start": 20.0, "end": 24.6,
+      "text": "Wait... e5 is PURE EVIL. Blunders must be removed.",
+      "words": [
+        {"w": "Wait...", "s": 20.0, "e": 20.55}, {"w": "e5", "s": 20.55, "e": 20.95},
+        {"w": "is", "s": 20.95, "e": 21.2}, {"w": "PURE", "s": 21.2, "e": 21.75},
+        {"w": "EVIL.", "s": 21.75, "e": 22.35}, {"w": "Blunders", "s": 22.35, "e": 23.05},
+        {"w": "must", "s": 23.05, "e": 23.5}, {"w": "be", "s": 23.5, "e": 23.8},
+        {"w": "removed.", "s": 23.8, "e": 24.6}
+      ]
+    },
+    {
+      "id": "c6", "start": 25.25, "end": 29.6,
+      "text": "Narrated game review plus live eval graph. Zero dead air.",
+      "words": [
+        {"w": "Narrated", "s": 25.25, "e": 25.85}, {"w": "game", "s": 25.85, "e": 26.2},
+        {"w": "review", "s": 26.2, "e": 26.7}, {"w": "plus", "s": 26.7, "e": 27.05},
+        {"w": "live", "s": 27.05, "e": 27.4}, {"w": "eval", "s": 27.4, "e": 27.85},
+        {"w": "graph.", "s": 27.85, "e": 28.3}, {"w": "Zero", "s": 28.3, "e": 28.7},
+        {"w": "dead", "s": 28.7, "e": 29.1}, {"w": "air.", "s": 29.1, "e": 29.6}
+      ]
+    }
+  ]
+}
+</script>
+
+<script type="text/pagetwo-plugin" id="pagetwo-plugin">
+const CC_BADGES = {
+  brilliant:  { col: '#1baca6', sym: '!!', label: 'brilliant',    glow: true },
+  great:      { col: '#5c8bb0', sym: '!',  label: 'great' },
+  best:       { col: '#96bc4b', sym: '★',  label: 'best' },
+  excellent:  { col: '#96bc4b', sym: '▲',  label: 'excellent' },
+  good:       { col: '#95af8a', sym: '✓',  label: 'good' },
+  book:       { col: '#a88865', sym: 'B',  label: 'book' },
+  inaccuracy: { col: '#f7c631', sym: '?!', label: 'inaccuracy' },
+  mistake:    { col: '#e6912c', sym: '?',  label: 'mistake' },
+  miss:       { col: '#ee6b5a', sym: '✕',  label: 'miss' },
+  blunder:    { col: '#ca3431', sym: '??', label: 'blunder' },
+  tricky:     { col: '#9b59b6', sym: '!?', label: 'tricky' },
+  forced:     { col: '#6ab04c', sym: '→',  label: 'forced' },
+  evil:       { col: '#ff1a34', sym: '!!', label: 'PURE EVIL',    evil: true }
+};
+
+function ccDrawBadge(c2, x, y, r, kind, lt, U) {
+  const b = CC_BADGES[kind] || CC_BADGES.good;
+  c2.save();
+  c2.translate(x, y);
+  if (b.glow || b.evil) {
+    const p = U.clamp(lt / 0.55);
+    if (p < 1) {
+      c2.save();
+      c2.strokeStyle = b.col;
+      c2.globalAlpha = (1 - p) * 0.85;
+      c2.lineWidth = Math.max(2, r * 0.14);
+      c2.beginPath(); c2.arc(0, 0, r * (1 + p * 0.9), 0, Math.PI * 2); c2.stroke();
+      c2.restore();
+    }
+    c2.shadowColor = b.col;
+    c2.shadowBlur = b.evil ? (18 + 8 * Math.sin(lt * 18)) : 18;
+  }
+  c2.fillStyle = b.evil ? '#2a0409' : b.col;
+  c2.beginPath(); c2.arc(0, 0, r, 0, Math.PI * 2); c2.fill();
+  if (b.evil) {
+    c2.strokeStyle = '#ff1a34';
+    c2.lineWidth = Math.max(3, r * 0.14);
+    c2.stroke();
+    c2.shadowBlur = 10;
+    c2.fillStyle = '#ff2a44';
+    c2.beginPath(); c2.ellipse(-r * 0.32, -r * 0.08, r * 0.22, r * 0.13, -0.2, 0, Math.PI * 2); c2.fill();
+    c2.beginPath(); c2.ellipse( r * 0.32, -r * 0.08, r * 0.22, r * 0.13,  0.2, 0, Math.PI * 2); c2.fill();
+    c2.fillStyle = '#fff';
+    c2.beginPath(); c2.arc(-r * 0.32, -r * 0.08, r * 0.06, 0, Math.PI * 2); c2.fill();
+    c2.beginPath(); c2.arc( r * 0.32, -r * 0.08, r * 0.06, 0, Math.PI * 2); c2.fill();
+    c2.strokeStyle = '#ff2a44'; c2.lineWidth = Math.max(2, r * 0.09); c2.lineCap = 'round';
+    c2.beginPath(); c2.moveTo(-r * 0.38, r * 0.34); c2.quadraticCurveTo(0, r * 0.56, r * 0.38, r * 0.34); c2.stroke();
+  } else if (kind === 'book') {
+    c2.shadowBlur = 0;
+    c2.strokeStyle = '#fff'; c2.lineWidth = Math.max(2, r * 0.1);
+    c2.fillStyle = '#fff';
+    c2.beginPath();
+    c2.roundRect ? c2.roundRect(-r*0.44, -r*0.36, r*0.4, r*0.72, 2) : c2.rect(-r*0.44, -r*0.36, r*0.4, r*0.72);
+    c2.roundRect ? c2.roundRect( r*0.04, -r*0.36, r*0.4, r*0.72, 2) : c2.rect( r*0.04, -r*0.36, r*0.4, r*0.72);
+    c2.fill();
+  } else {
+    c2.shadowBlur = 0;
+    c2.fillStyle = kind === 'inaccuracy' ? '#231c05' : '#FFFFFF';
+    c2.font = '900 ' + Math.round(r * (b.sym.length > 1 ? 0.92 : 1.15)) + 'px system-ui,Arial,sans-serif';
+    c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    c2.fillText(b.sym, 0, r * 0.06);
+  }
+  c2.restore();
+}
+
+function ccFmtEval(v) {
+  if (v <= -50) return '-M4';
+  if (v >= 50) return '+M4';
+  return (v >= 0 ? '+' : '') + v.toFixed(2);
+}
+
+function ccDrawStylizedLevy(c2, cx, cy, size, glowAmt, U) {
+  const s = size / 220;
+  c2.save();
+  c2.translate(cx, cy);
+  c2.scale(s, s);
+  U.rrect(c2, -110, -125, 220, 250, 18);
+  c2.fillStyle = '#09070a'; c2.fill();
+  c2.strokeStyle = 'rgba(255,30,52,' + (0.45 + glowAmt * 0.5) + ')';
+  c2.lineWidth = 4; c2.stroke();
+  c2.save();
+  U.rrect(c2, -106, -121, 212, 242, 15);
+  c2.clip();
+  // Red hoodie shoulders
+  c2.fillStyle = '#7f111d';
+  c2.beginPath(); c2.ellipse(0, 138, 108, 72, 0, 0, Math.PI * 2); c2.fill();
+  c2.fillStyle = '#9b1524';
+  c2.beginPath(); c2.ellipse(0, 134, 82, 54, 0, 0, Math.PI * 2); c2.fill();
+  // Neck
+  c2.fillStyle = '#d4a38a'; c2.fillRect(-26, 48, 52, 46);
+  // Head
+  c2.fillStyle = '#e7bda5';
+  c2.beginPath(); c2.ellipse(0, -12, 56, 70, 0, 0, Math.PI * 2); c2.fill();
+  // Hair
+  c2.fillStyle = '#191417';
+  c2.beginPath();
+  c2.moveTo(-58, -22); c2.quadraticCurveTo(-60, -88, 0, -90);
+  c2.quadraticCurveTo(60, -88, 58, -22);
+  c2.quadraticCurveTo(38, -58, 0, -56);
+  c2.quadraticCurveTo(-38, -58, -58, -22);
+  c2.closePath(); c2.fill();
+  // Goatee + mustache
+  c2.fillStyle = '#1e1617';
+  c2.beginPath(); c2.ellipse(0, 26, 26, 9, 0, 0, Math.PI * 2); c2.fill();
+  c2.beginPath(); c2.moveTo(-22, 32); c2.quadraticCurveTo(0, 62, 22, 32); c2.quadraticCurveTo(0, 44, -22, 32); c2.fill();
+  c2.strokeStyle = '#111'; c2.lineWidth = 2.5;
+  c2.beginPath(); c2.moveTo(-16, 30); c2.lineTo(16, 30); c2.stroke();
+  // Glasses
+  c2.strokeStyle = '#d6dde5'; c2.lineWidth = 3;
+  U.rrect(c2, -46, -24, 38, 24, 6); c2.stroke();
+  U.rrect(c2,   8, -24, 38, 24, 6); c2.stroke();
+  c2.beginPath(); c2.moveTo(-8, -12); c2.lineTo(8, -12); c2.stroke();
+  // Wide eerie eyes + red glow
+  [-27, 27].forEach(ex => {
+    c2.fillStyle = '#ffffff';
+    c2.beginPath(); c2.ellipse(ex, -12, 15, 11, 0, 0, Math.PI * 2); c2.fill();
+    c2.save();
+    c2.shadowColor = '#ff0020'; c2.shadowBlur = 24 * glowAmt + 8;
+    c2.fillStyle = glowAmt > 0.1 ? '#ff1e38' : '#2a1a1a';
+    c2.beginPath(); c2.arc(ex, -12, 7.5 + glowAmt * 3, 0, Math.PI * 2); c2.fill();
+    c2.fillStyle = '#fff5f5';
+    c2.beginPath(); c2.arc(ex, -12, 3.2, 0, Math.PI * 2); c2.fill();
+    c2.restore();
+  });
+  c2.restore();
+  c2.restore();
+  return { le: { x: cx - 27 * s, y: cy - 12 * s }, re: { x: cx + 27 * s, y: cy - 12 * s } };
+}
+
+const PAGETWO_PLUGIN = {
+  chessHud(c2, { W, H, S, lt, ov, H_util: U }) {
+    const isEvil = ov.sub === 'evil';
+    // Subtle perspective chessboard stage hint (only feels moody under transparent placeholder bg)
+    if (ov.sub === 'stage' || isEvil) {
+      const sq = 88 * S;
+      c2.save();
+      c2.translate(0, H * 0.16);
+      c2.globalAlpha = isEvil ? 0.09 : 0.06;
+      for (let r = -2; r < 6; r++) {
+        for (let col = -12; col < 12; col++) {
+          if ((r + col) % 2 === 0) {
+            c2.fillStyle = isEvil ? '#ff223a' : '#f0e6d2';
+            c2.fillRect(col * sq, r * sq * 0.72, sq, sq * 0.72);
+          }
+        }
+      }
+      c2.restore();
+    }
+    // Far-left vertical Chess.com-style eval bar
+    const bw = 48 * S, bx = -W / 2 + 26 * S, by = -H / 2 + 86 * S, bh = H - 172 * S;
+    const v1 = +ov.val1 || 0, v2 = +ov.val2 || 0;
+    const curV = v1 + (v2 - v1) * U.easeOutQuint(U.clamp(lt / 0.85));
+    const whiteFrac = U.clamp(0.5 + Math.tanh(curV / 4.2) * 0.46, 0.04, 0.96);
+
+    c2.save();
+    U.rrect(c2, bx, by, bw, bh, 8 * S);
+    c2.fillStyle = '#1b1b20'; c2.fill();
+    c2.save();
+    U.rrect(c2, bx + 2 * S, by + 2 * S, bw - 4 * S, bh - 4 * S, 6 * S);
+    c2.clip();
+    c2.fillStyle = isEvil ? '#26060b' : '#262421';
+    c2.fillRect(bx, by, bw, bh);
+    const wh = bh * whiteFrac;
+    c2.fillStyle = '#f2efe9';
+    c2.fillRect(bx, by + bh - wh, bw, wh);
+    // Center 0.0 tick line
+    c2.fillStyle = 'rgba(255,212,0,0.45)';
+    c2.fillRect(bx, by + bh / 2 - 1 * S, bw, 2 * S);
+    c2.restore();
+    c2.strokeStyle = isEvil ? '#ff1a34' : 'rgba(255,255,255,0.16)';
+    c2.lineWidth = isEvil ? 3 * S : 2 * S;
+    U.rrect(c2, bx, by, bw, bh, 8 * S); c2.stroke();
+
+    // Eval number inside bar
+    const lbl = curV <= -9.5 ? '-M4' : (curV >= 9.5 ? '+M4' : Math.abs(curV).toFixed(1));
+    c2.font = '900 ' + Math.round(14 * S) + 'px system-ui,Arial,sans-serif';
+    c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    if (curV >= 0) {
+      c2.fillStyle = '#16161a';
+      c2.fillText(lbl, bx + bw / 2, by + bh - 16 * S);
+    } else {
+      c2.fillStyle = isEvil ? '#ff4d63' : '#f2efe9';
+      c2.fillText(lbl, bx + bw / 2, by + 18 * S);
+    }
+
+    // Mini player labels above & below bar
+    const tag = (ty, txt, isBot) => {
+      U.rrect(c2, bx - 4 * S, ty, bw + 104 * S, 36 * S, 6 * S);
+      c2.fillStyle = 'rgba(18,18,22,0.88)'; c2.fill();
+      c2.fillStyle = isBot ? '#f2efe9' : '#3a3a44';
+      c2.fillRect(bx + 4 * S, ty + 7 * S, 22 * S, 22 * S);
+      c2.textAlign = 'left'; c2.fillStyle = '#f0f0f3';
+      c2.font = '800 ' + Math.round(14 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText(txt, bx + 34 * S, ty + 18 * S);
+    };
+    tag(by - 48 * S, ov.label2 || 'BLACK', false);
+    tag(by + bh + 12 * S, ov.label1 || 'WHITE', true);
+
+    // Subtle top-left move chip
+    if (ov.prefix) {
+      const mx = bx + bw + 26 * S, my = by - 44 * S;
+      c2.font = '800 ' + Math.round(15 * S) + 'px system-ui,Arial,sans-serif';
+      const mw = c2.measureText(ov.prefix).width + 26 * S;
+      U.rrect(c2, mx, my, mw, 32 * S, 16 * S);
+      c2.fillStyle = isEvil ? 'rgba(60,8,16,0.92)' : 'rgba(18,18,22,0.84)'; c2.fill();
+      c2.strokeStyle = isEvil ? '#ff1a34' : 'rgba(255,255,255,0.14)'; c2.lineWidth = 1.5 * S; c2.stroke();
+      c2.textAlign = 'left'; c2.fillStyle = isEvil ? '#ff6b7d' : '#FFD400';
+      c2.fillText(ov.prefix, mx + 13 * S, my + 16 * S);
+    }
+    c2.restore();
+    return { w: W, h: H };
+  },
+
+  chessCard(c2, { S, lt, dur, ov, H_util: U }) {
+    const kind = String(ov.label1 || 'good').toLowerCase();
+    const b = CC_BADGES[kind] || CC_BADGES.good;
+    const isStrip = ov.prefix === 'C';
+    const hasLine = Boolean(ov.suffix && ov.suffix.trim());
+    const showLineP = hasLine ? U.easeOut(U.clamp((lt - 0.55) / 0.35)) : 0;
+    const pop = U.spring(U.clamp(lt / 0.34));
+    const exitA = U.clamp((dur - lt) / 0.22);
+
+    const cw = (isStrip ? 860 : 660) * S;
+    const baseH = (isStrip ? 102 : (kind === 'evil' ? 210 : 186)) * S;
+    const extraH = hasLine ? (54 * S * showLineP) : 0;
+    const ch = baseH + extraH;
+
+    c2.save();
+    c2.globalAlpha = U.clamp(lt / 0.1) * exitA;
+    const slideY = (1 - pop) * (isStrip ? -24 : 20) * S;
+    c2.translate(0, slideY);
+    c2.scale(0.92 + 0.08 * pop, 0.92 + 0.08 * pop);
+
+    // Shadow & dark Chess.com-upgraded card shell
+    c2.shadowColor = b.evil ? 'rgba(255,20,40,0.45)' : 'rgba(0,0,0,0.68)';
+    c2.shadowBlur = 32 * S; c2.shadowOffsetY = 12 * S;
+    U.rrect(c2, -cw / 2, -ch / 2, cw, ch, 18 * S);
+    c2.fillStyle = b.evil ? 'rgba(26,10,14,0.96)' : 'rgba(38,36,33,0.95)';
+    c2.fill();
+    c2.shadowBlur = 0; c2.shadowOffsetY = 0;
+    c2.strokeStyle = b.evil ? '#ff1a34' : (b.col + '88');
+    c2.lineWidth = (b.evil ? 3.5 : 2.2) * S;
+    c2.stroke();
+
+    // Clip inner progress bar
+    c2.save();
+    U.rrect(c2, -cw / 2, -ch / 2, cw, ch, 18 * S); c2.clip();
+    const prog = U.clamp(lt / Math.max(0.2, dur));
+    c2.fillStyle = b.col;
+    c2.fillRect(-cw / 2, ch / 2 - 5 * S, cw * (1 - prog), 5 * S);
+    c2.restore();
+
+    // Circular badge (left)
+    const br = (isStrip ? 28 : 34) * S;
+    const bx = -cw / 2 + 24 * S + br;
+    const by = -ch / 2 + (isStrip ? ch / 2 : 52 * S);
+    ccDrawBadge(c2, bx, by, br, kind, lt, U);
+
+    // Eval pill (top-right, exact Image 3 style)
+    const evalStr = ccFmtEval(+ov.val1 || 0);
+    c2.font = '900 ' + Math.round(20 * S) + 'px system-ui,Arial,sans-serif';
+    const pw = c2.measureText(evalStr).width + 26 * S, ph = 36 * S;
+    const px = cw / 2 - pw - 20 * S, py = -ch / 2 + 18 * S;
+    U.rrect(c2, px, py, pw, ph, 8 * S);
+    c2.fillStyle = b.evil ? '#ff1a34' : ((+ov.val1 || 0) >= 0 ? '#f2efe9' : '#18181b');
+    c2.fill();
+    c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    c2.fillStyle = b.evil ? '#FFFFFF' : ((+ov.val1 || 0) >= 0 ? '#18181b' : '#f2efe9');
+    c2.fillText(evalStr, px + pw / 2, py + ph / 2 + 1 * S);
+
+    // Header text: Quote + Verdict label
+    const tx = bx + br + 18 * S;
+    const maxTitleW = px - tx - 14 * S;
+    c2.textAlign = 'left'; c2.textBaseline = 'middle';
+    const headTxt = (ov.label2 || 'Move') + ' ' + (ov.text || ('is ' + b.label));
+    U.fitFont(c2, headTxt, maxTitleW, (isStrip ? 24 : 26) * S, 16 * S, 900, 'system-ui,Arial,sans-serif');
+    c2.fillStyle = b.col;
+    c2.fillText(headTxt, tx, isStrip ? -12 * S : (-ch / 2 + 44 * S));
+
+    // Body copy
+    const bodyMaxW = cw - (tx + cw / 2) - 24 * S;
+    c2.font = '600 ' + Math.round((isStrip ? 18 : 21) * S) + 'px system-ui,Arial,sans-serif';
+    c2.fillStyle = b.evil ? '#ffd5da' : '#e6e3dc';
+    const lines = U.wrapLines(c2, ov.sub || '', bodyMaxW);
+    if (isStrip) {
+      c2.fillText(lines[0] || '', tx, 18 * S);
+    } else {
+      lines.slice(0, 3).forEach((ln, i) => {
+        c2.fillText(ln, tx, -ch / 2 + 86 * S + i * 28 * S);
+      });
+    }
+
+    // Animated "Show Line / Better Was" chip (Image 3 checkered-flag nod)
+    if (hasLine && showLineP > 0.04) {
+      c2.save();
+      c2.globalAlpha *= showLineP;
+      const ly = ch / 2 - 48 * S;
+      U.rrect(c2, -cw / 2 + 22 * S, ly, cw - 44 * S, 36 * S, 8 * S);
+      c2.fillStyle = b.evil ? 'rgba(255,26,52,0.18)' : 'rgba(255,255,255,0.08)';
+      c2.fill();
+      c2.fillStyle = b.evil ? '#ff6679' : '#96bc4b';
+      c2.font = '800 ' + Math.round(17 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText('⚑  ' + ov.suffix, -cw / 2 + 38 * S, ly + 19 * S);
+      c2.restore();
+    }
+
+    c2.restore();
+    return { w: cw, h: ch };
+  },
+
+  evilLaser(c2, { W, H, S, lt, dur, ov, mediaPool, H_util: U }) {
+    const enter = U.spring(U.clamp(lt / 0.25));
+    const exit = U.clamp((dur - lt) / 0.3);
+    const beamOn = U.clamp((lt - 0.14) / 0.12) * U.clamp((dur - 0.35 - lt) / 0.25);
+    const side = ov.label1 === 'left' ? -1 : 1;
+    const lx = side * W * 0.33 + (1 - enter) * side * 220 * S;
+    const ly = -H * 0.04;
+    const tx = -W / 2 + W * ((+ov.val1 || 36) / 100);
+    const ty = -H / 2 + H * ((+ov.val2 || 32) / 100);
+
+    c2.save();
+    // Dark eerie wash
+    c2.fillStyle = 'rgba(22,2,6,' + (0.42 * exit) + ')';
+    c2.fillRect(-W / 2, -H / 2, W, H);
+    c2.globalAlpha = exit;
+
+    // Draw real dropped image if present, otherwise built-in stylized Evil Levy portrait
+    let le = { x: lx - 36 * S, y: ly - 16 * S }, re = { x: lx + 36 * S, y: ly - 16 * S };
+    const m = ov.assetId && mediaPool && mediaPool[ov.assetId];
+    if (m && m.el) {
+      const pw = 320 * S, ph = 360 * S;
+      c2.save();
+      U.rrect(c2, lx - pw / 2, ly - ph / 2, pw, ph, 18 * S);
+      c2.fillStyle = '#09070a'; c2.fill();
+      c2.save(); U.rrect(c2, lx - pw / 2 + 4 * S, ly - ph / 2 + 4 * S, pw - 8 * S, ph - 8 * S, 14 * S); c2.clip();
+      U.drawFitted(c2, m.el, lx - pw / 2, ly - ph / 2, pw, ph, 1.04, 0.5, 0.35, 'cover', false);
+      c2.restore();
+      c2.strokeStyle = '#ff1a34'; c2.lineWidth = 4 * S;
+      U.rrect(c2, lx - pw / 2, ly - ph / 2, pw, ph, 18 * S); c2.stroke();
+      c2.restore();
+      le = { x: lx - 44 * S, y: ly - 32 * S };
+      re = { x: lx + 44 * S, y: ly - 32 * S };
+    } else {
+      const eyes = ccDrawStylizedLevy(c2, lx, ly, 310 * S, beamOn, U);
+      le = eyes.le; re = eyes.re;
+    }
+
+    // Dual sweeping red laser beams blasting onto the PURE EVIL card
+    if (beamOn > 0.02) {
+      const sweep = Math.sin(lt * 11) * 18 * S;
+      const hitX = tx + Math.cos(lt * 17) * 26 * S;
+      const hitY = ty + sweep;
+      const drawBeam = (ex, ey) => {
+        c2.save();
+        c2.lineCap = 'round';
+        c2.globalCompositeOperation = 'screen';
+        c2.strokeStyle = 'rgba(255,10,30,' + (0.65 * beamOn) + ')';
+        c2.lineWidth = (34 + Math.sin(lt * 40) * 6) * S * beamOn;
+        c2.beginPath(); c2.moveTo(ex, ey); c2.lineTo(hitX, hitY); c2.stroke();
+        c2.strokeStyle = 'rgba(255,110,40,' + (0.9 * beamOn) + ')';
+        c2.lineWidth = 14 * S * beamOn;
+        c2.beginPath(); c2.moveTo(ex, ey); c2.lineTo(hitX, hitY); c2.stroke();
+        c2.strokeStyle = 'rgba(255,250,250,' + beamOn + ')';
+        c2.lineWidth = 5 * S * beamOn;
+        c2.beginPath(); c2.moveTo(ex, ey); c2.lineTo(hitX, hitY); c2.stroke();
+        // Eye flare
+        c2.fillStyle = '#fff';
+        c2.beginPath(); c2.arc(ex, ey, 16 * S * beamOn, 0, Math.PI * 2); c2.fill();
+        c2.restore();
+      };
+      drawBeam(le.x, le.y);
+      drawBeam(re.x, re.y);
+
+      // Impact explosion + flying sparks
+      c2.save();
+      c2.globalCompositeOperation = 'screen';
+      const rg = c2.createRadialGradient(hitX, hitY, 4 * S, hitX, hitY, 120 * S * beamOn);
+      rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      rg.addColorStop(0.28, 'rgba(255,40,60,0.85)');
+      rg.addColorStop(1, 'rgba(255,0,20,0)');
+      c2.fillStyle = rg;
+      c2.beginPath(); c2.arc(hitX, hitY, 120 * S * beamOn, 0, Math.PI * 2); c2.fill();
+      for (let i = 0; i < 14; i++) {
+        const ang = i * 0.45 + lt * 12;
+        const rad = ((lt * 340 + i * 37) % 130) * S;
+        c2.fillStyle = i % 2 ? '#ffe066' : '#ff3344';
+        c2.beginPath();
+        c2.arc(hitX + Math.cos(ang) * rad, hitY + Math.sin(ang) * rad, (3 + (i % 3) * 2) * S, 0, Math.PI * 2);
+        c2.fill();
+      }
+      c2.restore();
+    }
+
+    // Creepy meme caption below portrait
+    if (ov.text) {
+      c2.font = '800 ' + Math.round(24 * S) + 'px "Courier New",monospace';
+      c2.textAlign = 'center'; c2.textBaseline = 'middle';
+      c2.shadowColor = '#ff0020'; c2.shadowBlur = 16 * S;
+      c2.fillStyle = '#ff3349';
+      c2.fillText(ov.text, lx, ly + 206 * S);
+      c2.shadowBlur = 0;
+    }
+
+    c2.restore();
+    return { w: W, h: H };
+  },
+
+  gameReview(c2, { S, lt, ov, H_util: U }) {
+    const cw = 980 * S, ch = 640 * S;
+    const ent = U.spring(U.clamp(lt / 0.4));
+    const gProg = U.easeOut(U.clamp((lt - 0.35) / 1.45));
+    const nProg = U.easeOutQuint(U.clamp((lt - 0.2) / 1.2));
+
+    c2.save();
+    c2.scale(0.92 + 0.08 * ent, 0.92 + 0.08 * ent);
+    c2.globalAlpha = U.clamp(lt / 0.14);
+
+    // Card frame
+    c2.shadowColor = 'rgba(0,0,0,0.75)'; c2.shadowBlur = 46 * S; c2.shadowOffsetY = 18 * S;
+    U.rrect(c2, -cw / 2, -ch / 2, cw, ch, 24 * S);
+    c2.fillStyle = 'rgba(26,25,23,0.97)'; c2.fill();
+    c2.shadowBlur = 0; c2.shadowOffsetY = 0;
+    c2.strokeStyle = 'rgba(255,212,0,0.35)'; c2.lineWidth = 2.5 * S; c2.stroke();
+
+    // Title
+    c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    c2.fillStyle = '#f2efe9';
+    c2.font = '900 ' + Math.round(34 * S) + 'px system-ui,Arial,sans-serif';
+    c2.fillText('GAME REVIEW', 0, -ch / 2 + 48 * S);
+
+    // Accuracy hero row
+    const a1 = ((+ov.val1 || 96.2) * nProg).toFixed(1);
+    const a2 = ((+ov.val2 || 41.8) * nProg).toFixed(1);
+    const drawSide = (sx, name, acc, elo, col, bg) => {
+      c2.fillStyle = '#9e9b95'; c2.font = '800 ' + Math.round(18 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText(name, sx, -ch / 2 + 102 * S);
+      U.rrect(c2, sx - 96 * S, -ch / 2 + 122 * S, 192 * S, 56 * S, 10 * S);
+      c2.fillStyle = bg; c2.fill();
+      c2.fillStyle = col; c2.font = '900 ' + Math.round(34 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText(acc + '%', sx, -ch / 2 + 152 * S);
+      c2.fillStyle = '#bdb9b0'; c2.font = '700 ' + Math.round(16 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText('Est. ' + elo + ' ELO', sx, -ch / 2 + 198 * S);
+    };
+    drawSide(-220 * S, ov.label1 || 'HERO', a1, ov.prefix || '2450', '#18181b', '#f2efe9');
+    drawSide( 220 * S, ov.label2 || 'VILLAIN', a2, ov.suffix || '320', '#ff6477', '#2c0b10');
+    c2.fillStyle = '#6b6862'; c2.font = '800 ' + Math.round(18 * S) + 'px system-ui,Arial,sans-serif';
+    c2.fillText('ACCURACY', 0, -ch / 2 + 150 * S);
+
+    // Live-drawing Eval Game Graph (Image 5 upgrade!)
+    const gx = -cw / 2 + 64 * S, gy = -72 * S, gw = cw - 128 * S, gh = 148 * S;
+    U.rrect(c2, gx, gy, gw, gh, 10 * S);
+    c2.fillStyle = '#141312'; c2.fill();
+    c2.strokeStyle = 'rgba(255,255,255,0.08)'; c2.lineWidth = 1.5 * S; c2.stroke();
+    c2.strokeStyle = 'rgba(255,255,255,0.18)';
+    c2.beginPath(); c2.moveTo(gx, gy + gh / 2); c2.lineTo(gx + gw, gy + gh / 2); c2.stroke();
+
+    const pts = [0.0, 0.4, 1.2, 2.8, 1.1, 2.4, 6.4, 5.9, -7.2, -7.5];
+    const maxN = Math.max(1, Math.floor((pts.length - 1) * gProg));
+    c2.save();
+    U.rrect(c2, gx, gy, gw, gh, 10 * S); c2.clip();
+    const toPt = (i, v) => ({ x: gx + (i / (pts.length - 1)) * gw, y: gy + gh / 2 - U.clamp(v / 8, -0.92, 0.92) * (gh * 0.46) });
+    // Shaded area
+    c2.beginPath();
+    c2.moveTo(gx, gy + gh / 2);
+    for (let i = 0; i <= maxN; i++) { const p = toPt(i, pts[i]); c2.lineTo(p.x, p.y); }
+    const lastP = toPt(maxN, pts[maxN]);
+    c2.lineTo(lastP.x, gy + gh / 2); c2.closePath();
+    c2.fillStyle = pts[maxN] < 0 ? 'rgba(255,26,52,0.28)' : 'rgba(242,239,233,0.22)';
+    c2.fill();
+    // Curve stroke
+    c2.strokeStyle = pts[maxN] < 0 ? '#ff3349' : '#f2efe9';
+    c2.lineWidth = 4 * S; c2.lineJoin = 'round';
+    c2.beginPath();
+    for (let i = 0; i <= maxN; i++) { const p = toPt(i, pts[i]); i ? c2.lineTo(p.x, p.y) : c2.moveTo(p.x, p.y); }
+    c2.stroke();
+    // Key marker dots (Brilliant teal + PURE EVIL crimson)
+    if (maxN >= 6) {
+      const bp = toPt(6, pts[6]);
+      c2.fillStyle = '#1baca6'; c2.beginPath(); c2.arc(bp.x, bp.y, 9 * S, 0, Math.PI * 2); c2.fill();
+      c2.font = '900 ' + Math.round(13 * S) + 'px system-ui,Arial,sans-serif'; c2.fillText('!!', bp.x, bp.y - 16 * S);
+    }
+    if (maxN >= 8) {
+      const ep = toPt(8, pts[8]);
+      c2.fillStyle = '#ff1a34'; c2.shadowColor = '#ff1a34'; c2.shadowBlur = 14 * S;
+      c2.beginPath(); c2.arc(ep.x, ep.y, 10 * S, 0, Math.PI * 2); c2.fill();
+      c2.shadowBlur = 0;
+      c2.font = '900 ' + Math.round(13 * S) + 'px system-ui,Arial,sans-serif'; c2.fillText('PURE EVIL', ep.x - 10 * S, ep.y - 18 * S);
+    }
+    c2.restore();
+
+    // Move count rows
+    const rows = [
+      ['Brilliant', 'brilliant', 1, 0],
+      ['Great', 'great', 2, 0],
+      ['Best', 'best', 5, 1],
+      ['Inaccuracy', 'inaccuracy', 1, 2],
+      ['PURE EVIL', 'evil', 0, 1]
+    ];
+    rows.forEach(([nm, k, cL, cR], idx) => {
+      const ry = 108 * S + idx * 36 * S;
+      const col = CC_BADGES[k].col;
+      c2.textAlign = 'left'; c2.font = (k === 'evil' ? '900 ' : '700 ') + Math.round(19 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillStyle = k === 'evil' ? '#ff3349' : '#d6d3cb';
+      c2.fillText(nm, -cw / 2 + 120 * S, ry);
+      ccDrawBadge(c2, 0, ry, 13 * S, k, lt, U);
+      c2.textAlign = 'center'; c2.fillStyle = col; c2.font = '900 ' + Math.round(20 * S) + 'px system-ui,Arial,sans-serif';
+      c2.fillText(String(cL), -220 * S, ry);
+      c2.fillText(String(cR),  220 * S, ry);
+    });
+
+    // Bottom result pill
+    const resStr = ov.text || '0 - 1';
+    c2.font = '900 ' + Math.round(20 * S) + 'px system-ui,Arial,sans-serif';
+    const rw = c2.measureText(resStr).width + 44 * S;
+    U.rrect(c2, -rw / 2, ch / 2 - 56 * S, rw, 38 * S, 19 * S);
+    c2.fillStyle = '#FFD400'; c2.fill();
+    c2.fillStyle = '#111'; c2.textAlign = 'center';
+    c2.fillText(resStr, 0, ch / 2 - 36 * S);
+
+    c2.restore();
+    return { w: cw, h: ch };
+  }
+};
+</script>
+</body>
+</html>
