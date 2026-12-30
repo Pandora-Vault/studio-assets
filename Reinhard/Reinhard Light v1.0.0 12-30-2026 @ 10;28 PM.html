@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reinhard v1.5 - YouTube Co-Producer (SubaruStudio v7)</title>
+<title>Reinhard v1.0.0 - YouTube Co-Producer (SubaruStudio v7)</title>
 <!--
 ECOSYSTEM RULE: Read attached Puck_Brain.txt first (single source of truth). Run "snapshot snapshot" to PRUNE & REWRITE Puck_Brain.txt cleanly — never stack stale rules inside HTML.
 -->
@@ -16,7 +16,7 @@ LANGUAGE RULE: Match user's language in chat, but keep Studio UI tabs/buttons (M
 
 FIRST MESSAGE RULE:
 1. Ask existing channel (winners/flops + links/stats) vs new channel (niche + Shorts/Long/both).
-2. Confirm SFX bank (check attached Puck_Brain.txt LIVE-PULSE first — never assume files; mention if PTTV SFX or user's own pack is present).
+2. Confirm SFX bank (check attached Puck_Brain.txt LIVE-PULSE first — never assume files).
 3. Confirm SubaruStudio v7 (already pre-baked in #reinhard-studio-data if loaded:true) and VO tool (default: ElevenLabs; never assume mic recording).
 
 RESEARCH & PITCH ("I WANT TO MAKE A VIDEO"):
@@ -54,7 +54,7 @@ UPLOAD PACKAGE AUTO-TRIGGER (when user asks for title/tags/desc/upload time):
 </script>
 
 <script type="application/json" id="reinhard-outside-data">
-{"directorVersion":"1.5","liveSfxPulse":"831 files across 54 folders (454 cinematic, 319 SFX incl. GUN SFX/ELEMENT/memes/HITS/WHOOSHES/RISERS/SLOW MOTION, 58 mixed)","packs":[{"name":"Local SFX/ (Live Pulse)","optionalAskUser":true,"usageRule":"Check Puck_Brain.txt LIVE-PULSE first; always set EXPLICIT dur on SFX clips (multi-takes include 7-22s recordings).","knownGaps":["paper_crumple","error_bleep"],"quickPicks":["Epic Cinematic Trailer Impact - 01/02/05.wav","BASS DROP (10/16).wav","Cinematic Sub Drop - 01/05.wav","Cinematic Boom 3.mp3","360-riser-impact-370401.mp3","sharp-riser-327342.mp3","Riser Dark.wav","WHIP WHOOSH FAST 01.mp3","Short/Fast whip.wav","Whoosh Deep Short.wav","CINEMATIC GLITCH (1/29/37/47).wav","camera-shutter-fast.wav","stop time.wav","Dramatic Horn Transition 01/03.wav","gavel_hit.mp3","record_scratch.mp3","crowd_gasp.mp3","coin_drop.mp3","pen_scratch_signature_3s.mp3","paper_slide_turning_7s.mp3","marker_swipe_circle_7s.mp3","heartbeat_cinematic_6s.mp3","error_tone.mp3"]}],"notes":"Default VO: ElevenLabs. Rely on Puck Live Pulse for SFX inventory instead of manual PS scans."}
+{"directorVersion":"1.0.0","liveSfxPulse":"831 files across 54 folders (454 cinematic, 319 SFX incl. GUN SFX/ELEMENT/memes/HITS/WHOOSHES/RISERS/SLOW MOTION, 58 mixed)","packs":[{"name":"Local SFX/ (Live Pulse)","optionalAskUser":true,"usageRule":"Check Puck_Brain.txt LIVE-PULSE first; always set EXPLICIT dur on SFX clips (multi-takes include 7-22s recordings).","knownGaps":["paper_crumple","error_bleep"],"quickPicks":["Epic Cinematic Trailer Impact - 01/02/05.wav","BASS DROP (10/16).wav","Cinematic Sub Drop - 01/05.wav","Cinematic Boom 3.mp3","360-riser-impact-370401.mp3","sharp-riser-327342.mp3","Riser Dark.wav","WHIP WHOOSH FAST 01.mp3","Short/Fast whip.wav","Whoosh Deep Short.wav","CINEMATIC GLITCH (1/29/37/47).wav","camera-shutter-fast.wav","stop time.wav","Dramatic Horn Transition 01/03.wav","gavel_hit.mp3","record_scratch.mp3","crowd_gasp.mp3","coin_drop.mp3","pen_scratch_signature_3s.mp3","paper_slide_turning_7s.mp3","marker_swipe_circle_7s.mp3","heartbeat_cinematic_6s.mp3","error_tone.mp3"]}],"notes":"Default VO: ElevenLabs. Rely on Puck Live Pulse for SFX inventory instead of manual PS scans."}
 </script>
 
 <script type="text/plain" id="reinhard-studio-raw"></script>
@@ -105,7 +105,7 @@ UPLOAD PACKAGE AUTO-TRIGGER (when user asks for title/tags/desc/upload time):
       <p class="sub">Compact AI YouTube Co-Producer (<b>Reinhard.html</b>). Pre-synced to <b>SubaruStudio v7</b> modular presets. Drop into any AI chat alongside <b>Puck_Brain.txt</b>.</p>
     </div>
     <div class="badges">
-      <span class="badge" id="verBadge">v1.5</span>
+      <span class="badge" id="verBadge">v1.0.0</span>
       <span class="badge tok" id="tokBadge">-- tok</span>
     </div>
   </div>
@@ -167,7 +167,7 @@ function calcTokens() {
   return Math.round(sz / 4);
 }
 function renderPills() {
-  $('verBadge').textContent = 'v' + (outsideData.directorVersion || '1.5');
+  $('verBadge').textContent = 'v' + (outsideData.directorVersion || '1.0.0');
   const tk = calcTokens(), tb = $('tokBadge');
   tb.textContent = '~' + (tk / 1000).toFixed(1) + 'k tok';
   tb.className = 'badge tok' + (tk > 8000 ? ' warn' : '');

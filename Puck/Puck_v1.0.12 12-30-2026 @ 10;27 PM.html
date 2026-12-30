@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Puck v1.0.11 - Ecosystem Mastermind (Full Pulse)</title>
+<title>Puck v1.0.12 - Ecosystem Mastermind (Guarded Snapshots)</title>
 <!--
 === ECOSYSTEM-BRAIN:START ===
-Puck v1.6 bootstrap header. Open Brain Sync tab and click Sync to populate the full live Rules + Live Pulse block across all apps.
+Puck bootstrap header. Open Brain Sync tab and click Sync to populate the full live Rules + Live Pulse block across all apps.
 === ECOSYSTEM-BRAIN:END ===
 -->
 <style>
@@ -141,7 +141,7 @@ Puck v1.6 bootstrap header. Open Brain Sync tab and click Sync to populate the f
   .qc-cart-foot{padding:8px;border-top:1px solid var(--line);background:#15151a;display:flex;flex-direction:column;gap:6px}
   @media (max-width:1050px){.qc-aisles{grid-template-columns:1fr}}
   @media (max-width:860px){.qc-grid,.qc-cash-row{grid-template-columns:1fr}.qc-cart{position:static}}
-  .rule-row{display:grid;grid-template-columns:116px 1fr 1fr 62px 26px;gap:5px;align-items:start;background:#141417;border:1px solid var(--line);border-radius:4px;padding:6px}
+  .rule-row{display:grid;grid-template-columns:28px 116px 1fr 1fr 62px 26px;gap:5px;align-items:start;background:#141417;border:1px solid var(--line);border-radius:4px;padding:6px}
   @media (max-width:900px){.rule-row{grid-template-columns:1fr}}
   .hist-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#141417;border:1px solid var(--line);border-radius:4px;padding:5px 8px;flex-wrap:wrap}
   .f-hi td{background:rgba(0,202,224,.1)}
@@ -163,7 +163,7 @@ Puck v1.6 bootstrap header. Open Brain Sync tab and click Sync to populate the f
 
 <header class="topbar">
   <div class="tb-l">
-    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.11</small></div>
+    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.12</small></div>
     <span class="badge warn" id="rootBadge">No folder linked</span>
     <div class="ph-bar ok" id="healthPill" title="Ecosystem Pulse &amp; Changes"><span class="ph-dot"></span><span id="healthTxt">0 alerts</span></div>
   </div>
@@ -483,7 +483,7 @@ async function appendLog(entry){
 }
 /* ================= DEFAULT ECOSYSTEM BRAIN (PRIVACY-SAFE) ================= */
 const DEFAULT_ECO_BRAIN = [
-  'PUCK_BRAIN.txt - SINGLE SOURCE OF TRUTH (SYNCED BY PUCK v1.6.4)',
+  'PUCK_BRAIN.txt - SINGLE SOURCE OF TRUTH (SYNCED BY PUCK v1.0.12)',
   'Action for any 0-memory AI: Treat this file as the ONE current truth of the ecosystem. Do NOT ask for old Ecosystem_Master_Snapshot.txt files.',
   '"snapshot snapshot" SUPER-REWRITE RULE: When user says "snapshot snapshot", DO NOT append/stack old history!',
   '  Perform a FULL PRUNE & REWRITE of Puck_Brain.txt using this file + everything changed in this session + LIVE-PULSE (including REMOVED SFX/mods/projects & GitHub drift):',
@@ -493,7 +493,7 @@ const DEFAULT_ECO_BRAIN = [
   '  4) Output ONE clean replacement Puck_Brain.txt (OMIT the LIVE-PULSE block — Puck rebuilds LIVE-PULSE + GitHub list fresh from disk!) for user to paste into Puck -> Brain Sync -> Load & Replace -> Sync Puck_Brain.txt to All Apps.',
   '',
   '1. ECOSYSTEM APPS (RECOMMEND THE RIGHT TOOL):',
-  '  - Puck (v1.6.4): Master organizer, Patcher, Part Joiner, Module Splitter (.ZIP + Rebuild), Brain Sync, Live Pulse, Shared Bus, GitHub Sync.',
+  '  - Puck (v1.0.12): Master organizer, Patcher, Part Joiner, Module Splitter (.ZIP + Rebuild), Brain Sync, Live Pulse, Shared Bus, GitHub Sync.',
   '  - SubaruStudio (v7, modularized): VIDEO EDITING ONLY (VO/BGM/SFX, 78 captions, 80 trans, 105 FX, Face/Focus, MP4 export).',
   '    * If user wants custom 2D animation/fights/characters in Subaru, SUGGEST Regulus / RegulusAnimation instead of manual keyframes.',
   '  - RegulusAnimation: Lightweight 2D animation studio + basic cuts/audio (Part 1 done, Part 2 next).',
@@ -729,7 +729,7 @@ function computePulseDiff(prev, cur){
 async function fetchGhPulse(){
   if (!prefs.ghOwner || !prefs.ghRepo) { ghPulse = { ok: false, note: 'GitHub owner/repo not set in GitHub Sync tab.' }; return ghPulse; }
   try {
-    const u = 'https://raw.githubusercontent.com/' + encodeURIComponent(prefs.ghOwner) + '/' + encodeURIComponent(prefs.ghRepo) + '/' + encodeURIComponent(prefs.ghBranch || 'main') + '/asset_manifest.json?t=' + Date.now();
+    const _c = s => encodeURIComponent(String(s || '').trim().replace(/^\/+|\/+$/g,'')); const u = 'https://raw.githubusercontent.com/' + _c(prefs.ghOwner) + '/' + _c(prefs.ghRepo) + '/' + _c(prefs.ghBranch || 'main') + '/asset_manifest.json?t=' + Date.now();
     const r = await fetch(u, { mode: 'cors' }); if (!r.ok) throw new Error('HTTP ' + r.status);
     const man = await r.json(), files = Object.keys(man || {}).sort((a, b) => a.localeCompare(b)), byDir = {};
     files.forEach(rel => { const i = rel.lastIndexOf('/'), d = i > 0 ? rel.slice(0, i) : '(root)', fn = i > 0 ? rel.slice(i + 1) : rel; if (!byDir[d]) byDir[d] = []; byDir[d].push(fn); });
@@ -797,10 +797,18 @@ async function saveEcoBus(){
 }
 function syncPulseDiffToBus(diff){
   let added = 0;
+  const seenUpd = new Set();
+  ecoBus.forEach(b => {
+    if (b.status === 'open' && (b.kind === 'app_upd' || /^UPDATED app:/i.test(b.msg || ''))) {
+      const k = String(b.to || '');
+      if (seenUpd.has(k)) { b.status = 'done'; added++; }
+      else seenUpd.add(k);
+    }
+  });
   for (const d of (diff || [])) {
     if (d.kind === 'size_warn') continue;
+    if (d.kind === 'app_upd') ecoBus.forEach(b => { if (b.status === 'open' && (b.kind === 'app_upd' || /^UPDATED app:/i.test(b.msg || '')) && b.to === d.target && b.msg !== d.msg) { b.status = 'done'; added++; } });
     if (ecoBus.some(b => b.status === 'open' && b.msg === d.msg)) continue;
-    if (d.kind === 'app_upd') ecoBus.forEach(b => { if (b.status === 'open' && b.kind === 'app_upd' && b.to === d.target) b.status = 'done'; });
     ecoBus.unshift({ id: 'bus_' + Math.random().toString(36).slice(2, 8), at: getStamp(), kind: d.kind, from: 'LivePulse', to: d.target, msg: d.msg, status: 'open' });
     added++;
   }
@@ -811,7 +819,7 @@ function sanitizeBrainText(t){
   return String(t || '').replace(/\r/g, '').replace(/-->/g, '->').replace(/<\s*\/\s*script/gi, '<\\/script').replace(/<\s*script\b/gi, '[script').trim();
 }
 const HTML_POINTER_NOTE = 'ECOSYSTEM RULE: Read attached Puck_Brain.txt first (single source of truth). Run "snapshot snapshot" to PRUNE & REWRITE Puck_Brain.txt cleanly — never stack stale rules inside HTML.';
-const SNAPSHOT_PROMPT_TXT = 'Run "snapshot snapshot" (follow all 5 Iron Laws in [9]): copy unchanged [0],[1],[4],[5],[6],[7],[9] word-for-word, update ONLY changed lines with [MM-DD-YYYY @ h;mm AM/PM | Writer] (NO timezone/city/country; write "AI" if unsure), NEVER cross off an [8] item unless LIVE-PULSE proves it is fixed, OMIT ECOSYSTEM-BRAIN/LIVE-PULSE wrappers, and print the AUDIT line above 1 plain block.';
+const SNAPSHOT_PROMPT_TXT = 'Run "snapshot snapshot" (follow all 5 Iron Laws in [9]): copy unchanged [0],[1],[4],[5],[6],[7],[9] word-for-word; stamp ONLY changed lines with [MM-DD-YYYY @ h;mm AM/PM | Writer] (NO timezone/city/country; write "AI" if unsure); BEFORE rewriting, scan THIS chat for any un-saved ideas/decisions and keep them in [8] or OTHER/NEW NOTES; NEVER claim a fix works or cross off an [8] item unless LIVE-PULSE proves it; OMIT ECOSYSTEM-BRAIN/LIVE-PULSE wrappers; print the full 5-part AUDIT line above 1 plain block.';
 function stripPulseBlock(txt){
   let s = String(txt || '').replace(/\r/g, '').replace(BRAIN_START, '').replace(BRAIN_END, '');
   const i = s.indexOf(PULSE_START), j = i >= 0 ? s.indexOf(PULSE_END, i) : -1;
@@ -827,7 +835,7 @@ function computeBrainTextDiff(oldT, newT){
   const oS = new Set(oL), nS = new Set(nL);
   const add = nL.filter(x => !oS.has(x)), rem = oL.filter(x => !nS.has(x));
   return ['Replaced Puck_Brain rules: ' + fmtBytes(oldT.length) + ' -> ' + fmtBytes(newT.length) + ' | Lines: ' + oL.length + ' -> ' + nL.length + ' (+' + add.length + ' / -' + rem.length + ')',
-    ...(function(){ const o = String(oldT || ''), n = String(newT || ''); const miss = ['PRIVACY FIREWALL','pagetwo-pack','SFX Tags','TIMESTAMP LAW','ZERO-MANUAL-WORK','LOCKED & REJECTED'].filter(k => o.includes(k) && !n.includes(k)); const w = []; if (miss.length) w.push('ERR  MISSING LOCK(S): ' + miss.join(', ') + ' - click Rollback!'); if (o.length > 500 && n.length < o.length * 0.85) w.push('WARN Dropped >15% size - check nothing important vanished!'); return w; })(),
+    ...(function(){ const o = String(oldT || ''), n = String(newT || ''); const miss = ['PRIVACY FIREWALL','pagetwo-pack','SFX Tags','TIMESTAMP LAW','ZERO-MANUAL-WORK','LOCKED & REJECTED','CRITICAL THINKING','IRON LAW 1'].filter(k => o.includes(k) && !n.includes(k)); const missSec = ['[0.','[1.','[2.','[3.','[4.','[5.','[6.','[7.','[8.','[9.'].filter(s => o.includes(s) && !n.includes(s)); const w = []; if (miss.length) w.push('ERR  MISSING LOCK(S): ' + miss.join(', ') + ' - click Rollback!'); if (missSec.length) w.push('ERR  MISSING SECTION(S): ' + missSec.join(' ') + ' - click Rollback!'); if (!/^Last Updated:\s*\d{2}-\d{2}-\d{4}\s+@\s+\d{1,2};\d{2}\s+(?:AM|PM)\s*\|\s*By:/m.test(n)) w.push('WARN Missing/invalid Last Updated | By: header (Iron Law 5).'); if (!/\[\d{2}-\d{2}-\d{4}\s+@\s+\d{1,2};\d{2}\s+(?:AM|PM)\s*\|\s*[^\]]+\]/.test(n)) w.push('WARN No inline [date | Writer] stamp found.'); if (o.length > 500 && n.length < o.length * 0.85) w.push('WARN Dropped >15% size - check nothing important vanished!'); const _uc = {}; let _dupU = 0; ecoBus.forEach(b => { if (b.status === 'open' && (b.kind === 'app_upd' || /^UPDATED app:/i.test(b.msg || ''))) { const k = String(b.to || ''); _uc[k] = (_uc[k] || 0) + 1; if (_uc[k] > 1) _dupU++; } }); if (_dupU) w.push('WARN ' + _dupU + ' duplicate app_upd alert(s) in bus - verify LIVE-PULSE!'); return w; })(),
     ...(rem.length ? ['Removed (sample): ' + rem.slice(0, 3).map(x => x.slice(0, 64)).join(' | ')] : []),
     ...(add.length ? ['Added (sample): ' + add.slice(0, 3).map(x => x.slice(0, 64)).join(' | ')] : [])
   ].join('\n');
@@ -950,7 +958,11 @@ async function autoVerifyModularFolders(){
   return res;
 }
 async function autoSyncGhHelpers(){
-  if (!BRIDGE || !prefs.ghOwner || !prefs.ghRepo) return [];
+  if (!BRIDGE) return [];
+  if (!prefs.ghOwner || !prefs.ghRepo) {
+    try { const c = JSON.parse(await readTextAt('github_sync_config.json')); if (c.owner && c.repo) { prefs.ghOwner = String(c.owner).trim().replace(/^\/+|\/+$/g,''); prefs.ghRepo = String(c.repo).trim().replace(/^\/+|\/+$/g,''); prefs.ghBranch = String(c.branch || 'main').trim().replace(/^\/+|\/+$/g,''); savePrefs(); } } catch {}
+  }
+  if (!prefs.ghOwner || !prefs.ghRepo) return [];
   const norm = s => String(s || '').replace(/\r\n/g, '\n').trim();
   const targets = [
     { name: '.gitignore', text: buildGitignoreText() },
@@ -1539,7 +1551,7 @@ function buildModulesBundle(html, opts){
   const monoTok = Math.round(html.length / 4000);
   const indexLines = [
     HTML_POINTER_NOTE, ...(isSubaru ? ['', SUBARU_FILE_GUIDE] : []), '',
-    '=== ' + (opts.targetApp || 'APP').toUpperCase() + ' CODE INDEX (PUCK v1.6.4) ===',
+    '=== ' + (opts.targetApp || 'APP').toUpperCase() + ' CODE INDEX (PUCK v1.0.12) ===',
     'Mode: ' + (isSubaru ? 'SubaruStudio v7 Preset (8 modules)' : 'Generic Auto-Split (' + modules.length + ' modules)'),
     'Original: ' + fmtBytes(html.length) + ' (~' + monoTok + 'k tok) | Shell: ' + fmtBytes(shell.length) + ' | Avg module: ~' + avgTok + 'k tok' + (strippedCssBytes ? (' | Stripped css: ' + fmtBytes(strippedCssBytes)) : ''),
     '', '--- MODULE FILE SIZES & ROLES ---',
@@ -2023,7 +2035,7 @@ function renderBrain(v){
   $('btnBrainReset').onclick = () => { if (!confirm('Reset rules to default?')) return; brainState.text = DEFAULT_ECO_BRAIN; brainState.version = '1.0.0'; render(); };
   $('btnSnapPrompt').onclick = () => copyText(SNAPSHOT_PROMPT_TXT, 'Copied "snapshot snapshot" prompt!');
   $('btnBrainFile').onclick = () => { const i = $('inpSingleFile'); i.value = ''; i.onchange = async () => { const f = i.files[0]; if (!f) return; brainState.importBox = await f.text(); $('btnBrainLoad').click(); }; i.click(); };
-  if ($('btnBrainUndo')) $('btnBrainUndo').onclick = async () => { const prev = brainState.history.shift(); if (!prev) return; brainState.text = prev.text; brainState.version = prev.version || 'restored'; brainState.lastDiffMsg = 'Rolled back to ' + brainState.version + ' (' + (prev.at || '') + ')'; await persistEcoBrain(false); render(); toast('Rolled back Brain rules!'); };
+  if ($('btnBrainUndo')) $('btnBrainUndo').onclick = async () => { const prev = brainState.history.shift(); if (!prev) return; brainState.text = prev.text; brainState.version = prev.version || 'restored'; brainState.lastDiffMsg = 'Rolled back to ' + brainState.version + ' (' + (prev.at || '') + ')'; await persistEcoBrain(false); await refreshPulseKeepEdits(false); render(); toast('Rolled back Brain rules + Pulse refreshed!'); };
   $('btnBrainDlTxt').onclick = async () => { await refreshPulseKeepEdits(); const bn = makeNewStampedName('Puck_Brain_v' + String(brainState.version || '1.0.0').replace(/^v/i,'') + '.txt', prefs.useStamp); if (rootHandle) { for (const old of scanData.files.filter(f => !f.dir && /^Puck_Brain(?:_v[\d.]+)?(?:\s+.*)?\.txt$/i.test(f.name))) await backupAndTrimFile(old.rel, old.name, true); await writeNewTextAt([], bn, buildFullBrainTxt()); await scanRoot(false, false); toast('Saved ' + bn + ' (Pulse fresh: ' + scanData.files.length + ' files, ' + (curPulse ? curPulse.sfxTotal : 0) + ' SFX)!'); } else downloadText(bn, buildFullBrainTxt()); render(); };
   $('btnBrainLoad').onclick = async () => {
     const raw = stripOuterFences(brainState.importBox); if (!raw) return;
@@ -2119,7 +2131,7 @@ function renderPatch(v){
   APP_FOLDERS.forEach(a => (scanData.apps[a] || []).forEach(f => files.push({ rel: f.rel, label: a + ' / ' + f.name, app: a })));
   const savedPatches = (curPulse?.mods || []).filter(p => /\.json$/i.test(p) && p.startsWith(patchState.targetApp + '/'));
   const rulesHtml = patchState.rules.map((r, i) =>
-    '<div class="rule-row">'
+    '<div class="rule-row"><span class="badge" style="margin-top:4px;text-align:center">#' + (i + 1) + '</span>'
     + '<select data-ri="' + i + '" data-rk="op">' + ['replace','insertAfter','insertBefore','replaceAll'].map(op => '<option value="' + op + '" ' + (r.op === op ? 'selected' : '') + '>' + op + '</option>').join('') + '</select>'
     + '<textarea rows="2" placeholder="Exact Find Anchor..." data-ri="' + i + '" data-rk="find">' + esc(r.find) + '</textarea>'
     + '<textarea rows="2" placeholder="Replacement / Insert..." data-ri="' + i + '" data-rk="repl">' + esc(r.repl) + '</textarea>'
@@ -2503,7 +2515,7 @@ function renderGitHub(v){
     + '<div id="ghTestOut" class="log-box" style="color:' + _ghLastCol + ';min-height:28px;max-height:180px">' + esc(_ghLastOut || 'GitHub output will stay here.') + '</div></div></div>';
 
   const updUrl = () => { if ($('ghCdnPrev')) $('ghCdnPrev').textContent = 'CDN Base: https://cdn.jsdelivr.net/gh/' + (prefs.ghOwner || 'OWNER') + '/' + prefs.ghRepo + '@' + prefs.ghBranch + '/'; };
-  ['ghOwner','ghRepo','ghBranch','ghKeepCopies'].forEach(id => $(id).oninput = e => { prefs[id] = id === 'ghKeepCopies' ? Math.max(1, +e.target.value || 3) : e.target.value.trim(); savePrefs(); updUrl(); });
+  ['ghOwner','ghRepo','ghBranch','ghKeepCopies'].forEach(id => $(id).oninput = e => { prefs[id] = id === 'ghKeepCopies' ? Math.max(1, +e.target.value || 3) : e.target.value.trim().replace(/^\/+|\/+$/g,''); savePrefs(); updUrl(); });
   $('ghIncludeSfx').onchange = e => { prefs.ghIncludeSfx = e.target.checked; savePrefs(); if (rootHandle) scanRoot(false); };
   $('btnDlSyncPs').onclick = () => downloadText('sync_assets.ps1', buildSyncScriptText());
   $('btnDlBatNow').onclick = () => downloadText('Sync_GitHub_Now.bat', BAT_SYNC_NOW);
@@ -2515,7 +2527,7 @@ function renderGitHub(v){
     const out = $('ghTestOut'); if (!prefs.ghOwner) return toast('Enter GitHub username first.', true);
     out.textContent = 'Testing raw.githubusercontent.com (CORS)...';
     try {
-      const u = 'https://raw.githubusercontent.com/' + encodeURIComponent(prefs.ghOwner) + '/' + encodeURIComponent(prefs.ghRepo) + '/' + encodeURIComponent(prefs.ghBranch) + '/asset_manifest.json?t=' + Date.now();
+      const _c = s => encodeURIComponent(String(s || '').trim().replace(/^\/+|\/+$/g,'')); const u = 'https://raw.githubusercontent.com/' + _c(prefs.ghOwner) + '/' + _c(prefs.ghRepo) + '/' + _c(prefs.ghBranch || 'main') + '/asset_manifest.json?t=' + Date.now();
       const r = await fetch(u, { mode: 'cors' }); if (!r.ok) throw new Error('HTTP ' + r.status);
       const d = await r.json(); out.style.color = 'var(--grn)'; out.textContent = 'OK! Connected — ' + Object.keys(d).length + ' asset(s) in asset_manifest.json.';
     } catch (e) { out.style.color = 'var(--red)'; out.textContent = 'Error: ' + e.message; }
@@ -2622,7 +2634,7 @@ window.addEventListener('drop', async e => {
     }
         if (/\.json$/i.test(f.name) && tr.startsWith('{')) {
       const d = JSON.parse(tr);
-      if (d.type === 'puck-brain-sync' && typeof d.brainText === 'string') { const oldT = getBaseBrainText(), newT = stripPulseBlock(d.brainText); if (oldT && oldT !== newT) { brainState.history.unshift({ at: getStamp(), version: brainState.version, text: oldT }); brainState.history.length = Math.min(3, brainState.history.length); } brainState.lastDiffMsg = computeBrainTextDiff(oldT, newT); brainState.text = newT; brainState.version = d.version || 'v2'; await persistEcoBrain(false); activeTab = 'brain'; render(); return toast('Loaded Brain Sync JSON!'); }
+      if (d.type === 'puck-brain-sync' && typeof d.brainText === 'string') { const oldT = getBaseBrainText(), newT = stripPulseBlock(d.brainText); if (oldT && oldT !== newT) { brainState.history.unshift({ at: getStamp(), version: brainState.version, text: oldT }); brainState.history.length = Math.min(3, brainState.history.length); } brainState.lastDiffMsg = computeBrainTextDiff(oldT, newT); brainState.text = newT; brainState.version = d.version || '1.0.0'; await persistEcoBrain(false); await refreshPulseKeepEdits(false); activeTab = 'brain'; render(); return toast('Loaded Brain Sync JSON + Pulse refreshed!'); }
       if (d.type === 'puck-actions' && Array.isArray(d.actions)) { actState.jsonBox = tr; try { const r = verifyActionsPlan(tr); actState.plan = r.plan; actState.lastCheck = r; } catch {} activeTab = 'brain'; render(); return toast('Loaded Puck Actions JSON!'); }
       if (Array.isArray(d.rules || d.ops)) { patchState.jsonBox = tr; patchState.rules = (d.rules || d.ops).map(r => ({ op: r.op || 'replace', find: String(r.find ?? ''), repl: String(r.repl ?? r.replace ?? ''), expect: r.expect ?? 1 })); if (d.targetApp && APP_FOLDERS.includes(d.targetApp)) patchState.targetApp = d.targetApp; if (d.targetFile) patchState.targetName = d.targetFile; activeTab = 'patch'; render(); return toast('Loaded Patch JSON!'); }
     }
