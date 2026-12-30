@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Puck v1.0.10 - Ecosystem Mastermind (Green OK)</title>
+<title>Puck v1.0.11 - Ecosystem Mastermind (Full Pulse)</title>
 <!--
 === ECOSYSTEM-BRAIN:START ===
 Puck v1.6 bootstrap header. Open Brain Sync tab and click Sync to populate the full live Rules + Live Pulse block across all apps.
@@ -163,7 +163,7 @@ Puck v1.6 bootstrap header. Open Brain Sync tab and click Sync to populate the f
 
 <header class="topbar">
   <div class="tb-l">
-    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.10</small></div>
+    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.11</small></div>
     <span class="badge warn" id="rootBadge">No folder linked</span>
     <div class="ph-bar ok" id="healthPill" title="Ecosystem Pulse &amp; Changes"><span class="ph-dot"></span><span id="healthTxt">0 alerts</span></div>
   </div>
@@ -645,7 +645,9 @@ function buildLivePulse(files, apps, projects){
     const lat = (apps[a] || [])[0];
     const modF = files.filter(f => f.dir.startsWith(a + '/') && /\/[^/]*(?:modular|modules)/i.test(f.dir + '/') && /\.html?$/i.test(f.name) && f.dir.split('/').length === 2)
       .sort((x, y) => y.mtime - x.mtime)[0];
-    pulse.apps[a] = lat ? { name: lat.name, ver: guessVerFromName(lat.name), kb: Math.round(lat.size / 1024), mod: modF ? modF.dir.split('/')[1] : '' } : null;
+    const _ex = (apps[a] || []).slice(1).map(x => x.name + ' (' + Math.round(x.size / 1024) + ' KB)');
+    const _cr = files.filter(f => f.dir === a + '/' + a + ' Creator' && /\.html?$/i.test(f.name)).sort((x, y) => x.name.localeCompare(y.name)).map(x => a + ' Creator/' + x.name + ' (' + Math.round(x.size / 1024) + ' KB)');
+    pulse.apps[a] = lat ? { name: lat.name, ver: guessVerFromName(lat.name), kb: Math.round(lat.size / 1024), mod: modF ? modF.dir.split('/')[1] : '', extras: _ex.concat(_cr) } : ((modF || _cr.length) ? { name: modF ? '(modular only)' : '(no root HTML)', ver: '', kb: 0, mod: modF ? modF.dir.split('/')[1] : '', extras: _cr } : null);
   });
 
   for (const f of files) {
@@ -760,7 +762,7 @@ function formatPulseBlock(pulse, diff){
   const appLines = APP_FOLDERS.map(a => {
     const x = pulse.apps[a];
     if (!x) return '  - ' + a + ': (empty)';
-    return '  - ' + a + ': ' + x.name + ' (' + x.kb + ' KB)' + (x.mod ? (' [Modular: ' + x.mod + ']') : '');
+    return '  - ' + a + ': ' + x.name + (x.kb ? (' (' + x.kb + ' KB)') : '') + (x.mod ? (' [Modular: ' + x.mod + ']') : '') + (x.extras && x.extras.length ? (' | Also: ' + x.extras.join(', ')) : '');
   });
   const sfxEntries = Object.entries(pulse.sfxFolders || {}).sort((a,b) => b[1] - a[1]);
   const sfxTop = sfxEntries.slice(0, 24).map(([k,v]) => k + '(' + v + ')').join(', ');
@@ -798,6 +800,7 @@ function syncPulseDiffToBus(diff){
   for (const d of (diff || [])) {
     if (d.kind === 'size_warn') continue;
     if (ecoBus.some(b => b.status === 'open' && b.msg === d.msg)) continue;
+    if (d.kind === 'app_upd') ecoBus.forEach(b => { if (b.status === 'open' && b.kind === 'app_upd' && b.to === d.target) b.status = 'done'; });
     ecoBus.unshift({ id: 'bus_' + Math.random().toString(36).slice(2, 8), at: getStamp(), kind: d.kind, from: 'LivePulse', to: d.target, msg: d.msg, status: 'open' });
     added++;
   }
