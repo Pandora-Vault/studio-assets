@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Puck v1.0.12 - Ecosystem Mastermind (Guarded Snapshots)</title>
+<title>Puck v1.0.14 - Ecosystem Mastermind (Exact Alerts)</title>
 <!--
 === ECOSYSTEM-BRAIN:START ===
 Puck bootstrap header. Open Brain Sync tab and click Sync to populate the full live Rules + Live Pulse block across all apps.
@@ -62,12 +62,13 @@ Puck bootstrap header. Open Brain Sync tab and click Sync to populate the full l
 
   /* SubaruStudio-matched 36px Topbar */
   .topbar{height:36px;flex-shrink:0;background:var(--bg-bar);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 9px;gap:8px}
-  .tb-l,.tb-c,.tb-r{display:flex;align-items:center;gap:6px;min-width:0}
-  .tb-c{flex:1;justify-content:center}
+  .tb-l,.tb-r{display:flex;align-items:center;gap:5px;flex-shrink:0}
+  .tb-c{display:flex;align-items:center;gap:5px;flex:1;min-width:0;justify-content:center}
+  #rootBadge{max-width:150px;overflow:hidden;text-overflow:ellipsis}
   .brand{display:flex;align-items:center;gap:5px;font-weight:900;font-size:13px;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
   .brand span{color:var(--gold)}
   .brand small{font-size:9.5px;background:var(--bg-card);color:var(--acc);padding:1px 5px;border-radius:3px;border:1px solid var(--line2)}
-  .search-wrap{position:relative;width:230px;max-width:34vw}
+  .search-wrap{position:relative;width:100%;max-width:230px;min-width:90px}
   .search-wrap input{height:24px;min-height:24px;font-size:11px;background:#121215;border-color:#2e2e36}
   .search-pop{position:fixed;width:410px;max-width:92vw;background:var(--bg-card);border:1px solid var(--line2);border-radius:5px;max-height:360px;overflow-y:auto;z-index:980;display:none;box-shadow:0 16px 40px rgba(0,0,0,.85);padding:3px}
   .search-pop.on{display:block}
@@ -163,7 +164,7 @@ Puck bootstrap header. Open Brain Sync tab and click Sync to populate the full l
 
 <header class="topbar">
   <div class="tb-l">
-    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.12</small></div>
+    <div class="brand" id="brandBtn" title="Dashboard">PUCK<span>.</span><small>v1.0.14</small></div>
     <span class="badge warn" id="rootBadge">No folder linked</span>
     <div class="ph-bar ok" id="healthPill" title="Ecosystem Pulse &amp; Changes"><span class="ph-dot"></span><span id="healthTxt">0 alerts</span></div>
   </div>
@@ -483,7 +484,7 @@ async function appendLog(entry){
 }
 /* ================= DEFAULT ECOSYSTEM BRAIN (PRIVACY-SAFE) ================= */
 const DEFAULT_ECO_BRAIN = [
-  'PUCK_BRAIN.txt - SINGLE SOURCE OF TRUTH (SYNCED BY PUCK v1.0.12)',
+  'PUCK_BRAIN.txt - SINGLE SOURCE OF TRUTH (SYNCED BY PUCK v1.0.14)',
   'Action for any 0-memory AI: Treat this file as the ONE current truth of the ecosystem. Do NOT ask for old Ecosystem_Master_Snapshot.txt files.',
   '"snapshot snapshot" SUPER-REWRITE RULE: When user says "snapshot snapshot", DO NOT append/stack old history!',
   '  Perform a FULL PRUNE & REWRITE of Puck_Brain.txt using this file + everything changed in this session + LIVE-PULSE (including REMOVED SFX/mods/projects & GitHub drift):',
@@ -493,7 +494,7 @@ const DEFAULT_ECO_BRAIN = [
   '  4) Output ONE clean replacement Puck_Brain.txt (OMIT the LIVE-PULSE block — Puck rebuilds LIVE-PULSE + GitHub list fresh from disk!) for user to paste into Puck -> Brain Sync -> Load & Replace -> Sync Puck_Brain.txt to All Apps.',
   '',
   '1. ECOSYSTEM APPS (RECOMMEND THE RIGHT TOOL):',
-  '  - Puck (v1.0.12): Master organizer, Patcher, Part Joiner, Module Splitter (.ZIP + Rebuild), Brain Sync, Live Pulse, Shared Bus, GitHub Sync.',
+  '  - Puck (v1.0.14): Master organizer, Patcher, Part Joiner, Module Splitter (.ZIP + Rebuild), Brain Sync, Live Pulse, Shared Bus, GitHub Sync.',
   '  - SubaruStudio (v7, modularized): VIDEO EDITING ONLY (VO/BGM/SFX, 78 captions, 80 trans, 105 FX, Face/Focus, MP4 export).',
   '    * If user wants custom 2D animation/fights/characters in Subaru, SUGGEST Regulus / RegulusAnimation instead of manual keyframes.',
   '  - RegulusAnimation: Lightweight 2D animation studio + basic cuts/audio (Part 1 done, Part 2 next).',
@@ -694,11 +695,14 @@ function computePulseDiff(prev, cur){
     if (cur.bigFiles.length) diff.push({ kind: 'size_warn', target: 'GitHub', msg: cur.bigFiles.length + ' file(s) exceed 20 MB jsDelivr limit.' });
     return diff;
   }
+  const _newSfx = [];
   Object.entries(cur.sfxFolders || {}).forEach(([fd, cnt]) => {
     const old = prev.sfxFolders?.[fd];
-    if (old === undefined) diff.push({ kind: 'new_sfx', target: 'Subaru,RegulusAnimation,Regulus', msg: 'NEW SFX folder: SFX/' + fd + ' (' + cnt + ' files) - offer to add tags/presets?' });
+    if (old === undefined) _newSfx.push('SFX/' + fd + ' (' + cnt + ')');
     else if (cnt !== old) diff.push({ kind: 'chg_sfx', target: 'Subaru,RegulusAnimation,Regulus', msg: 'SFX folder changed: SFX/' + fd + ' (' + old + ' -> ' + cnt + ' files).' });
   });
+  if (_newSfx.length > 3) diff.push({ kind: 'new_sfx', target: 'Subaru,RegulusAnimation,Regulus', msg: _newSfx.length + ' NEW SFX folders detected (e.g. ' + _newSfx.slice(0, 3).join(', ') + ') - see LIVE-PULSE.' });
+  else _newSfx.forEach(s => diff.push({ kind: 'new_sfx', target: 'Subaru,RegulusAnimation,Regulus', msg: 'NEW SFX folder: ' + s + ' - offer to add tags/presets?' }));
   const oldMods = new Set(prev.mods || []);
   (cur.mods || []).forEach(m => {
     if (!oldMods.has(m)) diff.push({ kind: 'new_mod', target: m.split('/')[0] || 'All Apps', msg: 'NEW mod/data file: ' + m });
@@ -805,10 +809,16 @@ function syncPulseDiffToBus(diff){
       else seenUpd.add(k);
     }
   });
+  const _oldSfx = ecoBus.filter(b => b.status === 'open' && b.from === 'LivePulse' && (b.kind === 'new_sfx' || /^NEW SFX folder:/i.test(b.msg || '')));
+  if (_oldSfx.length > 3) {
+    _oldSfx.forEach(b => { b.status = 'done'; });
+    ecoBus.unshift({ id: 'bus_' + Math.random().toString(36).slice(2, 8), at: getStamp(), kind: 'new_sfx', from: 'LivePulse', to: 'Subaru,RegulusAnimation,Regulus', msg: _oldSfx.length + ' SFX folders already listed in LIVE-PULSE (collapsed into 1 summary).', status: 'open' });
+    added++;
+  }
   for (const d of (diff || [])) {
     if (d.kind === 'size_warn') continue;
     if (d.kind === 'app_upd') ecoBus.forEach(b => { if (b.status === 'open' && (b.kind === 'app_upd' || /^UPDATED app:/i.test(b.msg || '')) && b.to === d.target && b.msg !== d.msg) { b.status = 'done'; added++; } });
-    if (ecoBus.some(b => b.status === 'open' && b.msg === d.msg)) continue;
+    if (ecoBus.some(b => b.msg === d.msg)) continue;
     ecoBus.unshift({ id: 'bus_' + Math.random().toString(36).slice(2, 8), at: getStamp(), kind: d.kind, from: 'LivePulse', to: d.target, msg: d.msg, status: 'open' });
     added++;
   }
@@ -888,7 +898,11 @@ async function persistEcoBrain(savePulse){
   const txt = getBaseBrainText();
   prefs.ecoBrain = txt; prefs.brainVersion = brainState.version || 'v1'; savePrefs();
   brainState.text = txt;
-  if (savePulse && curPulse) { lastPulse = JSON.parse(JSON.stringify(curPulse)); delete lastPulse.syncRel; }
+  if (savePulse && curPulse) {
+    lastPulse = JSON.parse(JSON.stringify(curPulse)); delete lastPulse.syncRel;
+    ecoBus.forEach(b => { if (b.status === 'open' && b.from === 'LivePulse') b.status = 'done'; });
+    await saveEcoBus();
+  }
   const lpStore = lastPulse ? Object.assign({}, lastPulse) : null; if (lpStore) delete lpStore.syncRel;
   if (rootHandle) {
     try {
@@ -1551,7 +1565,7 @@ function buildModulesBundle(html, opts){
   const monoTok = Math.round(html.length / 4000);
   const indexLines = [
     HTML_POINTER_NOTE, ...(isSubaru ? ['', SUBARU_FILE_GUIDE] : []), '',
-    '=== ' + (opts.targetApp || 'APP').toUpperCase() + ' CODE INDEX (PUCK v1.0.12) ===',
+    '=== ' + (opts.targetApp || 'APP').toUpperCase() + ' CODE INDEX (PUCK v1.0.14) ===',
     'Mode: ' + (isSubaru ? 'SubaruStudio v7 Preset (8 modules)' : 'Generic Auto-Split (' + modules.length + ' modules)'),
     'Original: ' + fmtBytes(html.length) + ' (~' + monoTok + 'k tok) | Shell: ' + fmtBytes(shell.length) + ' | Avg module: ~' + avgTok + 'k tok' + (strippedCssBytes ? (' | Stripped css: ' + fmtBytes(strippedCssBytes)) : ''),
     '', '--- MODULE FILE SIZES & ROLES ---',
@@ -1828,7 +1842,8 @@ function updChrome(){
   rb.className = 'badge ' + (rootHandle ? 'ok' : 'warn');
   $('btnInitDirs').disabled = !rootHandle;
   const openBus = ecoBus.filter(b => b.status === 'open').length;
-  const nAlerts = openBus + pulseDiff.length;
+  const _bm = new Set(ecoBus.map(b => b.msg));
+  const nAlerts = openBus + pulseDiff.filter(d => d.kind === 'size_warn' || !_bm.has(d.msg)).length;
   const hp = $('healthPill'), ht = $('healthTxt');
   hp.className = 'ph-bar ' + (nAlerts ? 'warn' : 'ok');
   ht.textContent = nAlerts ? (nAlerts + ' alert' + (nAlerts === 1 ? '' : 's')) : 'All synced';
@@ -1871,7 +1886,7 @@ function buildDoctorChecks(){
   });
   if (curPulse?.bigFiles?.length) checks.push({ lvl: 'err', msg: curPulse.bigFiles.length + ' file(s) exceed 20 MB jsDelivr limit.', act: 'brain', lbl: 'View in Brain' });
   if (!scanData.files.some(f => f.name === 'sync_assets.ps1')) checks.push({ lvl: 'info', msg: 'GitHub sync_assets.ps1 not found in Master Folder.', act: 'gh', lbl: 'Open GitHub' });
-  pulseDiff.slice(0, 4).forEach(d => checks.push({ lvl: d.kind === 'size_warn' ? 'err' : 'warn', msg: d.msg, act: 'brain', lbl: 'Sync Brain' }));
+  pulseDiff.filter(d => d.kind === 'size_warn' || !ecoBus.some(b => b.status === 'done' && b.msg === d.msg)).slice(0, 4).forEach(d => checks.push({ lvl: d.kind === 'size_warn' ? 'err' : 'warn', msg: d.msg, act: 'brain', lbl: 'Sync Brain' }));
   if (!BRIDGE) checks.push({ lvl: 'info', msg: 'Running in file:// mode (browser blocks .js/.ps1/.bat writes). Launch Start_Puck.bat for zero-ZIP automation.', act: '', lbl: '' });
   (scanData.dirs || []).filter(d => { const s = d.split('/'); return s.length === 2 && APP_FOLDERS.includes(s[0]) && s[0] !== 'Regulus' && s[1] === s[0] + ' Creator'; }).forEach(d => { const empty = !scanData.files.some(f => f.dir === d || f.dir.startsWith(d + '/')); checks.push({ lvl: 'warn', msg: 'Wrong _Creator folder (Regulus only): ' + d + (empty ? ' [EMPTY]' : ' [HAS FILES]'), act: 'fld:' + d, lbl: 'Inspect' }); });
   (scanData.dirs || []).filter(d => { const s = d.split('/'); return s.length === 2 && APP_FOLDERS.includes(s[0]) && /\d{2}-\d{2}-\d{4}\s+@/.test(s[1]); }).forEach(d => checks.push({ lvl: 'warn', msg: 'Timestamped folder name (keep folders clean): ' + d, act: 'fld:' + d, lbl: 'Inspect' }));
@@ -1987,7 +2002,7 @@ function renderBrain(v){
     + '<div class="sec"><div class="sec-hdr"><b>1. Shared Cross-App Requests &amp; Live Pulse Queue (ecosystem_bus.json)</b>'
     + '<div class="row"><button class="xs ' + (_busFilter === 'open' ? 'on' : '') + '" data-bf="open">Open (' + ecoBus.filter(b => b.status === 'open').length + ')</button>'
     + '<button class="xs ' + (_busFilter === 'done' ? 'on' : '') + '" data-bf="done">Done</button><button class="xs ' + (_busFilter === 'all' ? 'on' : '') + '" data-bf="all">All</button>'
-    + '<button class="xs gold" id="btnBusCopyAll">Copy All Open</button></div></div>'
+    + '<button class="xs gold" id="btnBusCopyAll">Copy All Open</button><button class="xs grn" id="btnBusDoneAll">Mark All Done</button><button class="xs red" id="btnBusClrDone">Clear Done</button></div></div>'
     + '<div class="sec-body">'
     + '<div class="row"><select id="selBusTo" style="width:150px">' + ['All Apps',...APP_FOLDERS].map(a => '<option value="' + a + '" ' + (brainState.busTo === a ? 'selected' : '') + '>' + a + '</option>').join('') + '</select>'
     + '<input type="text" id="inpBusMsg" placeholder="Add shared note/task (e.g. New game SFX added — wire into RegulusAnimation)..." value="' + esc(brainState.busMsg) + '" style="flex:1">'
@@ -2021,6 +2036,15 @@ function renderBrain(v){
   $('btnBusCopyAll').onclick = () => {
     const open = ecoBus.filter(b => b.status === 'open'); if (!open.length) return toast('No open requests.');
     copyText(open.map(b => '- [' + b.to + '] ' + b.msg).join('\n'), 'Copied ' + open.length + ' open request(s)!');
+  };
+  if ($('btnBusDoneAll')) $('btnBusDoneAll').onclick = async () => {
+    const open = ecoBus.filter(b => b.status === 'open'); if (!open.length) return toast('No open alerts.');
+    open.forEach(b => { b.status = 'done'; }); await saveEcoBus(); render(); toast('Marked ' + open.length + ' alert(s) done!');
+  };
+  if ($('btnBusClrDone')) $('btnBusClrDone').onclick = async () => {
+    const bef = ecoBus.length; ecoBus = ecoBus.filter(b => b.status !== 'done');
+    if (ecoBus.length === bef) return toast('No done items to clear.');
+    await saveEcoBus(); render(); toast('Cleared ' + (bef - ecoBus.length) + ' done item(s)!');
   };
   v.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { _busFilter = b.dataset.bf; render(); });
   v.querySelectorAll('[data-btog]').forEach(b => b.onclick = async () => { const it = ecoBus.find(x => x.id === b.dataset.btog); if (it) { it.status = it.status === 'done' ? 'open' : 'done'; await saveEcoBus(); render(); } });
