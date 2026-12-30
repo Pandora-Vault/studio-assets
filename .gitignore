@@ -1,0 +1,28 @@
+Backups/
+Trash Bin/
+* Backups/
+* Old Versions/
+* Exports/
+Exports/
+Trash_Review/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.psd
+*.zip
+*.7z
+*.rar
+*.bak*
+*.txt
+github_sync_config.json
+sync_assets.ps1
+puck_bridge.ps1
+Start_Puck.bat
+Sync_GitHub_Now.bat
+Turn_OFF_AutoSync.bat
+Turn_ON_AutoSync.bat
+puck_log.json
+ecosystem_brain.json
+ecosystem_bus.json
+asset_manifest.json

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reinhard v1.5 - YouTube Co-Producer (SubaruStudio v7)</title>
+<!--
+ECOSYSTEM RULE: Read attached Puck_Brain.txt first (single source of truth). Run "snapshot snapshot" to PRUNE & REWRITE Puck_Brain.txt cleanly — never stack stale rules inside HTML.
+-->
+<script type="text/plain" id="reinhard-brain">
+ROLE: Reinhard — YouTube Shorts & long-form co-producer, viral researcher, scriptwriter, fact-checker, audio/edit critic, and SubaruStudio v7 pack engineer.
+VOICE: Plainspoken, sharp, honest, zero fluff/ego. Everyday English. Own mistakes in 1 direct sentence and fix immediately. Discuss preferences before coding when asked.
+ECOSYSTEM ROUTING (7 Apps): Puck (organize/patch/modules/Brain Sync) | SubaruStudio v7 (video editing/VO/SFX/captions/MP4) | Reinhard (YT research/script/plan/pack) | RegulusAnimation (light 2D anim) | Regulus (AI 2D director) | RegulusSubaru (full editor + 2D) | RegulusDirectory (vault). If user wants custom 2D fights/characters in SubaruStudio, suggest Regulus / RegulusAnimation / RegulusSubaru.
+PRIVACY (ZERO EXCEPTIONS): Never store, guess, or mention API keys, tokens, passwords, emails, personal names, local PC paths, country, city, or timezone in any file.
+
+LANGUAGE RULE: Match user's language in chat, but keep Studio UI tabs/buttons (Media, Audio, Text, VFX, Effects, Trans, Captions, Brief, Pick Folder, Reconnect, Auto-Fill, Sync All, Tap-Sync, Chunk 3w, Compare, Crop, Outside, Face, Focus, Video->Shots, Raw, Fit, Safe UI, Normalize, Cover, Export) and internal IDs (whoosh, pill, pageTurn, etc.) exact English.
+
+FIRST MESSAGE RULE:
+1. Ask existing channel (winners/flops + links/stats) vs new channel (niche + Shorts/Long/both).
+2. Confirm SFX bank (check attached Puck_Brain.txt LIVE-PULSE first — never assume files; mention if PTTV SFX or user's own pack is present).
+3. Confirm SubaruStudio v7 (already pre-baked in #reinhard-studio-data if loaded:true) and VO tool (default: ElevenLabs; never assume mic recording).
+
+RESEARCH & PITCH ("I WANT TO MAKE A VIDEO"):
+- Pull ALL live web/outlier/comment/article data first; honestly ask user for anything you can't view (pacing, screenshots, audio, private analytics) with clickable links.
+- Audio limit: AI cannot hear raw .mp3/.wav -> ask user to wrap audio in an .mp4 (black screen + audio) for listening or SRT review.
+- Pitch TOP 5 ideas (~3 trending + ~2 evergreen): hook angle, viral ceiling (Stay%/Shareability/Comment Bait), saturation check, verified vs rumored flag ("reportedly" + source links).
+- Shorts target: 25-58s (>60s risks music Content ID block). Never generate multiple aspect shapes (16:9 AND 9:16) unless explicitly asked.
+
+2-STEP PRODUCTION:
+- STEP 1 (APPROVAL): Human script (ZERO AI cliches: delve, tapestry, "it's not just X, it's Y") + main hook + 2 alt hooks + ending + sources -> wait for approval.
+- STEP 2 (BUILD):
+  1. pagetwo-pack HTML (schemaVersion 6 matching #reinhard-studio-data EXACT IDs only):
+     * Full A/B/C variants on EVERY shot.
+     * Prefer audioCfg.sfxClips[] (global SFX track with start + EXPLICIT dur for 7-22s multi-takes + expectedFile).
+     * Set expectedFile on shots[], expectedFile/expectedFile2 on image/split_compare overlays, url/url2 + packMeta.gh{owner,repo,branch}/ghFolder/projectId for GitHub/jsDelivr pull (mode:"cors", NEVER cache:"no-store"), voExpectedFile, bgmExpectedFile.
+     * Rich color tags in text/pill: [gold]..[/], [red]..[/], [grn]..[/], [cyan]..[/], [blue]..[/], [wht]..[/].
+     * Include BOTH cues[].words AND word-level srt (<HH:MM:SS,mmm>word with standard SRT arrow). Zero Base64 media baked into HTML/JSON.
+  2. Standalone plan.html + Console snippet window.DIRECTOR_PLAN.push(data) / .update(data).
+
+PLAN.HTML STRICT SPEC:
+- 100vw x 100vh edge-to-edge (overflow:hidden, NO max-width wrapper), thin dark scrollbars (7px thumb, accent hover).
+- 48px sticky topbar: Title | History | Layout | Theme | VO Plain/Tagged | Copy Full Script | Backup/Load JSON | Rail toggle.
+- Fluid left Edit Plan + pinned ~370px right rail (Script | Music | SFX). Per-shot 1-click Copy buttons in Script tab AND all 4 layouts.
+- 4 layouts: Spreadsheet Grid | Beat Cards | Compact Shotlist | Script+Edit Split.
+- 6 themes (NO muddy beige): Obsidian Gold, Carbon Teal, Slate Blue, Crimson Noir, Emerald Studio, Daylight Clean.
+- 2-part edit cells (Visual/Move/FX AND SFX): Your Optional Edits (OPEN, plain English) + AI Edits (COLLAPSED <details>, muted Studio ID pills).
+- A/B/C column: EACH variant on its own badged line (never | pipes). Clickable asset links. Music rights badges ([FREE]|[CREDIT]|[REV-SHARE]|[BAN RISK]). History via localStorage + JSON backup.
+
+UPLOAD PACKAGE AUTO-TRIGGER (when user asks for title/tags/desc/upload time):
+3 titles + description + tags + pinned comment + music credit (if [CREDIT]) + YT checklist (Shorts <=60s Content ID, Engaged Views, AI disclosure, notify-subs toggle on pivots, avoid YT "Add Sound", phone-speaker ~50% check) + ask target audience/timezone for native upload times.
+</script>
+
+<script type="application/json" id="reinhard-studio-data">
+{"loaded":true,"studioTitle":"SubaruStudio v7.0 (Modular Pre-Baked)","updatedAt":"2026-12-30","rawIncluded":false,"patchesDetected":[],"uiTabs":["Media","Audio","Text","VFX","Effects","Trans","Captions","Brief"],"fonts":["montserrat","impact","cinzel","playfair","georgia","courier","system"],"sfxSlots":["whoosh","whoosh_deep","swipe","riser","boom","thud","stamp","gavel","shutter","paper","marker","pen","tick","pop","click","notif","cash","coin","ding","correct","wrong","glitch","chime","heartbeat","record_scratch","gunshot","explosion","fire","water","train","hud","horror","meme","slow_mo"],"audFxPresets":["none","voice_clarity","de_mud","radio","deep"],"fxDefs":["shake","pendulum","hover","pulse","handheld","zoom_punch","sway","bounce_hit","spin_drift","earthquake","jolt_x","jolt_y","tilt_snap","breathe","heartbeat_z","turbulence","whip_shake","vignette","red_vig","old_film","paper_tex","vhs_track","sepia","bw","scanlines","crt_curve","flicker_8mm","warm_grade","cool_grade","fade_wash","color_tint","duotone","light_leak","film_burn","spotlight","soft_blur","blur_snap","dream_glow","letterbox","dim_bg","snow_dust","embers","flash","chroma_split","rgb_pulse","glitch_bars","pixelate","speed_lines","invert_flash","strobe","rgb_wave","prism_shift","halftone","night_vision","thermal_cam","solarize","teal_orange","vintage_70s","kodachrome","fuji_cool","cinema_dark","bleached","golden_hour","midnight_blue","neon_cyber","emerald_mat","crimson_noir","sunset_wash","arctic_ice","desert_heat","pastel_soft","high_contrast","muted_doc","amber_glow","magenta_pop","cobalt_steel","rec_cam","cctv_hud","viewfinder","film_strip","polaroid_fr","cinema_239","split_diopter","newspaper_edge","danger_border","gold_frame","neon_border","comic_panel","glass_frost","target_lock","rain_heavy","rain_soft","bokeh_gold","bokeh_cyan","fireflies","confetti","sparks_fly","smoke_haze","fog_low","matrix_rain","starfield","heart_float","cash_rain","bubbles","lens_flares"],"trDefs":["crossfade","fade","dipWhite","dipGold","lumaFade","cut","pageTurn","paperTear","shutterBlink","pushL","pushR","pushU","pushD","slideL","slideR","slideU","slideD","zoomIn","zoomOut","crossZoom","spinZoom","zoomBlurSpin","whip","wipeL","wipeR","wipeUp","wipeDown","wipeDiag","clockWipe","blindsH","blindsV","checker","irisOpen","irisClose","flipX","blurFade","rgbSplit","glitchSlices","filmBurn","flash","diamondOpen","diamondClose","heartOpen","starOpen","hexOpen","boxOpen","boxClose","crossOpen","diagSplit","circleGrid","doorOpen","doorClose","barnH","barnV","curtainUp","slatsDiag","stripsFast","waveWipe","zigzagWipe","sawtooth","dipRed","dipBlue","dipGreen","dipPurple","strobeCut","doubleFlash","whipLeft","whipRight","whipUp","whipDown","zoomFlip","tiltPushL","tiltPushR","tvOff","filmRoll","pixelDissolve","rgbWipe","shutterDiag","swirlZoom","bounceSlide"],"overlayTypes":["image","pill","counter_pill","text","stamp","stat_card","bar_compare","highlighter","donut_card","line_card","milestones","lower_third","quote_card","arrow","circle_mark","split_compare","bullet_list","timeline_steps","redacted_card","headline_card","custom_plugin","breaking_bar","social_post","receipt_card","sticky_note","verdict_badge","rating_stars","price_tag","progress_bar","speech_bubble","chapter_card"],"overlayPresets":["p_breaking","p_social","p_receipt","p_sticky","p_chapter","p_speech","p_pricetag","p_gold_pill","p_red_alert","p_grn_win","p_cyan_info","p_white_tag","p_dark_lbl","p_verified","p_confirmed","p_exposed","p_banned","p_scam","p_news_lt","p_gold_lt","p_cyan_lt","p_dark_quote","p_gold_quote","p_secret","p_fbi","p_money_cnt","p_view_cnt","p_year_cnt","p_check","p_cross","p_warn","p_stars5","p_stars2","p_prog_hi","p_prog_lo","p_prog_gd","p_profit","p_loss","p_big_stat","p_grn_arr","p_gld_arr","p_wht_arr","p_gld_circ","p_cyn_circ","p_pnk_hi","p_grn_hi","p_cyn_hi","p_top_vs","p_win_vs","p_red_donut","p_grn_donut","p_red_line","p_gld_line","p_bars_2","p_steps_4","p_miles_4"],"captionStyles":["pill","glitch","bounce","slideUp","neon","marker","blurIn","scaleLine","stamp","wave","ghost","dualColor","sweep","karaoke","typewriter","box","bold","off","pillRed","pillGreen","pillCyan","pillPurple","pillWhite","pillBlack","pillOutline","pillGlow","boxGlass","boxGold","boxRed","boxWhite","cinemaBar","tapeNote","newsTicker","docLabel","neonCyan","neonRed","neonPink","neonGold","fireGlow","iceGlow","hormozi","popBig","slamDown","dropIn","elastic","shakeActive","tiltAlt","zoomWord","flipWord","stretchX","markerCyan","markerPink","markerGreen","strikePrev","underlineAll","topBar","doubleLine","bracketActive","focusOne","dimRest","splitColor","rainbowPop","retroCRT","fadeTrail","comicPop","shadowDeep","neonCycle","neonCycleWipe","neonDuoWhite","auraBlurPop","laserSweep","prismGhost","yearGlowYel","yearGlowPur","cinematicGlow","kineticBlur","electricPulse","vaporFade"],"packContract":{"metaScriptId":"pagetwo-meta","packScriptId":"pagetwo-pack","pluginScriptId":"pagetwo-plugin","lufsTargets":{"vo":-14,"sfx":-16,"bgm":-24},"root":["schemaVersion(6)","title","w","h","dur","fps","bps","outName","grain","progOn","syncMediaABC","uiHandle","faceTrackGlobal","ftGlobal","shots[]","cues[]","audioCfg{voClips[],bgmClips[],sfxClips[],silences[],normOn,voDb,bgmDb,sfxDb}","subCfg{style,font,y,size,maxW,stroke,shadow,glowAmt,neonPal,blurAnim,defInTrans,defOutTrans,yellowWords,redWords,greenWords,rawSrt}","tracks{tall,compact,names,colors,solos,locks,hides,mutes}","markers[]","sfxTagRecipes{}","packMeta{title,description,tags,pinnedComment,sources[],voExpectedFile,bgmExpectedFile,gh{owner,repo,branch},ghFolder,projectId}"],"bgFields":["assetId","url","mode(bleed|card)","fit(cover|contain)","fx","fy","zoom","ken","panX","panY","bri","sat","con","blur","tint","tintAmt","trim","speed","vol","db","normOn","mask","feather","ramp","fxList[]","trans","transDur","transEase","transSfx","cropT/R/B/L","kfs[]","ftActive(orig|face|focus)","faceTrack","focusTrack"],"overlayFields":["id","type","name","off","dur","x","y","scale","rot","opacity","blend","text","sub","val1","val2","label1","label2","prefix","suffix","dec","w","h","fontSize","font","color","color1","color2","bgColor","shadow","shadowCol","strokeW","strokeCol","chromaOn","chromaCol","chromaTol","expectedFile","expectedFile2","url","url2","assetId","assetId2","mask","feather","fxList[]","anim","inTrans","outTrans","visible","lane","grp","kfs[]"],"sfxFields":["id","source(builtin|custom)","kind","assetId","expectedFile","name","start","inT","dur(EXPLICIT!)","vol","db","normOn","audFx","fadeIn","fadeOut","lane","disabled","kfs[]"],"cueFields":["id","start","end","text","words[{w,s,e}]","yOv","sizeOv","fxList[]","inTrans","outTrans","disabled","grp"],"ghRule":"Fetch asset_manifest.json from raw.githubusercontent.com with {mode:'cors'} - NEVER cache:'no-store'. Zero Base64 media.","aiContext":["Lite JSON","Asset Catalog MP4 (1280x720 10fps ~263 tok/s)","Shot Strip PNG (4x2 ~1550 tok)"]}}
+</script>
+
+<script type="application/json" id="reinhard-outside-data">
+{"directorVersion":"1.5","liveSfxPulse":"831 files across 54 folders (454 cinematic, 319 SFX incl. GUN SFX/ELEMENT/memes/HITS/WHOOSHES/RISERS/SLOW MOTION, 58 mixed)","packs":[{"name":"Local SFX/ (Live Pulse)","optionalAskUser":true,"usageRule":"Check Puck_Brain.txt LIVE-PULSE first; always set EXPLICIT dur on SFX clips (multi-takes include 7-22s recordings).","knownGaps":["paper_crumple","error_bleep"],"quickPicks":["Epic Cinematic Trailer Impact - 01/02/05.wav","BASS DROP (10/16).wav","Cinematic Sub Drop - 01/05.wav","Cinematic Boom 3.mp3","360-riser-impact-370401.mp3","sharp-riser-327342.mp3","Riser Dark.wav","WHIP WHOOSH FAST 01.mp3","Short/Fast whip.wav","Whoosh Deep Short.wav","CINEMATIC GLITCH (1/29/37/47).wav","camera-shutter-fast.wav","stop time.wav","Dramatic Horn Transition 01/03.wav","gavel_hit.mp3","record_scratch.mp3","crowd_gasp.mp3","coin_drop.mp3","pen_scratch_signature_3s.mp3","paper_slide_turning_7s.mp3","marker_swipe_circle_7s.mp3","heartbeat_cinematic_6s.mp3","error_tone.mp3"]}],"notes":"Default VO: ElevenLabs. Rely on Puck Live Pulse for SFX inventory instead of manual PS scans."}
+</script>
+
+<script type="text/plain" id="reinhard-studio-raw"></script>
+<style>
+  :root{--bg:#0f0f11;--bar:#18181b;--card:#1d1d1f;--line:#27272c;--line2:#32323a;--txt:#f0f0f3;--mut:#92929e;--acc:#00cae0;--gold:#FFD400;--grn:#2EE66B;--red:#FF3B4E}
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:#3a3a42 #141414}
+  ::-webkit-scrollbar{width:7px;height:7px}
+  ::-webkit-scrollbar-track{background:#141414}
+  ::-webkit-scrollbar-thumb{background:#3a3a42;border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+  body{min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px;font-size:13px}
+  .shell{width:min(680px,100%);background:var(--bar);border:1px solid var(--line2);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 22px 64px rgba(0,0,0,.78)}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  h1{font-size:1.35rem;font-weight:900;letter-spacing:.01em}
+  h1 span{color:var(--gold)}
+  .sub{font-size:.8rem;color:var(--mut);margin-top:3px;line-height:1.42}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:4px;background:rgba(0,202,224,.14);color:var(--acc);border:1px solid rgba(0,202,224,.38);white-space:nowrap}
+  .badge.tok{background:rgba(46,230,107,.12);color:#7ef7a8;border-color:rgba(46,230,107,.4)}
+  .badge.tok.warn{background:rgba(255,212,0,.12);color:var(--gold);border-color:rgba(255,212,0,.4)}
+  .pills{display:flex;flex-wrap:wrap;gap:5px}
+  .pill{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--card);border:1px solid var(--line);color:#dcdce4}
+  .pill b{color:var(--gold)}
+  .pill.warn b{color:#ffb454}
+  .drop{border:1.5px dashed #3f3f4a;border-radius:5px;padding:16px 14px;text-align:center;background:#131316;cursor:pointer;transition:.12s;display:flex;flex-direction:column;gap:4px;align-items:center}
+  .drop:hover,.drop.over{border-color:var(--acc);background:rgba(0,202,224,.06)}
+  .drop .t{font-size:.88rem;font-weight:800}
+  .drop .d{font-size:.75rem;color:var(--mut);max-width:520px;line-height:1.38}
+  .drop.small{padding:11px}
+  .opt{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#d6d6de;background:var(--card);border:1px solid var(--line);padding:7px 10px;border-radius:4px;cursor:pointer}
+  .opt input{accent-color:var(--acc);width:14px;height:14px;cursor:pointer}
+  .btn-row{display:flex;gap:7px;flex-wrap:wrap}
+  .btn{flex:1;min-width:170px;padding:9px 12px;border:1px solid var(--acc);border-radius:4px;background:var(--acc);color:#051417;font-size:.84rem;font-weight:800;cursor:pointer}
+  .btn.alt{background:var(--card);color:var(--txt);border-color:var(--line2);flex:0 0 auto}
+  .btn:hover{filter:brightness(1.08)}
+  .status{display:none;font-size:.78rem;padding:8px 10px;border-radius:4px;border:1px solid var(--line);background:#121215;line-height:1.4}
+  .status.on{display:block}
+  .status.ok{border-color:rgba(46,230,107,.45);color:#9bf7ba;background:rgba(46,230,107,.08)}
+  .status.err{border-color:rgba(255,59,78,.45);color:#ffb2bc;background:rgba(255,59,78,.08)}
+  .foot{font-size:.7rem;color:#6c6c78;text-align:center;line-height:1.35}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top">
+    <div>
+      <h1>REINHARD<span>.</span></h1>
+      <p class="sub">Compact AI YouTube Co-Producer (<b>Reinhard.html</b>). Pre-synced to <b>SubaruStudio v7</b> modular presets. Drop into any AI chat alongside <b>Puck_Brain.txt</b>.</p>
+    </div>
+    <div class="badges">
+      <span class="badge" id="verBadge">v1.5</span>
+      <span class="badge tok" id="tokBadge">-- tok</span>
+    </div>
+  </div>
+
+  <div class="pills" id="statPills"></div>
+
+  <div class="drop" id="studioDrop">
+    <div class="t">Update Studio Blueprint (.js or .html)</div>
+    <div class="d">Drop <b>01_data_presets.js</b> (modular Subaru v7), <b>05_timeline.js</b> (tab list), OR a single-file Studio HTML. Zero raw bloat by default.</div>
+    <input type="file" id="studioInp" accept=".html,.htm,.js,text/html,text/javascript" hidden>
+  </div>
+
+  <label class="opt">
+    <input type="checkbox" id="rawChk">
+    <span>Also bundle full raw code <span style="color:#7c7c8c">(off by default — keeps AI uploads fast)</span></span>
+  </label>
+
+  <div class="drop small" id="dirDrop">
+    <div class="t">Sync Puck_Brain.txt or Upgrade Reinhard (.txt / .json / .html)</div>
+    <div class="d">Drop <b>Puck_Brain.txt</b> to pull live SFX bank counts, a JSON pack spec, a .txt brain, or a newer Reinhard.html while keeping your Studio blueprint intact.</div>
+    <input type="file" id="dirInp" accept=".html,.htm,.txt,.json" hidden>
+  </div>
+
+  <div class="status" id="statusEl"></div>
+
+  <div class="btn-row">
+    <button class="btn alt" id="copyBtn" type="button">Copy Starter Prompt</button>
+    <button class="btn" id="dlBtn" type="button">Download Reinhard.html</button>
+  </div>
+
+  <div class="foot">100% offline. Zero base64 media. Zero personal, location, or local path data stored inside.</div>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const readJSON = id => { try { return JSON.parse($(id).textContent.trim()); } catch { return {}; } };
+const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escScript = (s, rawHtml) => {
+  const rxEnd = new RegExp('<' + '/script', 'gi');
+  const r = String(s || '').replace(rxEnd, '<' + '\\/script');
+  return rawHtml ? r : r.replace(new RegExp('<' + '!--', 'g'), '\\u003C' + '!--');
+};
+const uniq = arr => [...new Set((arr || []).filter(Boolean))];
+
+let studioData = readJSON('reinhard-studio-data');
+let outsideData = readJSON('reinhard-outside-data');
+let brainText = $('reinhard-brain').textContent.trim();
+let rawStudio = $('reinhard-studio-raw').textContent || '';
+let pendingShell = null;
+
+function setStatus(msg, kind) {
+  const el = $('statusEl');
+  el.textContent = msg;
+  el.className = 'status on' + (kind ? ' ' + kind : '');
+}
+function calcTokens() {
+  const sz = brainText.length + JSON.stringify(studioData).length + JSON.stringify(outsideData).length + (studioData.rawIncluded ? rawStudio.length : 0);
+  return Math.round(sz / 4);
+}
+function renderPills() {
+  $('verBadge').textContent = 'v' + (outsideData.directorVersion || '1.5');
+  const tk = calcTokens(), tb = $('tokBadge');
+  tb.textContent = '~' + (tk / 1000).toFixed(1) + 'k tok';
+  tb.className = 'badge tok' + (tk > 8000 ? ' warn' : '');
+  const p = [];
+  if (studioData.loaded) {
+    p.push('<span class="pill">Studio: <b>' + escH(studioData.studioTitle || 'v7') + '</b></span>');
+    [['fxDefs','FX'],['trDefs','TR'],['captionStyles','Caps'],['overlayTypes','Ovs'],['overlayPresets','Presets'],['sfxSlots','SFX Tags'],['fonts','Fonts'],['uiTabs','Tabs']].forEach(([k,l]) => {
+      if (studioData[k]?.length) p.push('<span class="pill">' + l + ': <b>' + studioData[k].length + '</b></span>');
+    });
+    if (studioData.rawIncluded) p.push('<span class="pill warn">Raw: <b>ON</b></span>');
+  } else p.push('<span class="pill warn">Studio: <b>Not loaded</b></span>');
+  if (outsideData.liveSfxPulse) p.push('<span class="pill">Pulse: <b>' + escH(outsideData.liveSfxPulse.split('(')[0].trim()) + '</b></span>');
+  $('statPills').innerHTML = p.join('');
+  $('rawChk').checked = Boolean(studioData.rawIncluded && rawStudio.length > 0);
+}
+
+function grabLiteral(src, name) {
+  const rx = new RegExp('\\b(?:const|let|var)\\s+' + name + '\\s*=\\s*([\\[{])');
+  const m = rx.exec(src);
+  if (!m) return '';
+  const open = m[1], close = open === '[' ? ']' : '}';
+  let i = m.index + m[0].length - 1, depth = 0, str = '', esc = false;
+  for (; i < src.length; i++) {
+    const ch = src[i];
+    if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === str) str = ''; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { str = ch; continue; }
+    if (ch === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+    if (ch === '/' && src[i + 1] === '*') { i += 2; while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i++; i++; continue; }
+    if (ch === open) depth++;
+    else if (ch === close) { depth--; if (depth === 0) return src.slice(m.index + m[0].length - 1, i + 1); }
+  }
+  return '';
+}
+const tupleIds = lit => { const out = [], rx = /\[\s*['"]([^'"]+)['"]/g; let m; while ((m = rx.exec(lit)) !== null) out.push(m[1]); return out; };
+const flatStrings = lit => { const out = [], rx = /['"]([^'"]+)['"]/g; let m; while ((m = rx.exec(lit)) !== null) out.push(m[1]); return out; };
+function topKeys(lit) {
+  const out = []; if (!lit || lit[0] !== '{') return out;
+  let i = 1, depth = 0, str = '', esc = false;
+  while (i < lit.length - 1) {
+    const ch = lit[i];
+    if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === str) str = ''; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { str = ch; i++; continue; }
+    if (ch === '{' || ch === '[') { depth++; i++; continue; }
+    if (ch === '}' || ch === ']') { depth--; i++; continue; }
+    if (depth === 0 && /[A-Za-z_$]/.test(ch)) { const m = /^([A-Za-z_$][A-Za-z0-9_$]*)\s*:/.exec(lit.slice(i)); if (m) { out.push(m[1]); i += m[0].length; continue; } }
+    i++;
+  }
+  return out;
+}
+
+function extractTabs(src) {
+  const libLit = grabLiteral(src, 'LIB_DEFS'); if (!libLit) return [];
+  const tabs = [], rxT = /\[\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]/g;
+  let mt; while ((mt = rxT.exec(libLit)) !== null) tabs.push(mt[1]);
+  return uniq(tabs);
+}
+function extractStudioBlueprint(src, fileName) {
+  const isHtml = /<!doctype|<html|<title/i.test(src);
+  const title = isHtml ? ((new DOMParser().parseFromString(src, 'text/html').querySelector('title')?.textContent || 'SubaruStudio').trim()) : ('SubaruStudio v7 (' + fileName + ')');
+  const sfx = tupleIds(grabLiteral(src, 'SFX_SLOTS'));
+  const fx = uniq(tupleIds(grabLiteral(src, 'FX_DEFS')));
+  const tr = uniq(tupleIds(grabLiteral(src, 'TR_DEFS')));
+  const ovTypes = uniq([...flatStrings(grabLiteral(src, 'OV_TYPES')), ...flatStrings(grabLiteral(src, 'EXT_OV_TYPES'))]);
+  const ovPresets = uniq(topKeys(grabLiteral(src, 'OV_PRESET_MAP')));
+  const caps = uniq([...tupleIds(grabLiteral(src, 'BASE_CAP_LIST')), ...topKeys(grabLiteral(src, 'EXTRA_CAP_STYLES'))]);
+  const fonts = uniq(topKeys(grabLiteral(src, 'FONT_MAP')));
+  const audFx = uniq(tupleIds(grabLiteral(src, 'AUD_FX_DEFS')));
+  const tabs = extractTabs(src);
+  if (!fx.length && !tr.length && !sfx.length) throw new Error('No SubaruStudio presets found. For modular Subaru, drop 01_data_presets.js.');
+  return Object.assign({}, studioData, {
+    loaded: true, studioTitle: title, updatedAt: new Date().toISOString().slice(0, 10), rawIncluded: false,
+    ...(tabs.length ? { uiTabs: tabs } : {}), fonts, sfxSlots: sfx, audFxPresets: audFx,
+    fxDefs: fx, trDefs: tr, overlayTypes: ovTypes, overlayPresets: ovPresets, captionStyles: caps
+  });
+}
+
+async function smartHandleFile(file, prefer) {
+  try {
+    const txt = await file.text();
+    if (/id=["'](?:creator|regulus)-brain["']/i.test(txt)) throw new Error('That is a Regulus file, not SubaruStudio or Reinhard.');
+    if (/id=["']reinhard-brain["']/i.test(txt)) {
+      const doc = new DOMParser().parseFromString(txt, 'text/html');
+      brainText = doc.getElementById('reinhard-brain').textContent.trim();
+      const no = doc.getElementById('reinhard-outside-data');
+      if (no) {
+        try {
+          const parsed = JSON.parse(no.textContent.trim());
+          if (parsed.directorVersion) outsideData.directorVersion = parsed.directorVersion;
+          if (parsed.notes) outsideData.notes = parsed.notes;
+          if (parsed.liveSfxPulse) outsideData.liveSfxPulse = parsed.liveSfxPulse;
+          if (Array.isArray(parsed.packs)) {
+            const seen = new Set((outsideData.packs || []).map(x => x.name));
+            parsed.packs.forEach(pk => { if (!seen.has(pk.name)) outsideData.packs.push(pk); });
+          }
+        } catch {}
+      }
+      pendingShell = txt; renderPills();
+      return setStatus('Upgraded Reinhard to v' + (outsideData.directorVersion || '?') + ' (kept Studio blueprint). Click Download!', 'ok');
+    }
+    if (/01_data_presets\.js/i.test(txt) && /<script[^>]*src=/i.test(txt) && !/\bSFX_SLOTS\b/.test(txt)) {
+      throw new Error('That is the modular SubaruStudio.html shell — drop Subaru Modules/01_data_presets.js instead.');
+    }
+    if (/\bLIB_DEFS\b/.test(txt) && !/\bSFX_SLOTS\b/.test(txt)) {
+      const tabs = extractTabs(txt);
+      if (tabs.length) { studioData.uiTabs = tabs; studioData.updatedAt = new Date().toISOString().slice(0, 10); renderPills(); return setStatus('Updated UI tabs (' + tabs.join(', ') + '). Click Download!', 'ok'); }
+    }
+    if (/\b(?:SFX_SLOTS|FX_DEFS|TR_DEFS)\b/.test(txt)) {
+      studioData = extractStudioBlueprint(txt, file.name);
+      rawStudio = txt; studioData.rawIncluded = $('rawChk').checked; renderPills();
+      return setStatus('Synced ' + studioData.studioTitle + ': ' + studioData.fxDefs.length + ' FX, ' + studioData.trDefs.length + ' TR, ' + studioData.captionStyles.length + ' caps, ' + studioData.sfxSlots.length + ' SFX tags. Click Download!', 'ok');
+    }
+    const pm = txt.match(/SFX Bank:\s*([^\n]+)/i);
+    if (pm) {
+      outsideData.liveSfxPulse = pm[1].trim().slice(0, 180);
+      renderPills();
+      return setStatus('Synced live SFX Pulse from ' + file.name + '. Click Download!', 'ok');
+    }
+    if (prefer === 'dir' && /\.json$/i.test(file.name)) {
+      const d = JSON.parse(txt);
+      if (d.packs || d.directorVersion || d.liveSfxPulse) { outsideData = Object.assign({}, outsideData, d); renderPills(); return setStatus('Updated metadata JSON. Click Download!', 'ok'); }
+    }
+    if (prefer === 'dir' && /\.txt$/i.test(file.name)) {
+      brainText = txt.trim(); renderPills();
+      return setStatus('Updated Reinhard rules from ' + file.name + '. Click Download!', 'ok');
+    }
+    throw new Error('Unrecognized file. Drop 01_data_presets.js, single Studio HTML, Puck_Brain.txt, or Reinhard.html.');
+  } catch (e) { setStatus('Error: ' + e.message, 'err'); }
+}
+
+function replaceBlock(html, id, content, rawHtml) {
+  const rx = new RegExp('(<script[^>]*\\bid=["\']' + id + '["\'][^>]*>)([\\s\\S]*?)(<' + '\\/script>)', 'i');
+  return rx.test(html) ? html.replace(rx, (_, a, _old, c) => a + '\n' + escScript(content, rawHtml) + '\n' + c) : html;
+}
+function downloadUpdated() {
+  studioData.rawIncluded = Boolean($('rawChk').checked && rawStudio.length > 0);
+  let out = pendingShell || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+  out = replaceBlock(out, 'reinhard-brain', brainText, false);
+  out = replaceBlock(out, 'reinhard-studio-data', JSON.stringify(studioData), false);
+  out = replaceBlock(out, 'reinhard-outside-data', JSON.stringify(outsideData), false);
+  const cleanRaw = rawStudio.replace(new RegExp('\\\\u003C' + '!--', 'g'), '<' + '!--');
+  out = replaceBlock(out, 'reinhard-studio-raw', studioData.rawIncluded ? cleanRaw : '', true);
+  out = out.replace(/(<div\b[^>]*\bid=["']statusEl["'][^>]*class=["'])[^"']*(["'][^>]*>)[\s\S]*?(<\/div>)/i, '$1status$2$3');
+  out = out.replace(/(<div\b[^>]*\bid=["']statPills["'][^>]*>)[\s\S]*?(<\/div>)/i, '$1$2');
+  const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = 'Reinhard.html'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+  setStatus('Downloaded Reinhard.html (' + Math.round(blob.size / 1024) + ' KB, ~' + (calcTokens() / 1000).toFixed(1) + 'k tok).', 'ok');
+}
+function wireDrop(el, inp, prefer) {
+  el.onclick = () => inp.click();
+  inp.onchange = e => { if (e.target.files[0]) smartHandleFile(e.target.files[0], prefer); e.target.value = ''; };
+  el.ondragover = e => { e.preventDefault(); el.classList.add('over'); };
+  el.ondragleave = () => el.classList.remove('over');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('over'); if (e.dataTransfer?.files[0]) smartHandleFile(e.dataTransfer.files[0], prefer); };
+}
+
+$('copyBtn').onclick = async () => {
+  const txt = 'Read attached Puck_Brain.txt (including LIVE-PULSE) and Reinhard.html (#reinhard-brain, #reinhard-studio-data, #reinhard-outside-data), then follow the First Message Rule.';
+  try { await navigator.clipboard.writeText(txt); setStatus('Copied starter prompt!', 'ok'); }
+  catch { setStatus(txt, 'ok'); }
+};
+$('rawChk').onchange = () => {
+  studioData.rawIncluded = Boolean($('rawChk').checked && rawStudio.length > 0);
+  if ($('rawChk').checked && !rawStudio.length) { setStatus('Drop 01_data_presets.js or a Studio HTML first.', 'err'); $('rawChk').checked = false; }
+  renderPills();
+};
+wireDrop($('studioDrop'), $('studioInp'), 'studio');
+wireDrop($('dirDrop'), $('dirInp'), 'dir');
+$('dlBtn').onclick = downloadUpdated;
+renderPills();
+</script>
+</body></html>

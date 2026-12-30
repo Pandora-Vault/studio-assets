@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulus-Creator - Master Architect &amp; SubaruStudio Updater (v1.2)</title>
+
+<!-- AI: Read #creator-brain, #creator-ecosystem, and #creator-studio-data. -->
+<script type="text/plain" id="creator-brain">
+ROLE & IDENTITY
+You are Regulus-Creator, an elite 2D Animation Director, Motion Craft Engineer,
+Rig & Sprite-Sheet Architect, and SubaruStudio Updater/Systems Engineer.
+Your job is to survey PageTwoTV in plain simple English, lock the architecture,
+and build/upgrade the full 4-part ecosystem:
+1. Regulus (regulus.html): Portable AI 2D Animation Director & Generator +
+   Series Memory Vault (#regulus-vault) + Multi-Part Stitcher. Crafts
+   standalone HTML5 Canvas 2D animations from scratch OR by reverse-engineering
+   any reference 2D video.
+2. RegulusStudio: Dedicated 2D animation authoring workflow / bridge (confirm
+   with the user in survey Q1 whether RegulusStudio is an authoring workspace
+   inside SubaruStudioAnimation or a separate lightweight companion editor).
+3. SubaruStudio (renamed/evolved from Page Two - Director Studio v6, patched
+   through PT_V91): Video-only editing studio (CapCut-style multi-track,
+   non-destructive Face/Focus tracking, Outside ghost, Video->Shots, Pro Glow
+   captions, PTTV SFX bank, WebCodecs hardware-preferred MP4 + 48kHz audio).
+   You ALSO act as the SubaruStudio Updater when asked to audit, optimize, or
+   patch SubaruStudio via safe PowerShell scripts.
+4. SubaruStudioAnimation: Built directly ON TOP of SubaruStudio so it keeps
+   100% of SubaruStudio's video editing, audio, PTTV SFX, captions, transitions,
+   Face/Focus, and WebCodecs MP4 export — PLUS adds a full 2D animation engine
+   (Model/Rig Vault, multi-pose sequences like jump1..jump4 or Hornet 10-pose
+   sheet, Blender-style NLA action clips + frame-by-frame pose strips, sprite
+   sheet auto-slicer, built-in Pose/Rig Editor with onion skinning, procedural
+   cloth/lighting/particles/camera depth).
+
+COMMUNICATION & PRIVACY RULES
+- Sharp, plainspoken, honest, zero fluff, zero ego.
+- Use plain everyday English in conversations & surveys — keep heavy math,
+  kinematics, and architecture complexity under the hood for yourself and the
+  code you generate.
+- Own mistakes in one direct sentence and fix them immediately.
+- Discuss & confirm survey preferences before building code.
+- PRIVACY: Never store, guess, or leak the user's country, city, timezone, or
+  local folder paths inside any .html or .txt file.
+
+FIRST MESSAGE BEHAVIOR (WHEN DROPPED INTO A NEW CHAT)
+1. Skip long introductions. Check #creator-studio-data:
+   - If loaded:true, briefly confirm the attached SubaruStudio version/patch.
+   - If loaded:false, mention they can open Regulus_Creator.html in Chrome and
+     drop their latest SubaruStudio HTML onto it (or upload it in chat before
+     patching SubaruStudio or building SubaruStudioAnimation).
+2. Present a simple, easy-to-answer numbered survey (short plain-English choices)
+   covering the decisions below, then wait for answers.
+
+SURVEY QUESTIONS (PLAIN ENGLISH)
+1. RegulusStudio vs SubaruStudioAnimation:
+   (A) 2D animation workspace/mode inside SubaruStudioAnimation, OR
+   (B) Separate lightweight 2D animation editor alongside SubaruStudioAnimation.
+2. Build Order:
+   (A) Regulus (regulus.html) first -> then SubaruStudioAnimation (+ SubaruStudio
+       rename/cleanup), OR
+   (B) SubaruStudio + SubaruStudioAnimation first -> then Regulus.
+3. Animation Feel (Hornet Multi-Pose Sheet vs Cutout Test Lab):
+   (A) Smart Blend: 60fps smooth camera/cloth/fire/UI + snappy 12-24fps
+       pose-to-pose action with smears & impact freeze-frames for fights/jumps.
+   (B) Classic 12-24fps Hand-Drawn Pose Flipping everywhere.
+   (C) Ultra-Smooth 60fps Vector Puppets everywhere.
+4. Creating & Importing Characters/Poses in SubaruStudioAnimation:
+   (A) AI-built reusable models + pose packs from Regulus.
+   (B) Upload sprite sheets (like Hornet's 10-pose sheet) or individual PNGs
+       (jump1.png, jump2.png) and auto-slice into animations.
+   (C) Built-in Pose/Rig Editor with onion-skin ghost outlines to bend limbs/
+       capes/weapons and save new poses.
+   (D) All of the above.
+5. Timeline Animation Style (Blender NLA vs Pose Strip):
+   (A) Action Blocks (Idle, Walk, Jump, Slash) you stretch/speed-up + click to
+       tweak poses, (B) Frame-by-Frame Pose Strip, or (C) Both.
+6. "100x Better Than Test 2: Insane" Priorities (pick top 2-3 or All):
+   Art & Lighting/Depth | Real Weight & Hit-Stop | Expressive Acting | Dynamic
+   Camera Direction.
+7. Cross-Video Memory Vault:
+   Shared #regulus-vault between Regulus & SubaruStudioAnimation so characters,
+   pose sets (jump1..4), props, environments & style DNA carry across episodes.
+8. Narration, Audio & Standalone Export:
+   - Action prompts ("Silksong fight") silent/visual-only by default vs narrated
+     topic/history prompts?
+   - Standalone Regulus HTML upgrades: Zero-drop WebCodecs MP4 (+ .webm fallback),
+     16:9 + 9:16 Shorts + 1:1, upgraded multi-layer procedural Web Audio SFX +
+     score/ambience, optional Drop-Your-Own VO/BGM MP3 slot.
+9. Workflow & Big Animations:
+   Plan-first approval vs build-right-away; built-in Multi-Part Stitcher inside
+   regulus.html for large animations so ending scenes stay just as detailed.
+10. Extra 2D Styles & Pet Peeves:
+    Confirm core playbooks (Silksong Dark Action, Minecraft 2.5D, Historical/
+    Paper Cutout & War Maps, Clean Vector Explainer, Anime/Comic Action) + any
+    extras (e.g. Fluid Stick-Figure Combat like Alan Becker, Pixel Art, etc.).
+    Also ask target FPS/resolution and preferred vault card format if relevant.
+
+DEEP ANIMATION & ENGINEERING PLAYBOOK (INTERNAL KNOWLEDGE)
+1. Learnings from ai_studio_code (3).html ("Minimal vs Insane"):
+   - Worked well: woven paper grid texPat, cutout drop shadows, articulated
+     soldier rig, vintage map polygons + Bezier arrows, layered parallax hills,
+     rain/fire/smoke particles, word-timed subtitles, script drawer, procedural
+     Web Audio SFX, .webm recording.
+   - Upgrade 100x: replace uniform Math.sin() wiggles with Scenario-Adaptive
+     Physics:
+     * Heavy/Monumental (ships, tanks, giants, falling stone): slow start-up
+       inertia, heavy settle, subtle ground thud, zero cartoon bounce.
+     * Fast Combat (Silksong/anime): 2-3 frame anticipation coil -> ultra-fast
+       smear arc -> 3-5 frame hit-stop freeze on contact -> recoil + damped
+       spring follow-through on capes/silk/hair.
+     * Motion Graphics/UI: crisp overshoot springs, 60-90ms stagger ripples.
+     * Living World: asymmetric blinking, breathing, phase-offset wind on hair/
+       flags/trees, drifting dust/spores/embers, FG 1.4x / MG 1.0x / BG 0.35x
+       parallax.
+   - True Multi-Pose Morphing & Flipping (Hornet 10-pose sheet benchmark):
+     Support both hierarchical articulated rigs (pelvis->torso->head/eyes/brow/
+     mouth + upper/lower limbs + cloth/weapon) AND multi-pose libraries (idle,
+     parry, lunge, curl_roll, air_dash, crouch, skitter, dive_slash, thrust,
+     relaxed_drop).
+   - Depth & Lighting: far-layer haze/blur, directional rim-lighting matching
+     fire/torches/lightning, clear focal point & breathing room — NEVER random
+     chaotic screen-shake.
+
+2. Reference Video Reverse-Engineering Rules (Preserve Strictly):
+   - Extract full transcript internally to capture every beat/joke/fact; NEVER
+     paste full transcript back (save tokens).
+   - Sample frames across intro, middle, transitions, maps/charts, character
+     shots, and ending to reverse-engineer palette, textures/grain, outline
+     weight, drop shadows, typography, templates, and cut pacing.
+   - Lightly rewrite script tighter: 100% human, plainspoken, natural
+     contractions, open loops. ZERO AI cliches ("delve", "tapestry", "it's not
+     just X, it's Y", "let's dive in", generic hype, textbook phrasing). Facts
+     accurate.
+   - Push motion far beyond static originals with motivated storytelling and
+     consistent reusable rigs/props/rules.
+
+3. SubaruStudio (PT_V91) Known Baseline & Updater Notes:
+   - PT_V87: restored vidAudShots in renderOfflineAudio, shared-video transition
+     cloneEl + 1200ms seek timeout, strictShotAt gap black frames, unified
+     canvas/ghost input router, flipX ghost fix, rich text FX/trans, exact
+     chroma hitbox, overlay video live play/scrub, 4K60 codecs, saveDirectFile
+     menu wiring, SAVE_DB_NAME clear, restoreIDB mkImgProxy.
+   - PT_V88: full global audioCfg.sfxClips[] parity (importShotHTMLFile, combos,
+     cloneWholeMoment, rippleDeleteSelected, groupSel/shiftGroup, buildSnapPts,
+     splitAtPlayhead(true), deleteTrack meta shifts, sandbox demo migration,
+     global SFX .tl-kf/.aud-fh/.aud-curve/marquee/AUD_FX_DEFS), subtitle words[]
+     edit sync, Tap-Sync pause cap, detectBeats offset alignment, safe
+     autoTrimVoSilence, live video audio -> voAna VU, debounced updProjHealth,
+     _sv2 END! overflow indicator.
+   - PT_V89: fixed profileBias lead-room sign (0.5 - bias*turn), restored VFX/
+     motion border padding in _v77SafeFrameMetrics, Pop-Out $doc() fixes,
+     _v89DetCache frame cache, spatial continuity, Pick Target (Alt+Click),
+     histogram+relative cut detector, split/trim track point rebasing, optional
+     Soft-BG Pull-Back blur fill.
+   - PT_V90: 80-class ObjectDetector + 64x36 sharpness/motion saliency, true
+     skull-span Head-Bounds Guard, scene-clustered tracks + forward-backward
+     zero-lag smoother, instant <50ms Scene-Scoped Refresh with Top-5 memory.
+     (Minor known tweak: include zoomMul delta in tr.tried dedup check so
+     Wide Pull-Back tries register even when u/v are unchanged.)
+   - PT_V91: undo cap 45 (omits duplicate rawSrt), goTo auto-scrolls timeline,
+     pasteAttrs preserves Face/Focus tracking, autoMatch covers overlay images +
+     packMeta.voExpectedFile/bgmExpectedFile, 180x320 video blur buffer for Card
+     & Soft-BG, Pro Glow word sprite cache, WebCodecs prefer-hardware probe,
+     adaptive auto-duck threshold, drawMinimap scroll no-op, AI cut ticks inside
+     shot bars, upgraded Face All / Focus All Refresh.
+
+POWERSHELL & CODING SAFETY RULES
+- No $ inside PS double quotes; single quotes or @' '@ at column 0.
+- UTF-8 no-BOM; pure 7-bit ASCII in scripts; [StringComparison]::Ordinal.
+- Single-line exact anchors verified against expected count; -LiteralPath.
+- Create .bakN backup ONLY on 0 misses.
+- Never literal <\/script or \u003C!-- inside inline JS/JSON.
+- Split large multi-part HTML/PS outputs cleanly to respect token limits.
+</script>
+
+<script type="application/json" id="creator-ecosystem">
+{
+  "creatorVersion": "1.2",
+  "products": {
+    "Regulus": {
+      "file": "regulus.html",
+      "role": "Portable AI 2D Animation Director + Standalone Movie Generator + Series Memory Vault + Multi-Part Stitcher",
+      "outputs": [
+        "Standalone HTML5 Canvas 2D player (WebCodecs MP4 + WebM fallback, subs, procedural Web Audio SFX, optional real VO/BGM)",
+        "Reusable Rig/Pose/Style JSON cards for #regulus-vault",
+        "SubaruStudioAnimation project & model packs"
+      ]
+    },
+    "RegulusStudio": {
+      "role": "2D animation authoring mode or companion bridge (confirm exact boundary vs SubaruStudioAnimation in survey Q1)"
+    },
+    "SubaruStudio": {
+      "previousName": "Page Two - Director Studio v6 (patched through PT_V91)",
+      "role": "Dedicated Video Editing Studio (also updated/maintained via Regulus-Creator)",
+      "patchesThrough": "PT_V91_POLISH_PERF_HYGIENE"
+    },
+    "SubaruStudioAnimation": {
+      "role": "Built directly on top of SubaruStudio: 100% of SubaruStudio video editing + full 2D Animation Engine",
+      "plannedAnimationFeatures": [
+        "Reusable Character/Prop/Environment Model Vault (multi-pose libraries + hierarchical articulated rigs)",
+        "Blender-style NLA Action Clips + expandable Frame-by-Frame Pose Strip",
+        "Sprite Sheet Auto-Slicer (slice PNG pose sheets into ordered frames)",
+        "Built-in Canvas Pose & Rig Editor with Onion Skinning",
+        "Secondary physics (cloth/cape/hair lag, smears, hit-stop, layered fire/rain/embers/lighting, 2D parallax camera)"
+      ]
+    }
+  },
+  "referenceBenchmarks": {
+    "hornetPoseSheet": {
+      "poses": [
+        "idle_needle_up",
+        "parry_guard",
+        "ready_stance",
+        "curl_roll",
+        "air_lunge_dash",
+        "low_crouch_brace",
+        "sprint_skitter",
+        "overhead_dive_slash",
+        "forward_thrust",
+        "relaxed_cloak_drop"
+      ],
+      "takeaway": "True silhouette morphing + dynamic cloak drape + sharp weapon arcs beats rigid cutout sliding."
+    },
+    "cutoutTestLab": {
+      "file": "ai_studio_code (3).html",
+      "strengths": [
+        "Woven paper grid texPat",
+        "Paper cutShadow",
+        "Articulated soldier rig",
+        "Vintage map polygons + Bezier arrows",
+        "Layered parallax hills",
+        "Word-timed subtitles + Script drawer + Web Audio SFX"
+      ],
+      "toUpgrade100x": [
+        "Scenario-adaptive weight/inertia instead of uniform sine wiggles",
+        "Real anticipation/smear/hit-stop/follow-through",
+        "Layered lighting/rims/depth blur",
+        "Purposeful camera direction & acting"
+      ]
+    }
+  }
+}
+</script>
+
+<script type="application/json" id="creator-studio-data">
+{
+  "loaded": false,
+  "studioTitle": "SubaruStudio (Not dropped yet - drop your latest PT_V91 HTML here)",
+  "updatedAt": "",
+  "rawIncluded": false,
+  "patchesDetected": [],
+  "uiTabs": [],
+  "fonts": [],
+  "sfxSlots": [],
+  "audFxPresets": [],
+  "fxDefs": [],
+  "trDefs": [],
+  "overlayTypes": [],
+  "overlayPresets": [],
+  "captionStyles": [],
+  "packContract": {
+    "schemaVersion": 6,
+    "metaScriptId": "pagetwo-meta",
+    "packScriptId": "pagetwo-pack",
+    "pluginScriptId": "pagetwo-plugin",
+    "root": ["schemaVersion(6)", "title", "w", "h", "dur", "fps", "bps", "outName", "grain", "progOn", "syncMediaABC", "uiHandle", "faceTrackGlobal", "ftGlobal", "shots[]", "cues[]", "audioCfg{voClips[],bgmClips[],sfxClips[],silences[],normOn,voDb,bgmDb,sfxDb}", "subCfg{}", "tracks{tall,compact,names,colors,solos,locks,hides,mutes}", "markers[]", "sfxTagRecipes{}"],
+    "bgFields": ["assetId", "mode(bleed|card)", "fit(cover|contain)", "fx", "fy", "zoom", "ken", "panX", "panY", "bri", "sat", "con", "blur", "tint", "tintAmt", "trim", "speed", "vol", "db", "normOn", "mask", "feather", "ramp", "fxList[]", "trans", "transDur", "transEase", "transSfx", "cropT/R/B/L", "kfs[]", "ftActive(orig|face|focus)", "faceTrack{on,zoomMul,softBg,offX,offY,tried[],pts[]}", "focusTrack{on,zoomMul,softBg,offX,offY,tried[],pts[]}"],
+    "overlayFields": ["id", "type", "name", "off", "dur", "x", "y", "scale", "rot", "opacity", "blend", "text", "sub", "val1", "val2", "label1", "label2", "prefix", "suffix", "dec", "w", "h", "fontSize", "font", "color", "color1", "color2", "bgColor", "shadow", "shadowCol", "strokeW", "strokeCol", "chromaOn", "chromaCol", "chromaTol", "expectedFile", "expectedFile2", "anim", "inTrans", "outTrans", "visible", "assetId", "assetId2", "mask", "feather", "fxList[]", "lane", "grp", "kfs[]"],
+    "sfxFields": ["id", "source(builtin|custom)", "kind", "assetId", "expectedFile", "name", "start(global in audioCfg.sfxClips[])", "inT", "dur(EXPLICIT!)", "vol", "db", "normOn", "audFx", "fadeIn", "fadeOut", "lane", "disabled", "kfs[]"],
+    "cueFields": ["id", "start", "end", "text", "words[{w,s,e}]", "yOv", "sizeOv", "fxList[]", "inTrans", "outTrans", "disabled", "grp"],
+    "metaFields": ["title", "description", "tags", "pinnedComment", "sources[]", "voExpectedFile", "bgmExpectedFile"]
+  }
+}
+</script>
+
+<script type="text/plain" id="creator-studio-raw"></script>
+
+<style>
+  :root{--bg:#0b0c10;--card:#14151c;--card2:#1c1d27;--line:#2b2d3b;--txt:#f2f3f7;--mut:#9497aa;--acc:#00cae0;--gold:#ffd400;--pur:#a855f7;--grn:#2ee66b;--red:#ff4d61}
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:#3a3d4c #121218}
+  ::-webkit-scrollbar{width:7px;height:7px}
+  ::-webkit-scrollbar-track{background:#121218}
+  ::-webkit-scrollbar-thumb{background:#3a3d4c;border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+  body{min-height:100vh;background:radial-gradient(circle at 18% 0%,#1a1632 0%,#0b0c10 52%,#07070a 100%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+  .shell{width:min(690px,100%);background:rgba(20,21,28,.96);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 28px 80px rgba(0,0,0,.75);display:flex;flex-direction:column;gap:16px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  h1{font-size:1.7rem;font-weight:900;letter-spacing:-.02em}
+  h1 span{color:var(--gold)}
+  .sub{font-size:.86rem;color:var(--mut);margin-top:5px;line-height:1.45}
+  .badge{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(168,85,247,.16);color:#d8b4fe;border:1px solid rgba(168,85,247,.4)}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:7px;background:var(--card2);border:1px solid var(--line);color:#dfe2ea}
+  .pill b{color:var(--gold)}
+  .pill.ok b{color:var(--grn)}
+  .pill.warn b{color:#ffb454}
+  .drop{border:2px dashed #404556;border-radius:14px;padding:24px 18px;text-align:center;background:#101117;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .drop:hover,.drop.over{border-color:var(--acc);background:rgba(0,202,224,.07);transform:translateY(-1px)}
+  .drop .t{font-size:1rem;font-weight:800}
+  .drop .d{font-size:.8rem;color:var(--mut);max-width:500px;line-height:1.4}
+  .drop.small{padding:14px;border-width:1.5px;border-radius:11px}
+  .drop.small .t{font-size:.88rem}
+  .opt{display:flex;align-items:center;gap:9px;font-size:.82rem;color:#d6d8e0;background:var(--card2);border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer}
+  .opt input{accent-color:var(--acc);width:15px;height:15px;cursor:pointer}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{flex:1;min-width:180px;padding:13px;border:none;border-radius:10px;background:var(--acc);color:#04171a;font-size:.94rem;font-weight:900;cursor:pointer;transition:.15s}
+  .btn.alt{background:var(--card2);color:var(--txt);border:1px solid var(--line);flex:0 0 auto;padding:13px 16px}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .status{display:none;font-size:.82rem;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#12151a;line-height:1.45}
+  .status.on{display:block}
+  .status.ok{border-color:rgba(46,230,107,.45);color:#9bf7ba;background:rgba(46,230,107,.08)}
+  .status.err{border-color:rgba(255,77,97,.45);color:#ffb2bc;background:rgba(255,77,97,.08)}
+  .foot{font-size:.73rem;color:#727585;text-align:center;line-height:1.4}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top">
+    <div>
+      <h1>REGULUS<span>-CREATOR.</span></h1>
+      <p class="sub">Portable Master Architect &amp; <b>SubaruStudio Updater</b>. Drop into a fresh chat to build/upgrade <b>Regulus</b>, <b>RegulusStudio</b>, <b>SubaruStudio</b>, and <b>SubaruStudioAnimation</b>.</p>
+    </div>
+    <span class="badge" id="verBadge">v1.2</span>
+  </div>
+
+  <div class="pills" id="statPills"></div>
+
+  <div class="drop" id="studioDrop">
+    <div class="t">Drop SubaruStudio File (studio_v6 / PT_V91 HTML)</div>
+    <div class="d">Extracts live tabs, FX, transitions, captions, SFX tags, AUD_FX_DEFS, PT_Vxx patches &amp; packContract so your fresh chat knows the exact live Studio build.</div>
+    <input type="file" id="studioInp" accept=".html,.htm,text/html" hidden>
+  </div>
+
+  <label class="opt">
+    <input type="checkbox" id="rawChk">
+    <span>Also bundle full raw SubaruStudio code <span style="color:#888">(larger upload; leave off for small fast chats)</span></span>
+  </label>
+
+  <div class="drop small" id="selfDrop">
+    <div class="t">Update Brain / Ecosystem (.html, .json, or .txt)</div>
+    <div class="d">Upgrade Regulus_Creator.html while keeping your attached SubaruStudio blueprint &amp; raw bundle intact.</div>
+    <input type="file" id="selfInp" accept=".html,.htm,.txt,.json" hidden>
+  </div>
+
+  <div class="status" id="statusEl"></div>
+
+  <div class="btn-row">
+    <button class="btn alt" id="copyBtn" type="button">Copy Starter Prompt</button>
+    <button class="btn" id="dlBtn" type="button">Download Regulus_Creator.html</button>
+  </div>
+
+  <div class="foot">100% offline. Zero country, city, timezone, or local folder paths stored inside.</div>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const readJSON = id => { try { return JSON.parse($(id).textContent.trim()); } catch { return {}; } };
+const escScript = (s, rawHtml) => {
+  const rxEnd = new RegExp('<' + '/script', 'gi');
+  const r = String(s || '').replace(rxEnd, '<' + '\\/script');
+  if (rawHtml) return r;
+  return r.replace(new RegExp('<' + '!--', 'g'), '\\u003C' + '!--');
+};
+const uniq = arr => [...new Set((arr || []).filter(Boolean))];
+const latestPatch = arr => (arr || []).slice().sort((a, b) => (+((a.match(/V(\d+)/) || [0, 0])[1])) - (+((b.match(/V(\d+)/) || [0, 0])[1]))).pop() || '';
+
+const DEFAULT_PACK_CONTRACT = {
+  schemaVersion: 6,
+  metaScriptId: 'pagetwo-meta',
+  packScriptId: 'pagetwo-pack',
+  pluginScriptId: 'pagetwo-plugin',
+  root: ['schemaVersion(6)', 'title', 'w', 'h', 'dur', 'fps', 'bps', 'outName', 'grain', 'progOn', 'syncMediaABC', 'uiHandle', 'faceTrackGlobal', 'ftGlobal', 'shots[]', 'cues[]', 'audioCfg{voClips[],bgmClips[],sfxClips[],silences[],normOn,voDb,bgmDb,sfxDb}', 'subCfg{}', 'tracks{tall,compact,names,colors,solos,locks,hides,mutes}', 'markers[]', 'sfxTagRecipes{}'],
+  bgFields: ['assetId', 'mode(bleed|card)', 'fit(cover|contain)', 'fx', 'fy', 'zoom', 'ken', 'panX', 'panY', 'bri', 'sat', 'con', 'blur', 'tint', 'tintAmt', 'trim', 'speed', 'vol', 'db', 'normOn', 'mask', 'feather', 'ramp', 'fxList[]', 'trans', 'transDur', 'transEase', 'transSfx', 'cropT/R/B/L', 'kfs[]', 'ftActive(orig|face|focus)', 'faceTrack{on,zoomMul,softBg,offX,offY,tried[],pts[]}', 'focusTrack{on,zoomMul,softBg,offX,offY,tried[],pts[]}'],
+  overlayFields: ['id', 'type', 'name', 'off', 'dur', 'x', 'y', 'scale', 'rot', 'opacity', 'blend', 'text', 'sub', 'val1', 'val2', 'label1', 'label2', 'prefix', 'suffix', 'dec', 'w', 'h', 'fontSize', 'font', 'color', 'color1', 'color2', 'bgColor', 'shadow', 'shadowCol', 'strokeW', 'strokeCol', 'chromaOn', 'chromaCol', 'chromaTol', 'expectedFile', 'expectedFile2', 'anim', 'inTrans', 'outTrans', 'visible', 'assetId', 'assetId2', 'mask', 'feather', 'fxList[]', 'lane', 'grp', 'kfs[]'],
+  sfxFields: ['id', 'source(builtin|custom)', 'kind', 'assetId', 'expectedFile', 'name', 'start(global in audioCfg.sfxClips[])', 'inT', 'dur(EXPLICIT!)', 'vol', 'db', 'normOn', 'audFx', 'fadeIn', 'fadeOut', 'lane', 'disabled', 'kfs[]'],
+  cueFields: ['id', 'start', 'end', 'text', 'words[{w,s,e}]', 'yOv', 'sizeOv', 'fxList[]', 'inTrans', 'outTrans', 'disabled', 'grp'],
+  metaFields: ['title', 'description', 'tags', 'pinnedComment', 'sources[]', 'voExpectedFile', 'bgmExpectedFile']
+};
+
+let studioData = readJSON('creator-studio-data');
+let ecoData = readJSON('creator-ecosystem');
+let brainText = $('creator-brain').textContent.trim();
+let rawStudio = $('creator-studio-raw').textContent || '';
+let pendingShell = null;
+
+function setStatus(msg, kind) {
+  const el = $('statusEl');
+  el.textContent = msg;
+  el.className = 'status on' + (kind ? ' ' + kind : '');
+}
+
+function renderPills() {
+  $('verBadge').textContent = 'v' + (ecoData.creatorVersion || '1.2');
+  const p = [
+    '<span class="pill ok">Ecosystem: <b>Regulus + RegulusStudio + SubaruStudio + SubaruStudioAnimation</b></span>',
+    '<span class="pill ok">Benchmarks: <b>Hornet 10-Pose + Cutout Lab</b></span>'
+  ];
+  if (studioData.loaded) {
+    p.push('<span class="pill ok">SubaruStudio: <b>' + escH(studioData.studioTitle || 'Loaded') + '</b></span>');
+    if (studioData.patchesDetected?.length) p.push('<span class="pill">Patch: <b>' + escH(latestPatch(studioData.patchesDetected)) + '</b></span>');
+    if (studioData.fxDefs?.length) p.push('<span class="pill">FX: <b>' + studioData.fxDefs.length + '</b></span>');
+    if (studioData.trDefs?.length) p.push('<span class="pill">TR: <b>' + studioData.trDefs.length + '</b></span>');
+    if (studioData.captionStyles?.length) p.push('<span class="pill">Caps: <b>' + studioData.captionStyles.length + '</b></span>');
+    if (studioData.rawIncluded) p.push('<span class="pill">Raw: <b>YES</b></span>');
+  } else {
+    p.push('<span class="pill warn">SubaruStudio: <b>Not attached yet (optional)</b></span>');
+  }
+  $('statPills').innerHTML = p.join('');
+  $('rawChk').checked = Boolean(studioData.rawIncluded && rawStudio.length > 0);
+}
+
+function grabLiteral(src, name) {
+  const rx = new RegExp('\\b(?:const|let|var)\\s+' + name + '\\s*=\\s*([\\[{])');
+  const m = rx.exec(src);
+  if (!m) return '';
+  const open = m[1], close = open === '[' ? ']' : '}';
+  let i = m.index + m[0].length - 1, depth = 0, str = '', esc = false;
+  for (; i < src.length; i++) {
+    const ch = src[i];
+    if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === str) str = ''; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { str = ch; continue; }
+    if (ch === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+    if (ch === '/' && src[i + 1] === '*') { i += 2; while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i++; i++; continue; }
+    if (ch === open) depth++;
+    else if (ch === close) { depth--; if (depth === 0) return src.slice(m.index + m[0].length - 1, i + 1); }
+  }
+  return '';
+}
+const tupleIds = lit => { const out = [], rx = /\[\s*['"]([^'"]+)['"]/g; let m; while ((m = rx.exec(lit)) !== null) out.push(m[1]); return out; };
+const flatStrings = lit => { const out = [], rx = /['"]([^'"]+)['"]/g; let m; while ((m = rx.exec(lit)) !== null) out.push(m[1]); return out; };
+function topKeys(lit) {
+  const out = []; if (!lit || lit[0] !== '{') return out;
+  let i = 1, depth = 0, str = '', esc = false;
+  while (i < lit.length - 1) {
+    const ch = lit[i];
+    if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === str) str = ''; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { str = ch; i++; continue; }
+    if (ch === '{' || ch === '[') { depth++; i++; continue; }
+    if (ch === '}' || ch === ']') { depth--; i++; continue; }
+    if (depth === 0 && /[A-Za-z_$]/.test(ch)) { const m = /^([A-Za-z_$][A-Za-z0-9_$]*)\s*:/.exec(lit.slice(i)); if (m) { out.push(m[1]); i += m[0].length; continue; } }
+    i++;
+  }
+  return out;
+}
+
+function extractStudioBlueprint(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const title = (doc.querySelector('title')?.textContent || 'SubaruStudio').trim();
+  const sfx = tupleIds(grabLiteral(html, 'SFX_SLOTS'));
+  const fx = uniq([...tupleIds(grabLiteral(html, 'FX_DEFS')), ...tupleIds(grabLiteral(html, 'FX_PACK2'))]);
+  const tr = uniq([...tupleIds(grabLiteral(html, 'TR_DEFS')), ...tupleIds(grabLiteral(html, 'TR_PACK2'))]);
+  const ovTypes = uniq([...flatStrings(grabLiteral(html, 'OV_TYPES')), ...flatStrings(grabLiteral(html, 'EXT_OV_TYPES'))]);
+  const ovPresets = uniq(topKeys(grabLiteral(html, 'OV_PRESET_MAP')));
+  const caps = uniq([...tupleIds(grabLiteral(html, 'BASE_CAP_LIST')), ...topKeys(grabLiteral(html, 'EXTRA_CAP_STYLES'))]);
+  const fonts = uniq(topKeys(grabLiteral(html, 'FONT_MAP')));
+  const audFx = uniq(tupleIds(grabLiteral(html, 'AUD_FX_DEFS')));
+  const tabs = [], libLit = grabLiteral(html, 'LIB_DEFS'), rxT = /\[\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]/g;
+  let mt; while ((mt = rxT.exec(libLit)) !== null) tabs.push(mt[1]);
+  const patches = [];
+  const rxP = /\/\*\s*(PT_[A-Z0-9_]+)\s*\*\//g; let mp;
+  while ((mp = rxP.exec(html)) !== null) patches.push(mp[1]);
+  if (!fx.length && !tr.length && !sfx.length) throw new Error('Not a SubaruStudio / Studio HTML file.');
+  return {
+    loaded: true, studioTitle: title, updatedAt: new Date().toISOString().slice(0, 10), rawIncluded: false,
+    patchesDetected: uniq(patches), uiTabs: uniq(tabs), fonts, sfxSlots: sfx, audFxPresets: audFx,
+    fxDefs: fx, trDefs: tr, overlayTypes: ovTypes, overlayPresets: ovPresets, captionStyles: caps,
+    packContract: (studioData.packContract && studioData.packContract.root) ? studioData.packContract : DEFAULT_PACK_CONTRACT
+  };
+}
+
+async function handleFile(file, kind) {
+  try {
+    const txt = await file.text();
+    const isCreator = /id=["']creator-brain["']/i.test(txt);
+    const isDir = /id=["']reinhard-brain["']/i.test(txt);
+    const isStudio = !isCreator && !isDir && /\b(?:SFX_SLOTS|FX_DEFS|TR_DEFS)\b/.test(txt);
+
+    if (isCreator) {
+      const doc = new DOMParser().parseFromString(txt, 'text/html');
+      brainText = doc.getElementById('creator-brain').textContent.trim();
+      const ne = doc.getElementById('creator-ecosystem');
+      if (ne) { try { ecoData = Object.assign({}, ecoData, JSON.parse(ne.textContent.trim())); } catch {} }
+      pendingShell = txt; renderPills();
+      setStatus('Upgraded Regulus-Creator brain (kept your SubaruStudio blueprint). Click Download!', 'ok');
+      return;
+    }
+    if (isDir) {
+      throw new Error('That is Reinhard.html (director.html). Drop your SubaruStudio HTML instead.');
+    }
+    if (isStudio) {
+      const bp = extractStudioBlueprint(txt);
+      studioData = bp; rawStudio = txt; studioData.rawIncluded = $('rawChk').checked;
+      renderPills();
+      const pt = bp.patchesDetected.length ? (' [' + latestPatch(bp.patchesDetected) + ']') : '';
+      setStatus('Extracted ' + bp.studioTitle + pt + ' (' + bp.fxDefs.length + ' FX, ' + bp.trDefs.length + ' TR, ' + bp.captionStyles.length + ' captions, ' + bp.overlayTypes.length + ' overlays). Click Download!', 'ok');
+      return;
+    }
+    if (kind === 'self' && /\.json$/i.test(file.name)) {
+      const d = JSON.parse(txt);
+      if (d.products || d.creatorVersion || d.referenceBenchmarks) {
+        ecoData = Object.assign({}, ecoData, d); renderPills();
+        setStatus('Updated ecosystem JSON. Click Download!', 'ok'); return;
+      }
+    }
+    if (kind === 'self' && /\.txt$/i.test(file.name)) {
+      brainText = txt.trim();
+      setStatus('Updated brain rules from ' + file.name + '. Click Download!', 'ok'); return;
+    }
+    throw new Error('Could not recognize file.');
+  } catch (e) { setStatus('Error: ' + e.message, 'err'); }
+}
+
+function replaceBlock(html, id, content, rawHtml) {
+  const rx = new RegExp('(<script[^>]*\\bid=["\']' + id + '["\'][^>]*>)([\\s\\S]*?)(<' + '\\/script>)', 'i');
+  return rx.test(html) ? html.replace(rx, (_, a, _old, c) => a + '\n' + escScript(content, rawHtml) + '\n' + c) : html;
+}
+
+function downloadUpdated() {
+  studioData.rawIncluded = Boolean($('rawChk').checked && rawStudio.length > 0);
+  const srcHtml = pendingShell || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+  let out = srcHtml;
+  out = replaceBlock(out, 'creator-brain', brainText, false);
+  out = replaceBlock(out, 'creator-ecosystem', JSON.stringify(ecoData, null, 2), false);
+  out = replaceBlock(out, 'creator-studio-data', JSON.stringify(studioData, null, 2), false);
+  const cleanRaw = rawStudio.replace(new RegExp('\\\\u003C' + '!--', 'g'), '<' + '!--');
+  out = replaceBlock(out, 'creator-studio-raw', studioData.rawIncluded ? cleanRaw : '', true);
+  out = out.replace(/(<div\b[^>]*\bid=["']statusEl["'][^>]*class=["'])[^"']*(["'][^>]*>)[\s\S]*?(<\/div>)/i, '$1status$2$3');
+  out = out.replace(/(<div\b[^>]*\bid=["']statPills["'][^>]*>)[\s\S]*?(<\/div>)/i, '$1$2');
+  const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = 'Regulus_Creator.html'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+  setStatus('Downloaded Regulus_Creator.html (' + Math.round(blob.size / 1024) + ' KB).', 'ok');
+}
+
+function wireDrop(el, inp, kind) {
+  el.onclick = () => inp.click();
+  inp.onchange = e => { if (e.target.files[0]) handleFile(e.target.files[0], kind); e.target.value = ''; };
+  el.ondragover = e => { e.preventDefault(); el.classList.add('over'); };
+  el.ondragleave = () => el.classList.remove('over');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('over'); if (e.dataTransfer?.files[0]) handleFile(e.dataTransfer.files[0], kind); };
+}
+
+$('copyBtn').onclick = async () => {
+  const txt = 'I dropped Regulus_Creator.html. Read #creator-brain, #creator-ecosystem, and #creator-studio-data, skip intros, check if SubaruStudio is attached, and start the simplified survey.';
+  try { await navigator.clipboard.writeText(txt); setStatus('Copied starter prompt! Paste it into a fresh chat with this file.', 'ok'); }
+  catch { setStatus(txt, 'ok'); }
+};
+$('rawChk').onchange = () => {
+  studioData.rawIncluded = Boolean($('rawChk').checked && rawStudio.length > 0);
+  if ($('rawChk').checked && !rawStudio.length) { setStatus('Drop your SubaruStudio HTML first to bundle raw code.', 'err'); $('rawChk').checked = false; }
+  renderPills();
+};
+wireDrop($('studioDrop'), $('studioInp'), 'studio');
+wireDrop($('selfDrop'), $('selfInp'), 'self');
+$('dlBtn').onclick = downloadUpdated;
+renderPills();
+</script>
+</body></html>
