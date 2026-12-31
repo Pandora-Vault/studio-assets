@@ -890,7 +890,7 @@ function scanBrainTargets(){
     const isNewest = !seenModApp.has(m.app); seenModApp.add(m.app);
     const mDirGuess = scanData.files.find(f => f.dir.startsWith(m.dir + '/') && /00_styles\.css$|01_.*\.js$/i.test(f.name))?.dir.split('/').pop() || (m.app + ' Modules');
     out.push({ key: m.rel, app: m.app, rel: m.rel, name: m.shell, kind: 'Modular Shell', modDir: mDirGuess, defOn: isNewest });
-    const idxF = scanData.files.find(f => f.dir === m.dir && /code_index\.txt$/i.test(f.name));
+    const idxF = scanData.files.find(f => f.dir === m.dir && /code_index(?:\s+.*)?\.txt$/i.test(f.name));
     if (idxF) out.push({ key: idxF.rel, app: m.app, rel: idxF.rel, name: idxF.name, kind: 'Code Index (.txt)', modDir: mDirGuess, defOn: isNewest });
   });
   return out;
@@ -1606,7 +1606,7 @@ async function verifyModularFolder(shellRel){
       try { new Function(jsParts.join('\n')); log.push('OK   Combined JS syntax valid (' + jsParts.length + ' files).'); }
       catch (e) { errs++; log.push('ERR  Combined JS: ' + e.message); }
     }
-    const hasIdx = scanData.files.some(f => f.dir === baseDir && /code_index\.txt$/i.test(f.name));
+    const hasIdx = scanData.files.some(f => f.dir === baseDir && /code_index(?:\s+.*)?\.txt$/i.test(f.name));
     if (!hasIdx) log.push('WARN Missing *_Code_Index.txt in ' + baseDir);
     modState.lastReport = { ok: errs === 0, msg: (errs === 0 ? 'PASS' : 'FAIL') + ' | Verify ' + shellRel + '\n' + log.join('\n') };
     render(); toast(errs === 0 ? 'Modular folder verified!' : errs + ' issue(s) found.', errs > 0);
@@ -1881,7 +1881,7 @@ function buildDoctorChecks(){
   if (missApps.length) checks.push({ lvl: 'warn', msg: 'Missing standard folders for: ' + missApps.join(', '), act: 'init', lbl: 'Setup Folders' });
   if (!scanData.files.some(f => f.name === 'ecosystem_brain.json')) checks.push({ lvl: 'warn', msg: 'No ecosystem_brain.json saved yet — initialize Brain Sync so every app shares Live Pulse.', act: 'brain', lbl: 'Open Brain Sync' });
   findModularFolders().forEach(m => {
-    if (!scanData.files.some(f => f.dir === m.dir && /code_index\.txt$/i.test(f.name))) {
+    if (!scanData.files.some(f => f.dir === m.dir && /code_index(?:\s+.*)?\.txt$/i.test(f.name))) {
       checks.push({ lvl: 'err', msg: 'Incomplete modular folder (missing *_Code_Index.txt): ' + m.dir, act: 'fld:' + m.dir, lbl: 'Inspect' });
     }
   });
