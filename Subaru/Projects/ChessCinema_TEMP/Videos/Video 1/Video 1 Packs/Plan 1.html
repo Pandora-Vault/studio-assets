@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video 1 Director Plan — Civil War: Zemo's Bunker (ChessCinema_TEMP)</title>
+<style>
+  :root{
+    --bg:#0d0d10;--bar:#15151a;--panel:#18181e;--card:#1e1e26;--hdr:#23232c;--inp:#111116;
+    --line:#2b2b36;--line2:#3a3a48;--txt:#f2f2f6;--mut:#9898a8;--dim:#6b6b7a;
+    --acc:#f5c518;--acc2:#1baca6;--red:#ff3b4e;--grn:#2ee66b;--blu:#38bdf8;--pur:#a855f7;--org:#f97316;
+    --acc-fg:#0d0d10;
+  }
+  html[data-theme="teal"]{
+    --bg:#0c0f12;--bar:#12171c;--panel:#151c22;--card:#1b242c;--hdr:#212c36;--inp:#0f1419;
+    --line:#273440;--line2:#364857;--txt:#edf4f8;--mut:#8fa3b3;--dim:#637787;
+    --acc:#00cae0;--acc2:#ffd400;--acc-fg:#041519;
+  }
+  html[data-theme="slate"]{
+    --bg:#0e131b;--bar:#151c28;--panel:#192231;--card:#1f2a3d;--hdr:#25334a;--inp:#0f1520;
+    --line:#2d3d57;--line2:#3d5172;--txt:#eef3fa;--mut:#93a6c2;--dim:#667a99;
+    --acc:#38bdf8;--acc2:#facc15;--acc-fg:#061724;
+  }
+  html[data-theme="crimson"]{
+    --bg:#110c0e;--bar:#1a1115;--panel:#1f1419;--card:#271920;--hdr:#311f28;--inp:#140d10;
+    --line:#3d2631;--line2:#523342;--txt:#f7eff2;--mut:#b094a0;--dim:#806470;
+    --acc:#ff3b4e;--acc2:#ffd400;--acc-fg:#1a0407;
+  }
+  html[data-theme="emerald"]{
+    --bg:#0b110f;--bar:#111a17;--panel:#15201c;--card:#1b2924;--hdr:#21332c;--inp:#0d1411;
+    --line:#284037;--line2:#36574b;--txt:#ecf7f2;--mut:#8caea0;--dim:#5f7f73;
+    --acc:#2ee66b;--acc2:#ffd400;--acc-fg:#041a0b;
+  }
+  html[data-theme="daylight"]{
+    --bg:#eef2f6;--bar:#ffffff;--panel:#ffffff;--card:#f6f8fb;--hdr:#e9eef4;--inp:#ffffff;
+    --line:#d5dde6;--line2:#bac6d4;--txt:#111827;--mut:#4b5563;--dim:#6b7280;
+    --acc:#0284c7;--acc2:#d97706;--acc-fg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:#3b3b47 transparent}
+  ::-webkit-scrollbar{width:7px;height:7px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#3b3b47;border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+  html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:12.5px}
+  body{display:flex;flex-direction:column}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,select{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--card);color:var(--txt);font-size:11.5px;font-weight:700;padding:0 9px;cursor:pointer;white-space:nowrap}
+  button:hover,select:hover{border-color:var(--acc)}
+  button.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+  button.xs{height:22px;padding:0 7px;font-size:10.5px}
+  button.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+  .topbar{height:48px;flex-shrink:0;background:var(--bar);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px;overflow-x:auto}
+  .tb-l,.tb-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .brand{font-weight:900;font-size:14px;letter-spacing:.01em;margin-right:4px;white-space:nowrap}
+  .brand span{color:var(--acc)}
+  .plan-tabs{display:flex;gap:4px;align-items:center;margin-left:4px;padding-left:8px;border-left:1px solid var(--line)}
+  .ptab{height:28px;padding:0 10px;border-radius:4px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:transparent;color:var(--mut)}
+  .ptab.on{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+  .workspace{flex:1;min-height:0;display:flex;width:100vw;overflow:hidden}
+  .left-pane{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+  .meta-strip{flex-shrink:0;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .meta-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .plan-scroll{flex:1;min-height:0;overflow:auto;padding:10px 12px}
+  .rail{width:370px;flex-shrink:0;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:width .15s}
+  .rail.hide{width:0;border-left:none}
+  .rail-tabs{height:36px;flex-shrink:0;display:flex;background:var(--bar);border-bottom:1px solid var(--line)}
+  .rtab{flex:1;height:100%;border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mut);font-size:11.5px;font-weight:800}
+  .rtab.on{color:var(--acc);border-bottom-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+  .rail-body{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;border:1px solid var(--line2);background:var(--hdr);color:var(--txt);white-space:nowrap}
+  .pill.gold{border-color:#f5c51866;color:#facc15;background:#f5c51818}
+  .pill.red{border-color:#ff3b4e77;color:#ff7b88;background:#ff3b4e1a}
+  .pill.grn{border-color:#2ee66b66;color:#6ef59a;background:#2ee66b18}
+  .pill.cyan{border-color:#00cae066;color:#4ae5f5;background:#00cae018}
+  .pill.pur{border-color:#a855f766;color:#d6b0ff;background:#a855f71a}
+  .pill.org{border-color:#f9731666;color:#ffb074;background:#f9731618}
+  .pill.muted{color:var(--mut);font-weight:700;font-family:ui-monospace,Consolas,monospace;font-size:9.5px}
+  .badge-mv{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .rights-free{background:#123820;color:#6ef59a;border:1px solid #2ee66b66}
+  .rights-credit{background:#332709;color:#ffd400;border:1px solid #facc1566}
+  .rights-rev{background:#381c09;color:#ffb074;border:1px solid #f9731666}
+  .rights-ban{background:#3a1118;color:#ff8492;border:1px solid #ff3b4e88}
+  /* Table (Spreadsheet Grid) */
+  table.grid{width:100%;border-collapse:collapse;font-size:11.5px;min-width:1080px}
+  table.grid th{position:sticky;top:0;z-index:3;background:var(--hdr);color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:7px 8px;border:1px solid var(--line);text-align:left}
+  table.grid td{padding:7px 8px;border:1px solid var(--line);vertical-align:top;background:var(--card)}
+  table.grid tr.skip td{opacity:.68;background:color-mix(in srgb,var(--panel) 85%,transparent)}
+  table.grid tr.hook td{background:color-mix(in srgb,#ff1a34 9%,var(--card))}
+  table.grid tr.outro td{background:color-mix(in srgb,#1baca6 9%,var(--card))}
+  .tc{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--acc);font-weight:700;white-space:nowrap}
+  .vo-txt{line-height:1.42;font-size:12px}
+  .vo-tag{font-size:10px;color:var(--acc);font-family:ui-monospace,Consolas,monospace;font-weight:700}
+  .edit-block{display:flex;flex-direction:column;gap:5px}
+  .edit-opt{background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line);border-radius:4px;padding:5px 7px;line-height:1.38}
+  .edit-opt .elbl{font-size:9.5px;font-weight:800;text-transform:uppercase;color:var(--acc2);letter-spacing:.04em;margin-bottom:2px}
+  details.ai-ed{border:1px dashed var(--line2);border-radius:4px;padding:4px 6px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+  details.ai-ed summary{font-size:10px;font-weight:800;color:var(--mut);cursor:pointer;list-style:none}
+  details.ai-ed summary::-webkit-details-marker{display:none}
+  details.ai-ed[open] summary{margin-bottom:4px;color:var(--acc)}
+  .ai-pills{display:flex;flex-wrap:wrap;gap:3px}
+  .abc-list{display:flex;flex-direction:column;gap:4px}
+  .abc-row{display:flex;align-items:flex-start;gap:5px;line-height:1.32;font-size:11px}
+  .abc-tag{font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:3px;flex-shrink:0}
+  .abc-a{background:#f5c51822;color:#facc15;border:1px solid #f5c51866}
+  .abc-b{background:#38bdf822;color:#7dd3fc;border:1px solid #38bdf866}
+  .abc-c{background:#a855f722;color:#d8b4fe;border:1px solid #a855f766}
+  /* Beat Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}
+  .bcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:5px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .bcard.skip{opacity:.72;border-top-color:var(--dim)}
+  .bcard-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  /* Compact Shotlist */
+  .compact-list{display:flex;flex-direction:column;gap:5px}
+  .crow{display:grid;grid-template-columns:68px 135px 1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+  /* Script+Edit Split */
+  .split-list{display:flex;flex-direction:column;gap:8px}
+  .srow{display:grid;grid-template-columns:minmax(260px,42%) 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:9px}
+  /* Rail cards */
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px;display:flex;flex-direction:column;gap:5px}
+  .rcard-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+  .modal.on{display:flex}
+  .mbox{width:min(680px,96vw);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .toast{position:fixed;bottom:14px;right:14px;z-index:99;background:var(--hdr);border:1px solid var(--acc);color:var(--txt);padding:7px 12px;border-radius:4px;font-weight:800;font-size:11.5px;display:none}
+  .toast.on{display:block}
+  @media (max-width:1050px){.rail{width:310px}.srow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-l">
+    <div class="brand">CHESSCINEMA<span>_TEMP</span></div>
+    <div class="plan-tabs" id="planTabs"></div>
+  </div>
+  <div class="tb-r">
+    <button id="btnHist" title="Saved Snapshots History">History</button>
+    <select id="selLayout" title="Layout">
+      <option value="grid">Spreadsheet Grid</option>
+      <option value="cards">Beat Cards</option>
+      <option value="compact">Compact Shotlist</option>
+      <option value="split">Script + Edit Split</option>
+    </select>
+    <select id="selTheme" title="Theme">
+      <option value="obsidian">Obsidian Gold</option>
+      <option value="teal">Carbon Teal</option>
+      <option value="slate">Slate Blue</option>
+      <option value="crimson">Crimson Noir</option>
+      <option value="emerald">Emerald Studio</option>
+      <option value="daylight">Daylight Clean</option>
+    </select>
+    <button id="btnVoMode" class="on" title="Toggle Plain vs ElevenLabs Tagged VO">VO: Plain</button>
+    <button id="btnCopyAll" class="acc">Copy Full Script</button>
+    <button id="btnBackup">Backup JSON</button>
+    <button id="btnLoadJson">Load JSON</button>
+    <button id="btnRail" class="on">Rail</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <section class="left-pane">
+    <div class="meta-strip" id="metaStrip"></div>
+    <div class="plan-scroll" id="planScroll"></div>
+  </section>
+  <aside class="rail" id="railEl">
+    <div class="rail-tabs">
+      <button class="rtab on" data-rt="script">Script</button>
+      <button class="rtab" data-rt="music">Music</button>
+      <button class="rtab" data-rt="sfx">SFX</button>
+    </div>
+    <div class="rail-body" id="railBody"></div>
+  </aside>
+</div>
+
+<div class="modal" id="histModal">
+  <div class="mbox">
+    <div class="rcard-hdr"><b>Plan History (localStorage)</b><button class="xs" id="btnHistClose">&times;</button></div>
+    <div style="display:flex;gap:6px">
+      <button class="acc xs" id="btnSaveSnap">+ Save Current Snapshot</button>
+      <button class="xs" id="btnClearHist">Clear History</button>
+    </div>
+    <div id="histList" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+</div>
+
+<input type="file" id="jsonFileInp" accept=".json,application/json" hidden>
+<div class="toast" id="toastEl"></div>
+
+<script>
+'use strict';
+
+const LS_KEY = 'director_plan_chesscinema_v1';
+const LS_PREF = 'director_plan_prefs_v1';
+
+/* ================== DATA ================== */
+const BADGE_STYLE = {
+  'PURE EVIL !!!': 'background:#ff1a3428;color:#ff6b7c;border:1px solid #ff1a3499',
+  'Brilliant !!':  'background:#1baca628;color:#4ce0da;border:1px solid #1baca699',
+  'Great !':       'background:#5c8bb028;color:#93c5fd;border:1px solid #5c8bb099',
+  'Best ★':        'background:#96bc4b28;color:#b8de6d;border:1px solid #96bc4b99',
+  'Good ✓':        'background:#95af8a28;color:#b8d0ad;border:1px solid #95af8a88',
+  'Book':          'background:#a8886528;color:#d6b892;border:1px solid #a8886588',
+  'Inaccuracy ?!': 'background:#f7c63128;color:#fde068;border:1px solid #f7c63199',
+  'Mistake ?':     'background:#e6912c28;color:#ffb463;border:1px solid #e6912c99',
+  'Blunder ??':    'background:#ca343128;color:#ff7e7b;border:1px solid #ca343199',
+  'Jynxzi ???':    'background:#ca343140;color:#ff9e9b;border:1px solid #ff3b4eaa',
+  'Tricky !?':     'background:#9b59b628;color:#d8b4fe;border:1px solid #9b59b699',
+  'Forced →':      'background:#6ab04c28;color:#8ee06b;border:1px solid #6ab04c99',
+  'SKIP':          'background:#3a3a4844;color:#9898a8;border:1px solid #4d4d5e',
+  'GAME REVIEW':   'background:#f5c51822;color:#facc15;border:1px solid #f5c51888',
+  'CTA':           'background:#00cae022;color:#4ae5f5;border:1px solid #00cae088'
+};
+
+const SHARED_MUSIC = [
+  { name:'Dark Suspense Pulse Bed (low, tense)', rights:'[FREE]', note:'YouTube Audio Library / royalty-free dark ambient loop. Duck to -24 LUFS under VO; cut DEAD COLD 0.25s before punchlines.', link:'https://studio.youtube.com/' },
+  { name:'Dramatic Trailer Low Brass Hit', rights:'[FREE]', note:'Short single stinger on Zemo Reveal & Game Review only. Keep <=2s.', link:'https://studio.youtube.com/' },
+  { name:'Original Civil War Movie Music (in clip)', rights:'[BAN RISK]', note:'Strip/lower movie score heavily in dialogue pauses — never leave uncut score running >5s (Content ID risk).', link:'#' },
+  { name:'Real 1s Meme Soundbite ("BRILLIAAAANT!")', rights:'[REV-SHARE]', note:'Optional manual 1s drop on headline only. Never AI-clone real creator voices.', link:'#' }
+];
+
+const SHARED_SFX = [
+  { slot:'boom', file:'Epic Cinematic Trailer Impact - 01.wav', dur:'1.6s', note:'PURE EVIL laser slam + final card hit. Set EXPLICIT dur (do not play full tail).' },
+  { slot:'whoosh_deep', file:'Whoosh Deep Short.wav', dur:'0.5s', note:'Card slam / player bar swap (Zemo -> Spectator).' },
+  { slot:'whoosh', file:'WHIP WHOOSH FAST 01.mp3', dur:'0.35s', note:'Rewind hook transition & quick cuts.' },
+  { slot:'riser', file:'sharp-riser-327342.mp3', dur:'1.2s', note:'Build into Zemo Reveal (#12) & PURE EVIL (#18).' },
+  { slot:'glitch', file:'CINEMATIC GLITCH (1).wav', dur:'0.45s', note:'Evil Levy laser zap glitch layer & 2014 receipt flash.' },
+  { slot:'record_scratch', file:'record_scratch.mp3', dur:'0.6s', note:'Shield bounce fail (Jynxzi ???) & Son meme freeze.' },
+  { slot:'meme', file:'error_tone.mp3', dur:'0.4s', note:'NPC trivia Mistake ? card (#6) & Blunder hits.' },
+  { slot:'shutter', file:'camera-shutter-fast.wav', dur:'0.25s', note:'Berlin receipt / 2014 factual tag pop.' },
+  { slot:'slow_mo', file:'stop time.wav', dur:'0.9s', note:'0.3s dead-cold freeze before PURE EVIL zap.' },
+  { slot:'thud', file:'Cinematic Sub Drop - 01.wav', dur:'1.1s', note:'Game Review Elo card drop.' }
+];
+
+const ASSET_BASE = '../Video%201%20Assets/Overlays_Cards/';
+const ast = fn => ({ label: fn, href: ASSET_BASE + fn });
+
+const INITIAL_PLANS = [
+  {
+    id: 'main',
+    tab: 'Main Video (16:9)',
+    title: 'Civil War: Zemo\'s Bunker Reveal — Analysed Like Chess',
+    aspect: '16:9 (1920x1080)',
+    runtime: '~5:00–5:35',
+    status: 'Script Locked (3 tiny defaults flagged)',
+    evalLock: '+ = Avengers (White) | - = Zemo / Tony (Black) | 0-1 Zemo wins',
+    note: 'Defaults used: #2 = Tricky !? | #7 = Option 1 (laptop) | #16 = Blunder ?? — flip any later. Hide movie subtitles during VO pauses. Remember: Voice Library / Infinity voice in ElevenLabs v3/v4 (Default voices sunset Dec 31, 2026).',
+    sources: [
+      { label: 'Civil War (2016) Transcript', href: 'https://scrapsfromtheloft.com/' },
+      { label: '30SecTest.html (Prototype)', href: '30SecTest.html' }
+    ],
+    music: SHARED_MUSIC,
+    sfx: SHARED_SFX,
+    shots: [
+      {
+        id:'H1', time:'0:00-0:04', kind:'hook', speaker:'Tony Stark', badge:'Mistake ?', evalTxt:'--',
+        quote:'"Don\'t bullshit me, Rogers! Did you know?"',
+        voPlain:'That leaves you wide open, your opponent could trap you with just one word.',
+        voTagged:'[flatly] That leaves you wide open... your opponent could trap you with just one word.',
+        optVis:'Clean frame of Tony staring at Steve. Dark #262421 card beside him + official mistake.png badge. Hide movie caption during VO.',
+        aiVis:['zoom_punch','cinema_239','dim_bg','custom_plugin','cut'],
+        optSfx:'Subtle dark pulse + quick card swipe. Cut music dead right before H2.',
+        aiSfx:['whoosh_deep','Whoosh Deep Short.wav (dur:0.45s)','-16 LUFS'],
+        abc:[
+          {v:'A',t:'Actual back-to-back clip: "Don\'t bullshit me, Rogers! Did you know?"'},
+          {v:'B',t:'Split clip from earlier "Did you know?" (more jump-cut feel)'},
+          {v:'C',t:'Alt cold line: "One regular guy ended the Avengers with a laptop."'}
+        ],
+        assets:[ast('mistake.png'), ast('tony.png'), ast('steve.png')]
+      },
+      {
+        id:'H2', time:'0:04-0:09', kind:'hook', speaker:'Steve Rogers', badge:'PURE EVIL !!!', evalTxt:'--',
+        quote:'"Yes." -> Rewind',
+        voPlain:'Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma. Let\'s rewind five minutes.',
+        voTagged:'[deadpan] Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma. ... Let\'s rewind five minutes.',
+        optVis:'Hold Steve\'s face 0.8s -> slam pure_evil.png + cleaned evil_levy_laser.png zap (1.2s, laser fires at card/Steve) -> fast rewind whip to opening.',
+        aiVis:['shake','red_vig','invert_flash','chroma_split','glitchSlices','whipLeft'],
+        optSfx:'0.25s DEAD SILENCE before zap -> heavy boom + glitch zap -> fast whip whoosh on rewind.',
+        aiSfx:['slow_mo','stop time.wav (dur:0.6s)','boom','Epic Cinematic Trailer Impact - 01.wav (dur:1.4s)','glitch','CINEMATIC GLITCH (1).wav (dur:0.45s)','whoosh','WHIP WHOOSH FAST 01.mp3 (dur:0.35s)'],
+        abc:[
+          {v:'A',t:'Full Evil Levy laser zap (1.2s) + red vignette + glitch hit'},
+          {v:'B',t:'Tighter 0.8s laser flash (faster jump into opening)'},
+          {v:'C',t:'Audio-only zap on Steve freeze frame (backup if PNG delayed)'}
+        ],
+        assets:[ast('pure_evil.png'), ast('evil_levy_laser.png'), ast('steve.png')]
+      },
+      {
+        id:'S01', time:'0:09-0:20', kind:'beat', speaker:'Tony Stark', badge:'Book', evalTxt:'+0.4',
+        quote:'"I got heat signatures." / "How many?" / "Uh, one."',
+        voPlain:'Standard opening. Three superheroes walk into an abandoned missile silo to jump one bozo.',
+        voTagged:'Standard opening. Three superheroes walk into an abandoned missile silo to jump one bozo.',
+        optVis:'Include the ~10s lead-in from the full movie before Zemo speaks. Lock left eval bar at +0.4 (Avengers White).',
+        aiVis:['cinema_239','custom_plugin','crossfade'],
+        optSfx:'Start low suspense music bed (-24 LUFS). Tiny clean book badge pop.',
+        aiSfx:['pop','Whoosh Deep Short.wav (dur:0.35s)'],
+        abc:[
+          {v:'A',t:'Keep 10s movie lead-in + "one bozo" punchline'},
+          {v:'B',t:'Show quick 1s Avengers vs Zemo player headers intro'},
+          {v:'C',t:'Start directly on chamber doors if clip lacks lead-in'}
+        ],
+        assets:[ast('book.png'), ast('tony.png'), ast('zemo.png')]
+      },
+      {
+        id:'S02', time:'0:20-0:36', kind:'beat', speaker:'Zemo', badge:'Tricky !?', evalTxt:'-2.8',
+        quote:'"If it\'s any comfort, they died in their sleep."',
+        voPlain:'Risky aura farm gamble, could backfire when you need them later.',
+        voTagged:'Risky aura farm gamble... could backfire when you need them later.',
+        optVis:'Hold 1.0s silent shot on the 5 dead sleep pods (zero wiki dump). Eval swings sharply to -2.8 (Black).',
+        aiVis:['zoom_punch','custom_plugin','dim_bg','cut'],
+        optSfx:'Subtle sub-drop as eval bar falls into Black territory.',
+        aiSfx:['thud','Cinematic Sub Drop - 01.wav (dur:1.0s)'],
+        abc:[
+          {v:'A',t:'Badge: Tricky !? (matches "risky gamble" wording) [DEFAULT]'},
+          {v:'B',t:'Badge: Brilliant !! (saves peak aura hype for Zemo opener)'},
+          {v:'C',t:'Badge: Great ! (cleaner middle ground)'}
+        ],
+        assets:[ast('tricky.png'), ast('brilliant.png'), ast('zemo.png')]
+      },
+      {
+        id:'S03', time:'0:36-0:41', kind:'skip', speaker:'Bucky Barnes', badge:'SKIP', evalTxt:'-2.8',
+        quote:'"What the hell?"',
+        voPlain:'[NO VO — let clip breathe]',
+        voTagged:'[NO VO — keep movie audio brief & low music]',
+        optVis:'Let Bucky\'s reaction breathe for ~3–5s. Keep normal movie subtitle ON here since no card is paused.',
+        aiVis:['cut'],
+        optSfx:'No SFX hit. Clean breath before #4.',
+        aiSfx:['(none)'],
+        abc:[
+          {v:'A',t:'Skip card completely (recommended pacing breather)'},
+          {v:'B',t:'Tiny corner Inaccuracy ?! flash with zero VO'},
+          {v:'C',t:'Trim line tight to 1.5s if pacing drags'}
+        ],
+        assets:[ast('bucky.png')]
+      },
+      {
+        id:'S04', time:'0:41-0:55', kind:'beat', speaker:'Zemo', badge:'Great !', evalTxt:'-4.2',
+        quote:'"I\'m grateful to them, though. They brought you here."',
+        voPlain:'Sacrificing your pawns to bait out the opponent\'s pieces, potential chance to win a lot of material.',
+        voTagged:'Sacrificing your pawns to bait out the opponent\'s pieces... potential chance to win a lot of material.',
+        optVis:'Tiny 1s corner micro-label "Berlin receipt" (rewatch bait, no paragraph). Eval slides to -4.2.',
+        aiVis:['custom_plugin','zoom_punch','pill'],
+        optSfx:'Quick camera shutter pop when "Berlin receipt" appears.',
+        aiSfx:['shutter','camera-shutter-fast.wav (dur:0.25s)','whoosh_deep','Whoosh Deep Short.wav (dur:0.4s)'],
+        abc:[
+          {v:'A',t:'Show 1s corner pill: "Berlin receipt"'},
+          {v:'B',t:'Clean card only with zero corner pill'},
+          {v:'C',t:'Flash 0.6s still of Broussard hotel lead if available'}
+        ],
+        assets:[ast('great.png'), ast('zemo.png')]
+      },
+      {
+        id:'S05', time:'0:55-1:09', kind:'beat', speaker:'Steve Rogers', badge:'Jynxzi ???', evalTxt:'-4.4',
+        quote:'[Shield bounces right back off UR-100 rocket glass]',
+        voPlain:'He threw a frisbee at nuclear-blast glass. What is bro cooking?',
+        voTagged:'[flatly] He threw a frisbee at nuclear-blast glass. ... What is bro cooking?',
+        optVis:'Play the shield CLANG -> instant freeze on awkward catch -> slam jynxzi.png sticker badge (thin red circle backing in plugin so Image 2 pops on #262421).',
+        aiVis:['jolt_x','shake','zoom_punch','custom_plugin','flash'],
+        optSfx:'Cut music dead 0.2s -> record scratch on the bounce -> subtle bass thud on Jynxzi sticker.',
+        aiSfx:['record_scratch','record_scratch.mp3 (dur:0.6s)','thud','Cinematic Sub Drop - 01.wav (dur:0.6s)'],
+        abc:[
+          {v:'A',t:'Jynxzi ??? Image 2 (red jersey, staring up) with thin red ring [LOCKED]'},
+          {v:'B',t:'Raw cropped sticker + white outline'},
+          {v:'C',t:'Fallback: Blunder ?? PNG if Jynxzi sticker needs re-crop'}
+        ],
+        assets:[ast('jynxzi.png'), ast('steve.png')]
+      },
+      {
+        id:'S06', time:'1:09-1:23', kind:'beat', speaker:'Zemo', badge:'Mistake ?', evalTxt:'-4.6',
+        quote:'"Please, Captain. The Soviets built this chamber to withstand the launch blast of UR-100 rockets."',
+        voPlain:'Dropping trivia to the viewers makes you look like an NPC.',
+        voTagged:'Dropping trivia to the viewers makes you look like an NPC.',
+        optVis:'Snappy card slam right after "UR-100 rockets." Keep it brief so the joke lands dry.',
+        aiVis:['custom_plugin','cut'],
+        optSfx:'Small error tone pop on Mistake ? badge.',
+        aiSfx:['meme','error_tone.mp3 (dur:0.35s)'],
+        abc:[
+          {v:'A',t:'Mistake ? + deadpan NPC joke'},
+          {v:'B',t:'Add tiny 0.8s dim grey "NPC DIALOGUE" subtitle micro-gag'},
+          {v:'C',t:'Inaccuracy ?! instead of Mistake ?'}
+        ],
+        assets:[ast('mistake.png'), ast('zemo.png')]
+      },
+      {
+        id:'S07', time:'1:23-1:34', kind:'beat', speaker:'Tony Stark', badge:'Great !', evalTxt:'-4.3',
+        quote:'"I\'m betting I could beat that."',
+        voPlain:'Flexing on your opponent when you can back it up is elite aura farming, just hope he doesn\'t have a laptop.',
+        voTagged:'Flexing on your opponent when you can back it up is elite aura farming... just hope he doesn\'t have a laptop.',
+        optVis:'Slight dry snap-zoom (100% -> 112%) on Tony smirking inside the suit. Eval ticks slightly up to -4.3.',
+        aiVis:['zoom_punch','custom_plugin'],
+        optSfx:'Clean positive swipe/ding on Great !.',
+        aiSfx:['whoosh','WHIP WHOOSH FAST 01.mp3 (dur:0.35s)'],
+        abc:[
+          {v:'A',t:'"...elite aura farming, just hope he doesn\'t have a laptop." [DEFAULT]'},
+          {v:'B',t:'"...instantly flips the pressure." (shorter, pure chess)'},
+          {v:'C',t:'"...keeps your aura alive, right up until the cutscene plays."'}
+        ],
+        assets:[ast('great.png'), ast('tony.png')]
+      },
+      {
+        id:'S08', time:'1:34-1:49', kind:'beat', speaker:'Zemo', badge:'Good ✓', evalTxt:'-5.2',
+        quote:'"Oh, I\'m sure you could, Mr. Stark. Given time. But then you\'d never know why you came."',
+        voPlain:'Agreeing with your opponent shows you\'re confident despite knowing his strength.',
+        voTagged:'Agreeing with your opponent shows you\'re confident despite knowing his strength.',
+        optVis:'Calm hold on Zemo through the glass. Eval creeps back down to -5.2.',
+        aiVis:['custom_plugin','breathe'],
+        optSfx:'Soft subtle tick/chime — keep tension rolling.',
+        aiSfx:['tick','camera-shutter-fast.wav (dur:0.2s)'],
+        abc:[
+          {v:'A',t:'Good ✓ clean dark card'},
+          {v:'B',t:'Best ★ if you want bigger credit for Zemo\'s reply'},
+          {v:'C',t:'Keep music steady low hum under line'}
+        ],
+        assets:[ast('good.png'), ast('zemo.png')]
+      },
+      {
+        id:'S09', time:'1:49-2:04', kind:'beat', speaker:'Tony Stark', badge:'Forced →', evalTxt:'-5.8',
+        quote:'"You killed innocent people in Vienna just to bring us here?"',
+        voPlain:'Only move left. He finally realizes he fell for the opponent\'s trap.',
+        voTagged:'Only move left. He finally realizes he fell for the opponent\'s trap.',
+        optVis:'Hold Tony\'s face turning serious. Clean Forced → badge.',
+        aiVis:['custom_plugin','dim_bg'],
+        optSfx:'Low soft pulse/thud.',
+        aiSfx:['whoosh_deep','Whoosh Deep Short.wav (dur:0.4s)'],
+        abc:[
+          {v:'A',t:'Forced → standard framing'},
+          {v:'B',t:'Tiny 0.7s flash on "Vienna" corner tag (no recap wall)'},
+          {v:'C',t:'Zoom slightly on Tony\'s realization'}
+        ],
+        assets:[ast('forced.png'), ast('tony.png')]
+      },
+      {
+        id:'S10', time:'2:04-2:18', kind:'beat', speaker:'Zemo', badge:'Tricky !?', evalTxt:'-6.1',
+        quote:'"I just realized... there\'s a bit of green in the blue of your eyes. How nice to find a flaw."',
+        voPlain:'Can\'t tell if he\'s stalling for time or actually fanboying.',
+        voTagged:'[dryly] Can\'t tell if he\'s stalling for time or actually fanboying.',
+        optVis:'Hold close-up on Zemo staring at Steve. Slight awkward silence beat after "fanboying."',
+        aiVis:['custom_plugin','zoom_punch'],
+        optSfx:'Tiny awkward pause (drop music 0.2s on "fanboying").',
+        aiSfx:['pop','Whoosh Deep Short.wav (dur:0.3s)'],
+        abc:[
+          {v:'A',t:'Tricky !? purple card beside Zemo'},
+          {v:'B',t:'Quick dry crop zoom on Steve\'s confused blink'},
+          {v:'C',t:'Inaccuracy ?! if keeping Tricky rare'}
+        ],
+        assets:[ast('tricky.png'), ast('zemo.png')]
+      },
+      {
+        id:'S11', time:'2:18-2:23', kind:'skip', speaker:'Steve Rogers', badge:'SKIP', evalTxt:'-6.0',
+        quote:'"You lost someone?"',
+        voPlain:'[NO VO — let clip breathe]',
+        voTagged:'[NO VO — let Zemo\'s answer breathe right in]',
+        optVis:'Zero card, movie subtitle ON. Lets the emotional drop hit before #12.',
+        aiVis:['cut'],
+        optSfx:'Start quiet riser right near end of clip leading into #12.',
+        aiSfx:['riser','sharp-riser-327342.mp3 (dur:1.2s)'],
+        abc:[
+          {v:'A',t:'Skip card completely (recommended breather into Brilliant !!)'},
+          {v:'B',t:'0.5s mute card flash "Good ✓"'},
+          {v:'C',t:'Use subtle audio riser across last 1.2s'}
+        ],
+        assets:[ast('steve.png')]
+      },
+      {
+        id:'S12', time:'2:23-2:52', kind:'beat', speaker:'Zemo', badge:'Brilliant !!', evalTxt:'-9.4',
+        quote:'"I lost everyone. And so will you. ... A empire which crumbles from within? That\'s dead. Forever."',
+        voPlain:'Premoved the whole game to get them to turn on each other and somehow didn\'t blunder. Hikaru would be proud.',
+        voTagged:'Premoved the whole game to get them to turn on each other and somehow didn\'t blunder. ... Hikaru would be proud.',
+        optVis:'Use the ONE Show Line pill ("12...Tape -> 13.Tony tilts -> 0-1"). THEN execute 0.8s UI Gag: Zemo slides cleanly into a SPECTATOR chip while top Black bar switches to Tony Stark!',
+        aiVis:['custom_plugin','pill','zoom_punch','cinema_dark','slideL'],
+        optSfx:'Riser lands into clean booming teal Brilliant !! hit -> soft slide whoosh on Zemo -> Spectator gag.',
+        aiSfx:['boom','Cinematic Sub Drop - 01.wav (dur:1.1s)','whoosh','WHIP WHOOSH FAST 01.mp3 (dur:0.35s)'],
+        abc:[
+          {v:'A',t:'Brilliant !! + 1 Show Line pill + Zemo->SPECTATOR UI slide [LOCKED]'},
+          {v:'B',t:'Optional 1s tiny Hikaru corner sticker flash (skip if cluttered)'},
+          {v:'C',t:'Manual 1s "BRILLIAAAANT!" meme soundbite option on headline'}
+        ],
+        assets:[ast('brilliant.png'), ast('zemo.png'), ast('tony.png')]
+      },
+      {
+        id:'S13', time:'2:52-3:22', kind:'beat', speaker:'Tony Stark', badge:'Inaccuracy ?!', evalTxt:'-M5',
+        quote:'"I know that road. What is this?" (+ Dec 16, 1991 tape)',
+        voPlain:'He knows exactly what\'s about to go down. Forced mate in 5.',
+        voTagged:'He knows exactly what\'s about to go down. Forced mate in 5.',
+        optVis:'Eval bar snaps from -9.4 straight to "-M5". Keep tape clip tight & transformative (fast cuts, no long raw footage).',
+        aiVis:['vignette','zoom_punch','custom_plugin','crossfade'],
+        optSfx:'Low heartbeat pulse builds softly under the tape.',
+        aiSfx:['heartbeat','heartbeat_cinematic_6s.mp3 (dur:3.0s)'],
+        abc:[
+          {v:'A',t:'Inaccuracy ?! on Tony + "-M5" eval lock'},
+          {v:'B',t:'Split out a tiny silent "Brilliant !!" badge on the tape reveal itself'},
+          {v:'C',t:'Keep tape fast (<8s total) for Fair Use & pace'}
+        ],
+        assets:[ast('inaccuracy.png'), ast('tony.png')]
+      },
+      {
+        id:'S14', time:'3:22-3:30', kind:'beat', speaker:'Steve Rogers', badge:'Blunder ??', evalTxt:'-M3',
+        quote:'"No, Tony."',
+        voPlain:'[NO VO — Son meme / bruh moment visual gag]',
+        voTagged:'[NO VO — 1s Son meme visual gag + quick SFX]',
+        optVis:'Hold Steve grabbing Tony\'s arm -> slam quick Son meme ("bruh moment") overlay + Blunder ?? corner badge. Zero VO so the meme carries it!',
+        aiVis:['jolt_x','flash','custom_plugin','cut'],
+        optSfx:'Quick record scratch / bruh vine hit — cut dead right into #15.',
+        aiSfx:['record_scratch','record_scratch.mp3 (dur:0.55s)'],
+        abc:[
+          {v:'A',t:'Son meme (bruh moment) + Blunder ?? corner coin, zero VO [LOCKED]'},
+          {v:'B',t:'Add subtle slow-mo micro freeze (0.6s) on shoulder grab'},
+          {v:'C',t:'Keep audio crisp movie dialogue -> meme hit'}
+        ],
+        assets:[ast('blunder.png'), ast('steve.png')]
+      },
+      {
+        id:'S15', time:'3:30-3:41', kind:'beat', speaker:'Tony Stark', badge:'Mistake ?', evalTxt:'-M2',
+        quote:'"Did you know?"',
+        voPlain:'A risky check, leaves you wide open.',
+        voTagged:'[quietly] A risky check... leaves you wide open.',
+        optVis:'Hold Steve\'s eyes 1.0s BEFORE card slams. Eval drops to -M2.',
+        aiVis:['dim_bg','custom_plugin','zoom_punch'],
+        optSfx:'Cut music DEAD for 0.25s right before card slam.',
+        aiSfx:['whoosh_deep','Whoosh Deep Short.wav (dur:0.4s)'],
+        abc:[
+          {v:'A',t:'"A risky check, leaves you wide open." [LOCKED — "but" removed]'},
+          {v:'B',t:'Keep slight dark vignette tightening around Steve'},
+          {v:'C',t:'Skip music completely until #18 slam'}
+        ],
+        assets:[ast('mistake.png'), ast('tony.png')]
+      },
+      {
+        id:'S16', time:'3:41-3:55', kind:'beat', speaker:'Steve Rogers', badge:'Blunder ??', evalTxt:'-M1',
+        quote:'"I didn\'t know it was him."',
+        voPlain:'Bro, you literally watched a computer screen tell you Hydra killed his dad two years ago. Lying to his face right now is a historic throw.',
+        voTagged:'Bro, you literally watched a computer screen tell you Hydra killed his dad two years ago. Lying to his face right now is a historic throw.',
+        optVis:'Dry snap-zoom (100% -> 118%, no wobble). Flash clean 1s corner factual receipt tag: "2014" (Zola screen).',
+        aiVis:['zoom_punch','pill','custom_plugin'],
+        optSfx:'Crisp shutter click on "2014" receipt tag + low blunder hit.',
+        aiSfx:['shutter','camera-shutter-fast.wav (dur:0.25s)','meme','error_tone.mp3 (dur:0.4s)'],
+        abc:[
+          {v:'A',t:'Blunder ?? (keeps Jynxzi ??? rare as 1-time gag on #5) [DEFAULT]'},
+          {v:'B',t:'2nd Jynxzi ??? badge (if you want the double meme hit)'},
+          {v:'C',t:'Include tiny 0.5s Winter Soldier Zola screen flash (optional)'}
+        ],
+        assets:[ast('blunder.png'), ast('steve.png')]
+      },
+      {
+        id:'S17', time:'3:55-4:06', kind:'beat', speaker:'Tony Stark', badge:'Forced →', evalTxt:'-M1',
+        quote:'"Don\'t bullshit me, Rogers! Did you know?"',
+        voPlain:'Declining the Excuse gambit and delivering another check is the only move left.',
+        voTagged:'Declining the Excuse gambit and delivering another check is the only move left.',
+        optVis:'Sharp quick card slam. Short tension build into final #18.',
+        aiVis:['custom_plugin','zoom_punch'],
+        optSfx:'Short tight dark riser leading straight into 0.3s dead silence.',
+        aiSfx:['riser','sharp-riser-327342.mp3 (dur:1.0s)'],
+        abc:[
+          {v:'A',t:'Forced → card ("Declining the Excuse gambit...") [LOCKED]'},
+          {v:'B',t:'Subtle red glow rim on far-left eval bar (-M1)'},
+          {v:'C',t:'Let movie line ring loud before cutting music'}
+        ],
+        assets:[ast('forced.png'), ast('tony.png')]
+      },
+      {
+        id:'S18', time:'4:06-4:22', kind:'hook', speaker:'Steve Rogers', badge:'PURE EVIL !!!', evalTxt:'0-1',
+        quote:'"Yes."',
+        voPlain:'Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma.',
+        voTagged:'[deadpan] Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma.',
+        optVis:'0.3s dead silence after "Yes." -> slam pure_evil.png + cleaned evil_levy_laser.png zap (1.2s) -> eval slams to 0-1. (No "So was I" — cut straight to Game Review!)',
+        aiVis:['shake','red_vig','invert_flash','chroma_split','glitchSlices','dipRed'],
+        optSfx:'0.3s freeze silence -> heavy trailer boom + glitch laser zap.',
+        aiSfx:['slow_mo','stop time.wav (dur:0.65s)','boom','Epic Cinematic Trailer Impact - 01.wav (dur:1.6s)','glitch','CINEMATIC GLITCH (1).wav (dur:0.45s)'],
+        abc:[
+          {v:'A',t:'Full Evil Levy laser zap (1.2s) -> hard cut to Game Review'},
+          {v:'B',t:'Hold Tony\'s shocked eyes 0.8s right after laser before outro'},
+          {v:'C',t:'Keep music DEAD until Game Review chord drops'}
+        ],
+        assets:[ast('pure_evil.png'), ast('evil_levy_laser.png'), ast('steve.png')]
+      },
+      {
+        id:'OUT', time:'4:22-4:36', kind:'outro', speaker:'Evil Levy (Coach)', badge:'GAME REVIEW', evalTxt:'0-1',
+        quote:'Game Review Elo Outro (cut <=3s after final stat!)',
+        voPlain:'One regular guy beat three superheroes without throwing a single punch.',
+        voTagged:'[flatly] One regular guy beat three superheroes without throwing a single punch.',
+        optVis:'Chess.com Game Review layout: Evil Levy coach bubble + portraits. Zemo 98.2% (2950, Won from Spectator seat) | Tony 64.8% (1320, Tilted in 4s) | Steve 41.3% (680, Worst apology in MCU history) | Bucky 52.0% (910, Just showed up). Cut <=3s after final card!',
+        aiVis:['cinema_dark','custom_plugin','fade'],
+        optSfx:'Clean sub-drop when card lands. Zero 18s symbol lecture!',
+        aiSfx:['thud','Cinematic Sub Drop - 01.wav (dur:1.0s)'],
+        abc:[
+          {v:'A',t:'All 4 portraits + accuracy % + short one-liner + Evil Levy bubble'},
+          {v:'B',t:'Only top 3 (Zemo / Tony / Steve) for bigger phone readability'},
+          {v:'C',t:'Swap final beat to "one bozo beat three superheroes" for callback'}
+        ],
+        assets:[ast('evil_levy_laser.png'), ast('zemo.png'), ast('tony.png'), ast('steve.png'), ast('bucky.png')]
+      }
+    ]
+  },
+  {
+    id: 'short1',
+    tab: 'Short 1 (9:16)',
+    title: 'Short 1 — The One-Word Trap (Ends With Main Intro)',
+    aspect: '9:16 (1080x1920)',
+    runtime: '~35–42s (DRAFT)',
+    status: 'Draft — tweak after Main Video export',
+    evalLock: 'Native 9:16 stacked layout (Face/Focus top, Card bottom)',
+    note: 'Funnel tactic: puts the main video\'s 2-card hook payoff at the LAST 5 seconds as a punchy cliff-payoff + 1s "Full breakdown on YouTube" tag (no watermark, post to YT Shorts + TikTok + Reels).',
+    sources: [{ label: 'Slices S14–S18 + Hook from Main Video', href: '#main' }],
+    music: SHARED_MUSIC,
+    sfx: SHARED_SFX,
+    shots: [
+      { id:'SH1-1', time:'0:00-0:07', kind:'beat', speaker:'Steve Rogers', badge:'Blunder ??', evalTxt:'-M3',
+        quote:'"No, Tony." -> Son meme',
+        voPlain:'[NO VO — Son meme cold open]',
+        voTagged:'[NO VO — instant visual hook]',
+        optVis:'Start straight on Steve grabbing Tony\'s arm -> Son meme + Blunder ?? corner coin. Safe UI checked!',
+        aiVis:['jolt_x','flash','custom_plugin'],
+        optSfx:'Record scratch cold open.',
+        aiSfx:['record_scratch','record_scratch.mp3 (dur:0.55s)'],
+        abc:[{v:'A',t:'Open straight on Son meme (0s stop-scroll)'},{v:'B',t:'Open on tape flash then Son meme'},{v:'C',t:'Add 1s white hook caption: "How to end the Avengers"'}],
+        assets:[ast('blunder.png'), ast('steve.png')] },
+      { id:'SH1-2', time:'0:07-0:15', kind:'beat', speaker:'Tony Stark', badge:'Mistake ?', evalTxt:'-M2',
+        quote:'"Did you know?"',
+        voPlain:'A risky check, leaves you wide open.',
+        voTagged:'A risky check... leaves you wide open.',
+        optVis:'Top half: Tony/Steve Face-tracked. Bottom half: big crisp Mistake ? card.',
+        aiVis:['dim_bg','custom_plugin','zoom_punch'],
+        optSfx:'0.25s silence drop before card.',
+        aiSfx:['whoosh_deep','Whoosh Deep Short.wav (dur:0.4s)'],
+        abc:[{v:'A',t:'Keep tight dead-air trim'},{v:'B',t:'Slightly bigger Steve zoom'},{v:'C',t:'Keep eval bar vertical left edge'}],
+        assets:[ast('mistake.png'), ast('tony.png')] },
+      { id:'SH1-3', time:'0:15-0:26', kind:'beat', speaker:'Steve Rogers', badge:'Blunder ??', evalTxt:'-M1',
+        quote:'"I didn\'t know it was him."',
+        voPlain:'Bro, you literally watched a computer screen tell you Hydra killed his dad two years ago. Lying to his face right now is a historic throw.',
+        voTagged:'Bro, you literally watched a computer screen tell you Hydra killed his dad two years ago. Lying to his face right now is a historic throw.',
+        optVis:'Dry snap-zoom + "2014" corner pill.',
+        aiVis:['zoom_punch','pill','custom_plugin'],
+        optSfx:'Shutter pop + error tone.',
+        aiSfx:['shutter','camera-shutter-fast.wav (dur:0.25s)','meme','error_tone.mp3 (dur:0.4s)'],
+        abc:[{v:'A',t:'Blunder ?? [DEFAULT]'},{v:'B',t:'Jynxzi ??? alt for Short test'},{v:'C',t:'Trim silence tight between sentences'}],
+        assets:[ast('blunder.png'), ast('steve.png')] },
+      { id:'SH1-4', time:'0:26-0:36', kind:'hook', speaker:'Steve Rogers', badge:'PURE EVIL !!!', evalTxt:'0-1',
+        quote:'"Don\'t bullshit me... Did you know?" -> "Yes." (Main Intro Finale!)',
+        voPlain:'Declining the Excuse gambit and delivering another check is the only move left. ... Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma.',
+        voTagged:'Declining the Excuse gambit and delivering another check is the only move left. ... Your opponent can never emotionally recover from that move, it\'ll probably cause generational trauma.',
+        optVis:'Reuses the EXACT Main Video intro payoff right at the end -> Evil Levy laser zap (1.2s)!',
+        aiVis:['shake','red_vig','invert_flash','chroma_split','glitchSlices'],
+        optSfx:'Riser -> 0.3s dead silence -> boom + laser zap.',
+        aiSfx:['riser','sharp-riser-327342.mp3 (dur:0.9s)','boom','Epic Cinematic Trailer Impact - 01.wav (dur:1.4s)','glitch','CINEMATIC GLITCH (1).wav (dur:0.45s)'],
+        abc:[{v:'A',t:'Keep full main intro as final climax'},{v:'B',t:'Cut "Declining..." slightly tighter for <35s runtime'},{v:'C',t:'1s soft outro text: "Full Civil War analysis on YT"'}],
+        assets:[ast('forced.png'), ast('pure_evil.png'), ast('evil_levy_laser.png')] },
+      { id:'SH1-5', time:'0:36-0:38', kind:'outro', speaker:'End Tag', badge:'CTA', evalTxt:'0-1',
+        quote:'1s clean YT funnel tag',
+        voPlain:'[NO VO — 1s bottom text only]',
+        voTagged:'[NO VO — clean tag, link Related Video on YT Shorts]',
+        optVis:'Clean 1.5s text pill: "Full breakdown on YouTube -> @ChannelName". No begging!',
+        aiVis:['pill','fade'],
+        optSfx:'Subtle soft tail fade.',
+        aiSfx:['(none)'],
+        abc:[{v:'A',t:'"Full breakdown on YouTube" + YT Related Video link'},{v:'B',t:'Show quick 0.8s Zemo 98.2% flash card'},{v:'C',t:'Cut immediately on zap ring-out'}],
+        assets:[ast('zemo.png')] }
+    ]
+  },
+  {
+    id: 'short2',
+    tab: 'Short 2 (9:16)',
+    title: 'Short 2 — Jynxzi Shield Fail + NPC Trivia',
+    aspect: '9:16 (1080x1920)',
+    runtime: '~30–36s (DRAFT)',
+    status: 'Draft — tweak after Main Video export',
+    evalLock: 'Native 9:16 comedy clip (self-contained payoff)',
+    note: 'Pure comedy Short — zero cliffhanger! Leads straight with the shield throw failing so viewers stay instantly.',
+    sources: [{ label: 'Slices S05–S08 from Main Video', href: '#main' }],
+    music: SHARED_MUSIC,
+    sfx: SHARED_SFX,
+    shots: [
+      { id:'SH2-1', time:'0:00-0:09', kind:'beat', speaker:'Steve Rogers', badge:'Jynxzi ???', evalTxt:'-4.4',
+        quote:'[Shield bounces off UR-100 glass]',
+        voPlain:'He threw a frisbee at nuclear-blast glass. What is bro cooking?',
+        voTagged:'[flatly] He threw a frisbee at nuclear-blast glass. ... What is bro cooking?',
+        optVis:'OPEN straight on the shield bounce + Jynxzi sticker coin. Zero slow intro!',
+        aiVis:['jolt_x','shake','zoom_punch','custom_plugin','flash'],
+        optSfx:'Shield clang -> record scratch -> sub thud.',
+        aiSfx:['record_scratch','record_scratch.mp3 (dur:0.6s)','thud','Cinematic Sub Drop - 01.wav (dur:0.6s)'],
+        abc:[{v:'A',t:'Shield clang at 0:00.2s (strongest hook)'},{v:'B',t:'Tiny top text: "Captain America plays chess"'},{v:'C',t:'Red rim circle behind jynxzi.png'}],
+        assets:[ast('jynxzi.png'), ast('steve.png')] },
+      { id:'SH2-2', time:'0:09-0:18', kind:'beat', speaker:'Zemo', badge:'Mistake ?', evalTxt:'-4.6',
+        quote:'"UR-100 rockets..."',
+        voPlain:'Dropping trivia to the viewers makes you look like an NPC.',
+        voTagged:'Dropping trivia to the viewers makes you look like an NPC.',
+        optVis:'Tight crop on Zemo talking through glass + crisp Mistake ? card below.',
+        aiVis:['custom_plugin','cut'],
+        optSfx:'Error tone pop.',
+        aiSfx:['meme','error_tone.mp3 (dur:0.35s)'],
+        abc:[{v:'A',t:'Clean NPC joke card'},{v:'B',t:'Grey subtle "NPC" pill flash'},{v:'C',t:'Trim breath pauses'}],
+        assets:[ast('mistake.png'), ast('zemo.png')] },
+      { id:'SH2-3', time:'0:18-0:27', kind:'beat', speaker:'Tony Stark', badge:'Great !', evalTxt:'-4.3',
+        quote:'"I\'m betting I could beat that."',
+        voPlain:'Flexing on your opponent when you can back it up is elite aura farming, just hope he doesn\'t have a laptop.',
+        voTagged:'Flexing on your opponent when you can back it up is elite aura farming... just hope he doesn\'t have a laptop.',
+        optVis:'Clean snap-zoom on Tony + Great ! card.',
+        aiVis:['zoom_punch','custom_plugin'],
+        optSfx:'Fast whip whoosh.',
+        aiSfx:['whoosh','WHIP WHOOSH FAST 01.mp3 (dur:0.35s)'],
+        abc:[{v:'A',t:'Laptop punchline [DEFAULT]'},{v:'B',t:'"cutscene plays" alt'},{v:'C',t:'Add 1s laptop icon gag'}],
+        assets:[ast('great.png'), ast('tony.png')] },
+      { id:'SH2-4', time:'0:27-0:33', kind:'outro', speaker:'Zemo', badge:'Good ✓', evalTxt:'-5.2',
+        quote:'"Oh, I\'m sure you could, Mr. Stark..." -> End tag',
+        voPlain:'Agreeing with your opponent shows you\'re confident despite knowing his strength.',
+        voTagged:'Agreeing with your opponent shows you\'re confident despite knowing his strength.',
+        optVis:'Tiny 1s "Full breakdown on YouTube" pill over last frame.',
+        aiVis:['custom_plugin','pill','fade'],
+        optSfx:'Soft tick + clean fade.',
+        aiSfx:['tick','camera-shutter-fast.wav (dur:0.2s)'],
+        abc:[{v:'A',t:'Complete beat + 1s YT pill'},{v:'B',t:'Cut right after "strength." for sharp loop'},{v:'C',t:'Loop back to shield throw'}],
+        assets:[ast('good.png'), ast('zemo.png')] }
+    ]
+  },
+  {
+    id: 'short3',
+    tab: 'Short 3 (9:16)',
+    title: 'Short 3 — Zemo Premoved Everything (Spectator Gag)',
+    aspect: '9:16 (1080x1920)',
+    runtime: '~36–44s (DRAFT)',
+    status: 'Draft — tweak after Main Video export',
+    evalLock: 'Native 9:16 villain IQ edit + Game Review tease',
+    note: 'Shows off Zemo\'s whole masterplan + Spectator UI gag + 98.2% Game Review card.',
+    sources: [{ label: 'Slices S02, S04, S12, OUT from Main Video', href: '#main' }],
+    music: SHARED_MUSIC,
+    sfx: SHARED_SFX,
+    shots: [
+      { id:'SH3-1', time:'0:00-0:10', kind:'beat', speaker:'Zemo', badge:'Tricky !?', evalTxt:'-2.8',
+        quote:'"If it\'s any comfort, they died in their sleep."',
+        voPlain:'Risky aura farm gamble, could backfire when you need them later.',
+        voTagged:'Risky aura farm gamble... could backfire when you need them later.',
+        optVis:'Fast dead-pods reveal + eval dropping straight to -2.8.',
+        aiVis:['zoom_punch','custom_plugin','dim_bg'],
+        optSfx:'Sub drop hit.',
+        aiSfx:['thud','Cinematic Sub Drop - 01.wav (dur:1.0s)'],
+        abc:[{v:'A',t:'Tricky !? [DEFAULT]'},{v:'B',t:'Brilliant !! alt'},{v:'C',t:'Quick top caption: "He beat 3 Avengers with 0 powers"'}],
+        assets:[ast('tricky.png'), ast('zemo.png')] },
+      { id:'SH3-2', time:'0:10-0:19', kind:'beat', speaker:'Zemo', badge:'Great !', evalTxt:'-4.2',
+        quote:'"I\'m grateful to them, though. They brought you here."',
+        voPlain:'Sacrificing your pawns to bait out the opponent\'s pieces, potential chance to win a lot of material.',
+        voTagged:'Sacrificing your pawns to bait out the opponent\'s pieces... potential chance to win a lot of material.',
+        optVis:'Skip Bucky "What the hell?" completely -> jump straight to bait payoff! Corner tag: "Berlin receipt".',
+        aiVis:['custom_plugin','pill','whipLeft'],
+        optSfx:'Camera shutter + swipe.',
+        aiSfx:['shutter','camera-shutter-fast.wav (dur:0.25s)','whoosh','WHIP WHOOSH FAST 01.mp3 (dur:0.35s)'],
+        abc:[{v:'A',t:'Skip straight from S02 -> S04 (zero dead air)'},{v:'B',t:'Include 0.8s pod glance'},{v:'C',t:'Remove corner tag for cleaner phone screen'}],
+        assets:[ast('great.png'), ast('zemo.png')] },
+      { id:'SH3-3', time:'0:19-0:33', kind:'beat', speaker:'Zemo', badge:'Brilliant !!', evalTxt:'-9.4',
+        quote:'"An empire which crumbles from within? That\'s dead. Forever."',
+        voPlain:'Premoved the whole game to get them to turn on each other and somehow didn\'t blunder. Hikaru would be proud.',
+        voTagged:'Premoved the whole game to get them to turn on each other and somehow didn\'t blunder. ... Hikaru would be proud.',
+        optVis:'Big Show Line pill + Zemo slides cleanly into SPECTATOR chip.',
+        aiVis:['custom_plugin','pill','zoom_punch','slideL'],
+        optSfx:'Riser -> boom -> slide whoosh.',
+        aiSfx:['riser','sharp-riser-327342.mp3 (dur:1.0s)','boom','Cinematic Sub Drop - 01.wav (dur:1.1s)'],
+        abc:[{v:'A',t:'Full Spectator UI slide gag'},{v:'B',t:'Add 0.6s tape tease cut'},{v:'C',t:'Optional manual 1s "BRILLIAAAANT!" drop'}],
+        assets:[ast('brilliant.png'), ast('zemo.png'), ast('tony.png')] },
+      { id:'SH3-4', time:'0:33-0:40', kind:'outro', speaker:'Evil Levy (Coach)', badge:'GAME REVIEW', evalTxt:'0-1',
+        quote:'Zemo 98.2% (2950) — Won from Spectator seat',
+        voPlain:'One regular guy beat three superheroes without throwing a single punch.',
+        voTagged:'[flatly] One regular guy beat three superheroes without throwing a single punch.',
+        optVis:'Stack Game Review card clean for phone + 1s "Full breakdown on YouTube" pill.',
+        aiVis:['cinema_dark','custom_plugin','fade'],
+        optSfx:'Clean sub drop tail.',
+        aiSfx:['thud','Cinematic Sub Drop - 01.wav (dur:1.0s)'],
+        abc:[{v:'A',t:'Zemo 98.2% + Evil Levy coach bubble'},{v:'B',t:'Show Tony 64.8% & Steve 41.3% underneath'},{v:'C',t:'Cut <=2s after final stat'}],
+        assets:[ast('evil_levy_laser.png'), ast('zemo.png')] }
+    ]
+  }
+];
+
+/* ================== STATE & STORAGE ================== */
+let plans = JSON.parse(JSON.stringify(INITIAL_PLANS));
+let prefs = { tab:'main', layout:'grid', theme:'obsidian', voMode:'plain', railOpen:true, railTab:'script' };
+let historyArr = [];
+
+try {
+  const sp = JSON.parse(localStorage.getItem(LS_PREF) || 'null');
+  if (sp) prefs = Object.assign(prefs, sp);
+  const st = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+  if (st && Array.isArray(st.plans) && st.plans.length) plans = st.plans;
+  if (st && Array.isArray(st.history)) historyArr = st.history;
+} catch {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const savePrefs = () => { try { localStorage.setItem(LS_PREF, JSON.stringify(prefs)); } catch {} };
+const saveAll = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ plans, history: historyArr.slice(0, 20) })); } catch {} };
+
+let _tt = 0;
+function toast(msg){
+  const el = $('toastEl'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('on'), 2200);
+}
+function copyTxt(txt, msg){
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast(msg || 'Copied!')).catch(() => toast('Clipboard blocked', true));
+  else toast('Clipboard blocked');
+}
+
+const curPlan = () => plans.find(p => p.id === prefs.tab) || plans[0];
+const voOf = s => prefs.voMode === 'tagged' ? (s.voTagged || s.voPlain) : s.voPlain;
+const badgeHtml = b => '<span class="badge-mv" style="' + (BADGE_STYLE[b] || 'background:#333;color:#fff') + '">' + esc(b) + '</span>';
+const rightsCls = r => r.includes('FREE') ? 'rights-free' : r.includes('CREDIT') ? 'rights-credit' : r.includes('REV') ? 'rights-rev' : 'rights-ban';
+const abcCls = v => v === 'A' ? 'abc-a' : v === 'B' ? 'abc-b' : 'abc-c';
+const shotCopyTxt = s => s.id + ' [' + s.time + '] ' + s.speaker + ' — ' + s.badge + (s.evalTxt && s.evalTxt !== '--' ? ' (' + s.evalTxt + ')' : '') + '\nQuote: ' + s.quote + '\nVO: ' + voOf(s);
+const fullScriptTxt = p => p.title + '\n' + p.aspect + ' | ' + p.runtime + ' | ' + p.evalLock + '\n\n' + p.shots.map(s => shotCopyTxt(s)).join('\n\n');
+
+function assetLinksHtml(arr){
+  return (arr || []).map(a => '<a class="pill cyan" href="' + esc(a.href) + '" target="_blank">' + esc(a.label) + '</a>').join(' ');
+}
+function abcHtml(arr){
+  return '<div class="abc-list">' + (arr || []).map(x => '<div class="abc-row"><span class="abc-tag ' + abcCls(x.v) + '">' + esc(x.v) + '</span><span>' + esc(x.t) + '</span></div>').join('') + '</div>';
+}
+function editCellHtml(optTxt, aiArr){
+  return '<div class="edit-block">'
+    + '<div class="edit-opt"><div class="elbl">Your Optional Edits</div><div>' + esc(optTxt) + '</div></div>'
+    + '<details class="ai-ed"><summary>&#9656; AI Edits (Studio IDs)</summary><div class="ai-pills">'
+    + (aiArr || []).map(x => '<span class="pill muted">' + esc(x) + '</span>').join('')
+    + '</div></details></div>';
+}
+
+/* ================== RENDERERS ================== */
+function renderTopAndMeta(){
+  document.documentElement.dataset.theme = prefs.theme;
+  $('selTheme').value = prefs.theme;
+  $('selLayout').value = prefs.layout;
+  $('btnVoMode').textContent = prefs.voMode === 'tagged' ? 'VO: Tagged' : 'VO: Plain';
+  $('btnVoMode').classList.toggle('on', prefs.voMode === 'tagged');
+  $('btnRail').classList.toggle('on', prefs.railOpen);
+  $('railEl').classList.toggle('hide', !prefs.railOpen);
+
+  $('planTabs').innerHTML = plans.map(p => '<button class="ptab ' + (p.id === prefs.tab ? 'on' : '') + '" data-pt="' + esc(p.id) + '">' + esc(p.tab) + '</button>').join('');
+  $('planTabs').querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { prefs.tab = b.dataset.pt; savePrefs(); render(); });
+
+  const p = curPlan();
+  $('metaStrip').innerHTML =
+    '<div><b style="font-size:13.5px">' + esc(p.title) + '</b><div style="font-size:11px;color:var(--mut);margin-top:2px">' + esc(p.note || '') + '</div></div>'
+    + '<div class="meta-pills">'
+    + '<span class="pill gold">' + esc(p.aspect) + '</span>'
+    + '<span class="pill grn">' + esc(p.runtime) + '</span>'
+    + '<span class="pill pur">' + esc(p.status) + '</span>'
+    + '<span class="pill">' + esc(p.evalLock) + '</span>'
+    + (p.sources || []).map(s => '<a class="pill cyan" href="' + esc(s.href) + '" target="_blank">' + esc(s.label) + '</a>').join('')
+    + '</div>';
+}
+
+function renderPlan(){
+  const p = curPlan(), box = $('planScroll');
+  if (prefs.layout === 'grid') {
+    const rows = p.shots.map(s =>
+      '<tr class="' + esc(s.kind || '') + '">'
+      + '<td><div style="display:flex;justify-content:space-between;align-items:center;gap:4px"><b>' + esc(s.id) + '</b><button class="xs" data-cp="' + esc(s.id) + '">Copy</button></div><div class="tc" style="margin-top:3px">' + esc(s.time) + '</div><div style="font-size:10.5px;color:var(--mut);margin-top:2px">' + esc(s.speaker) + '</div><div style="margin-top:4px">' + badgeHtml(s.badge) + '</div><div class="pill muted" style="margin-top:4px">Eval: ' + esc(s.evalTxt) + '</div></td>'
+      + '<td><div style="font-size:10.5px;color:var(--mut);margin-bottom:4px">' + esc(s.quote) + '</div><div class="vo-txt">' + esc(voOf(s)) + '</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">' + assetLinksHtml(s.assets) + '</div></td>'
+      + '<td>' + editCellHtml(s.optVis, s.aiVis) + '</td>'
+      + '<td>' + editCellHtml(s.optSfx, s.aiSfx) + '</td>'
+      + '<td>' + abcHtml(s.abc) + '</td></tr>'
+    ).join('');
+    box.innerHTML = '<table class="grid"><thead><tr><th style="width:140px">Shot / Time</th><th style="width:28%">Line / VO / Assets</th><th style="width:22%">Visual / Move / FX</th><th style="width:19%">SFX / Audio</th><th>A / B / C Variants</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  } else if (prefs.layout === 'cards') {
+    box.innerHTML = '<div class="cards">' + p.shots.map(s =>
+      '<article class="bcard ' + esc(s.kind || '') + '">'
+      + '<div class="bcard-hdr"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>' + esc(s.id) + '</b><span class="tc">' + esc(s.time) + '</span>' + badgeHtml(s.badge) + '<span class="pill muted">' + esc(s.evalTxt) + '</span></div><button class="xs" data-cp="' + esc(s.id) + '">Copy</button></div>'
+      + '<div style="font-size:11px;color:var(--mut)">' + esc(s.speaker) + ' — ' + esc(s.quote) + '</div>'
+      + '<div class="vo-txt">' + esc(voOf(s)) + '</div>'
+      + editCellHtml(s.optVis, s.aiVis)
+      + editCellHtml(s.optSfx, s.aiSfx)
+      + abcHtml(s.abc)
+      + '<div style="display:flex;flex-wrap:wrap;gap:4px">' + assetLinksHtml(s.assets) + '</div></article>'
+    ).join('') + '</div>';
+  } else if (prefs.layout === 'compact') {
+    box.innerHTML = '<div class="compact-list">' + p.shots.map(s =>
+      '<div class="crow"><span class="tc">' + esc(s.id) + '<br>' + esc(s.time) + '</span><div>' + badgeHtml(s.badge) + '<div class="pill muted" style="margin-top:3px">' + esc(s.evalTxt) + '</div></div><div><span style="color:var(--mut);font-size:11px">' + esc(s.quote) + '</span><div class="vo-txt" style="margin-top:2px">' + esc(voOf(s)) + '</div></div><button class="xs" data-cp="' + esc(s.id) + '">Copy</button></div>'
+    ).join('') + '</div>';
+  } else {
+    box.innerHTML = '<div class="split-list">' + p.shots.map(s =>
+      '<div class="srow">'
+      + '<div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>' + esc(s.id) + '</b><span class="tc">' + esc(s.time) + '</span>' + badgeHtml(s.badge) + '</div><button class="xs" data-cp="' + esc(s.id) + '">Copy</button></div><div style="font-size:11px;color:var(--mut)">' + esc(s.speaker) + ' — ' + esc(s.quote) + '</div><div class="vo-txt">' + esc(voOf(s)) + '</div><div style="display:flex;flex-wrap:wrap;gap:4px">' + assetLinksHtml(s.assets) + '</div></div>'
+      + '<div style="display:flex;flex-direction:column;gap:6px">' + editCellHtml(s.optVis, s.aiVis) + editCellHtml(s.optSfx, s.aiSfx) + abcHtml(s.abc) + '</div></div>'
+    ).join('') + '</div>';
+  }
+
+  box.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => {
+    const s = p.shots.find(x => x.id === b.dataset.cp);
+    if (s) copyTxt(shotCopyTxt(s), 'Copied ' + s.id + '!');
+  });
+}
+
+function renderRail(){
+  const p = curPlan(), rb = $('railBody');
+  document.querySelectorAll('.rtab').forEach(b => b.classList.toggle('on', b.dataset.rt === prefs.railTab));
+  if (prefs.railTab === 'script') {
+    rb.innerHTML = p.shots.map(s =>
+      '<div class="rcard"><div class="rcard-hdr"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><b>' + esc(s.id) + '</b><span class="tc">' + esc(s.time) + '</span>' + badgeHtml(s.badge) + '</div><button class="xs" data-rcp="' + esc(s.id) + '">Copy</button></div><div style="font-size:10.5px;color:var(--mut)">' + esc(s.quote) + '</div><div class="vo-txt">' + esc(voOf(s)) + '</div></div>'
+    ).join('');
+    rb.querySelectorAll('[data-rcp]').forEach(b => b.onclick = () => {
+      const s = p.shots.find(x => x.id === b.dataset.rcp);
+      if (s) copyTxt(shotCopyTxt(s), 'Copied ' + s.id + '!');
+    });
+  } else if (prefs.railTab === 'music') {
+    rb.innerHTML = (p.music || []).map(m =>
+      '<div class="rcard"><div class="rcard-hdr"><b>' + esc(m.name) + '</b><span class="badge-mv ' + rightsCls(m.rights) + '">' + esc(m.rights) + '</span></div><div style="font-size:11.5px;color:var(--mut);line-height:1.4">' + esc(m.note) + '</div>' + (m.link && m.link !== '#' ? '<a href="' + esc(m.link) + '" target="_blank" style="font-size:11px">Open Source &rarr;</a>' : '') + '</div>'
+    ).join('');
+  } else {
+    rb.innerHTML = (p.sfx || []).map(x =>
+      '<div class="rcard"><div class="rcard-hdr"><span class="pill org">' + esc(x.slot) + '</span><span class="pill muted">dur ' + esc(x.dur) + '</span></div><div style="font-family:ui-monospace,Consolas,monospace;font-size:11px">' + esc(x.file) + '</div><div style="font-size:11px;color:var(--mut);line-height:1.38">' + esc(x.note) + '</div></div>'
+    ).join('');
+  }
+}
+
+function render(){ renderTopAndMeta(); renderPlan(); renderRail(); }
+
+function renderHistoryModal(){
+  const list = $('histList');
+  list.innerHTML = historyArr.length ? historyArr.map((h, i) =>
+    '<div class="rcard"><div class="rcard-hdr"><b>' + esc(h.label) + '</b><span class="pill muted">' + esc(h.at) + '</span></div>'
+    + '<div style="display:flex;gap:6px"><button class="xs acc" data-hr="' + i + '">Restore</button><button class="xs" data-hd="' + i + '">Delete</button></div></div>'
+  ).join('') : '<div style="color:var(--mut)">No snapshots saved yet.</div>';
+  list.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => {
+    const h = historyArr[+b.dataset.hr]; if (!h) return;
+    plans = JSON.parse(JSON.stringify(h.plans)); saveAll(); $('histModal').classList.remove('on'); render(); toast('Restored snapshot!');
+  });
+  list.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => {
+    historyArr.splice(+b.dataset.hd, 1); saveAll(); renderHistoryModal();
+  });
+}
+
+/* ================== CONTROLS ================== */
+$('selLayout').onchange = e => { prefs.layout = e.target.value; savePrefs(); renderPlan(); };
+$('selTheme').onchange = e => { prefs.theme = e.target.value; savePrefs(); renderTopAndMeta(); };
+$('btnVoMode').onclick = () => { prefs.voMode = prefs.voMode === 'plain' ? 'tagged' : 'plain'; savePrefs(); render(); };
+$('btnRail').onclick = () => { prefs.railOpen = !prefs.railOpen; savePrefs(); renderTopAndMeta(); };
+$('btnCopyAll').onclick = () => copyTxt(fullScriptTxt(curPlan()), 'Copied full script for ' + curPlan().tab + '!');
+document.querySelectorAll('.rtab').forEach(b => b.onclick = () => { prefs.railTab = b.dataset.rt; savePrefs(); renderRail(); });
+
+$('btnHist').onclick = () => { renderHistoryModal(); $('histModal').classList.add('on'); };
+$('btnHistClose').onclick = () => $('histModal').classList.remove('on');
+$('btnSaveSnap').onclick = () => {
+  historyArr.unshift({ label: 'Snapshot (' + plans.length + ' tabs)', at: new Date().toLocaleString(), plans: JSON.parse(JSON.stringify(plans)) });
+  if (historyArr.length > 20) historyArr.length = 20;
+  saveAll(); renderHistoryModal(); toast('Snapshot saved!');
+};
+$('btnClearHist').onclick = () => { historyArr = []; saveAll(); renderHistoryModal(); toast('History cleared.'); };
+
+$('btnBackup').onclick = () => {
+  const blob = new Blob([JSON.stringify({ plans, history: historyArr }, null, 2)], { type:'application/json' });
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = 'Video1_DirectorPlan_Backup.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 3000);
+  toast('Downloaded JSON backup!');
+};
+$('btnLoadJson').onclick = () => $('jsonFileInp').click();
+$('jsonFileInp').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.plans)) plans = d.plans;
+    if (Array.isArray(d.history)) historyArr = d.history;
+    saveAll(); render(); toast('Loaded JSON backup!');
+  } catch (err) { toast('Invalid JSON: ' + err.message); }
+};
+
+/* ================== CONSOLE PUSH/UPDATE API ================== */
+window.DIRECTOR_PLAN = {
+  get(){ return plans; },
+  push(data){
+    if (!data || !data.id) return console.warn('DIRECTOR_PLAN.push needs {id, tab, shots[]...}');
+    historyArr.unshift({ label:'Auto-backup before push ' + data.id, at:new Date().toLocaleString(), plans:JSON.parse(JSON.stringify(plans)) });
+    if (historyArr.length > 20) historyArr.length = 20;
+    const idx = plans.findIndex(p => p.id === data.id);
+    if (idx >= 0) plans[idx] = data; else plans.push(data);
+    prefs.tab = data.id; savePrefs(); saveAll(); render();
+    console.log('DIRECTOR_PLAN pushed:', data.id);
+  },
+  update(data){
+    if (!data || !data.id) return console.warn('DIRECTOR_PLAN.update needs {id, ...}');
+    const idx = plans.findIndex(p => p.id === data.id);
+    if (idx < 0) return this.push(data);
+    plans[idx] = Object.assign({}, plans[idx], data);
+    saveAll(); render();
+    console.log('DIRECTOR_PLAN updated:', data.id);
+  }
+};
+
+render();
+</script>
+</body>
+</html>
