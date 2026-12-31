@@ -396,9 +396,9 @@ $('menuBtn').onclick=e=>{e.stopPropagation();$('menuPop').classList.toggle('on')
 $('brandBtn').onclick=$('mNewBtn').onclick=()=>{checkResume();$('launcherModal').classList.add('on');};
 $('topLoadBtn').onclick=$('mLoadBtn').onclick=()=>$('packInp').click();
 $('mHtmlShotBtn').onclick=()=>{window._htmlTgt=null;$('htmlShotInp').click();};
-$('mSaveHtmlBtn').onclick=saveDirectFile;$('mSaveJsonBtn').onclick=saveJSON;
+$('mSaveHtmlBtn').onclick=()=>saveDirectFile();$('mSaveJsonBtn').onclick=()=>saveJSON();
 $('mPngBtn').onclick=()=>{const a=document.createElement('a');render(currentT,false,true);a.href=canvas.toDataURL('image/png');a.download=(state.outName||'frame')+'.png';a.click();reqRender();};
-$('mPopBtn').onclick=$('inspPopBtn').onclick=popOutInsp;
+$('mPopBtn').onclick=$('inspPopBtn').onclick=()=>popOutInsp();
 $('scBtn').onclick=$('mShortcutsBtn').onclick=()=>$('scModal').classList.add('on');
 $('closeScBtn').onclick=()=>$('scModal').classList.remove('on');
 $('mClearSaveBtn').onclick=()=>{lsDel(STORAGE_STATE);idbClear();try{openSaveDB().then(db=>{const tx=db.transaction(SAVE_DB_STORE,'readwrite');tx.objectStore(SAVE_DB_STORE).clear();tx.oncomplete=()=>db.close();}).catch(()=>{});}catch{}_saveFileHandle=null;$('saveDot').textContent='';setStatus('Cleared all autosaves & media.');};
